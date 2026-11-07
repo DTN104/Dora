@@ -1,0 +1,4745 @@
+{
+ "system": [
+  {
+   "id": "0.0",
+   "zh": "各位智冠的同事，非常感謝您們付出寶貴的時間試玩＜小叮噹大富翁＞，請多多指教！",
+   "en": "To everyone at Soft-World: thank you very much for taking the time to playtest <Doraemon Monopoly>. Your feedback is welcome!"
+  },
+  {
+   "id": "0.1",
+   "zh": "由於這只是alpha版本，因此有部份功能暫未提供，請見諒！",
+   "en": "This is only an alpha build, so some features are not available yet. We ask for your understanding!"
+  },
+  {
+   "id": "0.2",
+   "zh": "遊戲的執行速度亦未進行最佳化，在正式版本時會有更高的速度。",
+   "en": "The game has not been speed-optimised yet; the release build will run much faster."
+  },
+  {
+   "id": "0.3",
+   "zh": "好吧！現在就正式進入小叮噹的奇妙世界！",
+   "en": "All right! Let's step into Doraemon's wonderful world!"
+  },
+  {
+   "id": "0.4",
+   "zh": "啊！只要",
+   "en": "Ah! It only costs "
+  },
+  {
+   "id": "0.5",
+   "zh": "個豆沙包，很便宜呢！把它買下來吧！",
+   "en": " dorayaki — what a bargain! Let's buy it!"
+  },
+  {
+   "id": "0.6",
+   "zh": "有機會升級了！升級要使用",
+   "en": "You can upgrade here! Upgrading costs "
+  },
+  {
+   "id": "0.7",
+   "zh": "個豆沙包，究竟要升級還是把土地變回豆沙包呢？",
+   "en": " dorayaki. Do you want to upgrade, or sell this land back for dorayaki?"
+  },
+  {
+   "id": "0.8",
+   "zh": "我是仙人機械人，快叫我一聲老師吧！",
+   "en": "I am the Sage Robot. Hurry up and call me Master!"
+  },
+  {
+   "id": "0.9",
+   "zh": "遇著我是你的幸運，念著你對我還算尊敬，我就賜你一個寶箱，是好是壞全看你的運數了！",
+   "en": "Meeting me is your good fortune. Since you show me some respect, I grant you a treasure chest. Whether it is good or bad depends entirely on your luck!"
+  },
+  {
+   "id": "0.10",
+   "zh": "啊！你的運數還不賴！",
+   "en": "Ah! Your luck isn't bad at all!"
+  },
+  {
+   "id": "0.11",
+   "zh": "好高興！好高興！有人遇到霉運了！",
+   "en": "Wonderful! Wonderful! Someone has run into bad luck!"
+  },
+  {
+   "id": "0.12",
+   "zh": "哈哈！真好運！",
+   "en": "Haha! What good luck!"
+  },
+  {
+   "id": "0.13",
+   "zh": "呀！怎麼辦！總是遇上衰運！",
+   "en": "Ah! What can I do! I always run into bad luck!"
+  },
+  {
+   "id": "0.14",
+   "zh": "對不起！此功能暫未提供。",
+   "en": "Sorry! This feature is not available yet."
+  },
+  {
+   "id": "0.15",
+   "zh": "機械人小姐",
+   "en": "Robot Girl"
+  },
+  {
+   "id": "0.16",
+   "zh": "南北極徽章",
+   "en": "North-South Pole Badge"
+  },
+  {
+   "id": "0.17",
+   "zh": "顛倒筆",
+   "en": "Reverse Pen"
+  },
+  {
+   "id": "0.18",
+   "zh": "一分為二刀",
+   "en": "Split-in-Two Knife"
+  },
+  {
+   "id": "0.19",
+   "zh": "竹蜻蜓",
+   "en": "Bamboo Copter"
+  },
+  {
+   "id": "0.20",
+   "zh": "嘩！得到大獎了！",
+   "en": "Wow! You won the grand prize!"
+  },
+  {
+   "id": "0.21",
+   "zh": "嗚嗚...又被罰了！",
+   "en": "Boo-hoo... fined again!"
+  },
+  {
+   "id": "0.22",
+   "zh": "今天很幸運啊！",
+   "en": "What a lucky day!"
+  },
+  {
+   "id": "0.23",
+   "zh": "呵呵！繼續前進！",
+   "en": "Heh heh! Keep going!"
+  },
+  {
+   "id": "0.24",
+   "zh": "哈！被罰的都討回來了！",
+   "en": "Ha! Got back everything I was fined!"
+  },
+  {
+   "id": "0.25",
+   "zh": "想拿我的豆沙包？別造夢了！不要忘記我有機械人小姐保護啊！",
+   "en": "You want my dorayaki? Dream on! Don't forget Robot Girl is protecting me!"
+  },
+  {
+   "id": "0.26",
+   "zh": "機械人小姐\\N\\N機械人小姐會與您成為好朋友，若不幸被對手罰取豆沙包時，她便會為您出頭。\\N\\N道具來源：\\N漫畫第2卷",
+   "en": "Robot Girl\\N\\NRobot Girl becomes your good friend. If an opponent ever fines you dorayaki, she will stand up for you.\\N\\NSource:\\NManga vol. 2"
+  },
+  {
+   "id": "0.27",
+   "zh": "南北極徽章\\N\\N與帶上同極徽章的人相遇時便會即時掉頭離開。\\N\\N道具來源：\\N漫畫第2卷",
+   "en": "North-South Pole Badge\\N\\NWhen you meet someone wearing the badge of the same pole, you immediately turn around and walk away.\\N\\NSource:\\NManga vol. 2"
+  },
+  {
+   "id": "0.28",
+   "zh": "顛倒筆\\N\\N使用後罰豆沙包的變成獎豆沙包，獎豆沙包的則變成罰豆沙包。\\N\\N道具來源：\\N漫畫第4卷",
+   "en": "Reverse Pen\\N\\NAfter use, dorayaki fines turn into dorayaki rewards, and rewards turn into fines.\\N\\NSource:\\NManga vol. 4"
+  },
+  {
+   "id": "0.29",
+   "zh": "一分為二刀\\N\\N使用後便可以有兩個自己了！\\N\\N道具來源：\\N漫畫第42卷",
+   "en": "Split-in-Two Knife\\N\\NAfter use there are two of you!\\N\\NSource:\\NManga vol. 42"
+  },
+  {
+   "id": "0.30",
+   "zh": "竹蜻蜓\\N\\N帶上竹青蜓後可飛離地面，避開一切陷阱，但亦不能購買土地和升級。",
+   "en": "Bamboo Copter\\N\\NWith the Bamboo Copter on you fly above the ground and avoid every trap, but you cannot buy land or upgrade either."
+  },
+  {
+   "id": "0.31",
+   "zh": "前進",
+   "en": "Move"
+  },
+  {
+   "id": "0.32",
+   "zh": "使用道具",
+   "en": "Use Tool"
+  },
+  {
+   "id": "0.33",
+   "zh": "系統",
+   "en": "System"
+  },
+  {
+   "id": "0.34",
+   "zh": "地圖",
+   "en": "Map"
+  },
+  {
+   "id": "0.35",
+   "zh": "資料統計",
+   "en": "Statistics"
+  }
+ ],
+ "tools": [
+  {
+   "id": "1.0",
+   "zh": "復原光線\\N\\N把現處地方的建築物降低一級，也可把自製道彈和無敵砲台復原至屬地。\\N\\N生效時間：\\N即時生效",
+   "en": "Restoring Light\\N\\NLowers the building on the current square by one level. It can also restore a Homemade Missile or an Invincible Cannon back to the owner's land.\\N\\NDuration:\\NInstant"
+  },
+  {
+   "id": "1.1",
+   "zh": "機械人小姐\\N\\N踏中別人的屬地時，機器人小姐會替你出頭，使你不需交租。\\N\\N生效時間：\\N為期五天",
+   "en": "Robot Girl\\N\\NWhen you step on someone else's land, Robot Girl stands up for you so you do not have to pay rent.\\N\\NDuration:\\N5 days"
+  },
+  {
+   "id": "1.2",
+   "zh": "時間布\\N\\N時間布會把現處地方變回可買的空地。\\N\\N生效時間：\\N即時生效",
+   "en": "Time Cloth\\N\\NThe Time Cloth turns the current square back into empty land that can be bought.\\N\\NDuration:\\NInstant"
+  },
+  {
+   "id": "1.3",
+   "zh": "南北極徽章\\N\\N遇到帶有相同徽章的人便會因磁石的引力相扭而不能相遇。\\N\\N生效時間：\\N為期五天",
+   "en": "North-South Pole Badge\\N\\NWhen you meet someone wearing the same badge, magnetic repulsion keeps the two of you apart.\\N\\NDuration:\\N5 days"
+  },
+  {
+   "id": "1.4",
+   "zh": "傳染傷風紙電話\\N\\N可把傷風傳染給別人，使別人需要睡覺休息。\\N\\N生效時間：\\N為期三天",
+   "en": "Cold-Spreading Paper Phone\\N\\NPasses your cold on to someone else, so they have to sleep and rest.\\N\\NDuration:\\N3 days"
+  },
+  {
+   "id": "1.5",
+   "zh": "日期轉換儀\\N\\N可即時把自己轉換至月尾，從而立即取得月結頒發的豆沙包。\\N\\N生效時間：\\N即時生效",
+   "en": "Date Changer\\N\\NInstantly moves you to the end of the month, so you receive the month-end dorayaki payout right away.\\N\\NDuration:\\NInstant"
+  },
+  {
+   "id": "1.6",
+   "zh": "縮形隧道\\N\\N穿過隧道的人會縮小，縮小後移動距離減半，縮小了的人也可穿過隧道變回原狀。\\N生效時間：\\N為期五天",
+   "en": "Shrinking Tunnel\\N\\NAnyone who passes through the tunnel shrinks; shrunken players move half as far. A shrunken player can pass through again to return to normal.\\NDuration:\\N5 days"
+  },
+  {
+   "id": "1.7",
+   "zh": "咒語相機\\N\\N可把別人的攻擊轉移到被咒語相機拍攝的人身上。\\N\\N生效時間：\\N生效一次",
+   "en": "Voodoo Camera\\N\\NRedirects an opponent's attack onto whoever was photographed with the Voodoo Camera.\\N\\NDuration:\\NOne use"
+  },
+  {
+   "id": "1.8",
+   "zh": "玩具軍隊\\N\\N被罰租後，玩具軍隊會攻擊地主令他睡覺。\\N\\N生效時間：\\N為期五天",
+   "en": "Toy Soldiers\\N\\NAfter you pay rent, the toy soldiers attack the landlord and put them to sleep.\\N\\NDuration:\\N5 days"
+  },
+  {
+   "id": "1.9",
+   "zh": "顛倒筆\\N\\N走到別人的屬地時，顛倒筆會產生交租變收租的效能。\\N生效時間：\\N為期五天",
+   "en": "Reverse Pen\\N\\NWhen you land on someone else's property, the Reverse Pen turns paying rent into collecting rent.\\NDuration:\\N5 days"
+  },
+  {
+   "id": "1.10",
+   "zh": "友情藥囊\\N\\N使用藥囊後可免交租及免被對手攻擊。\\N\\N生效時間：\\N為期五天",
+   "en": "Friendship Capsule\\N\\NAfter using the capsule you are exempt from rent and from opponents' attacks.\\N\\NDuration:\\N5 days"
+  },
+  {
+   "id": "1.11",
+   "zh": "石頭帽\\N\\N令對手看不見自己，就如路邊的小石頭一樣，免交租但亦不能收租。\\N生效時間：\\N為期八天",
+   "en": "Stone Hat\\N\\NOpponents cannot see you, just like a pebble by the road: no rent to pay, but you cannot collect rent either.\\NDuration:\\N8 days"
+  },
+  {
+   "id": "1.12",
+   "zh": "幸運槍\\N\\N使用後有四份三的機會遇上好運，四份一的機會遇上惡運。\\N\\N生效時間：\\N為期八天",
+   "en": "Lucky Gun\\N\\NAfter use you have a 3-in-4 chance of good luck and a 1-in-4 chance of bad luck.\\N\\NDuration:\\N8 days"
+  },
+  {
+   "id": "1.13",
+   "zh": "可到任何地方大砲\\N\\N可把自己射到地圖上任何一個指定的地方，但特殊地形除外。\\N\\N生效時間：\\N即時生效",
+   "en": "Go-Anywhere Cannon\\N\\NShoots you to any chosen square on the map, except special terrain.\\N\\NDuration:\\NInstant"
+  },
+  {
+   "id": "1.14",
+   "zh": "機械小矮人\\N\\N當你睡眠後機械小矮人便會替你繼續遊戲，但只能買地或升級建築物。\\N\\N生效時間：\\N直至睡醒",
+   "en": "Mini Robot Helper\\N\\NWhile you sleep, the little robot keeps playing for you, but it can only buy land or upgrade buildings.\\N\\NDuration:\\NUntil you wake"
+  },
+  {
+   "id": "1.15",
+   "zh": "狸貓套裝\\N\\N被使用者會產生幻覺，行到甚麼地方也會交租給使用者。\\N\\N生效時間：\\N為期五天",
+   "en": "Raccoon-Dog Suit\\N\\NThe target hallucinates and pays rent to the user wherever they go.\\N\\NDuration:\\N5 days"
+  },
+  {
+   "id": "1.16",
+   "zh": "瘋狂時間器\\N\\N使時間變慢，令全體行動兩回合才過一天。\\N\\N生效時間：\\N為期五天",
+   "en": "Crazy Timer\\N\\NSlows time down: everyone needs two rounds to pass one day.\\N\\NDuration:\\N5 days"
+  },
+  {
+   "id": "1.17",
+   "zh": "惡運鑽石\\N\\N把自己的壞事件傳給手持該鑽石的人。\\N\\N生效時間：\\N為期八天",
+   "en": "Bad-Luck Diamond\\N\\NPasses your bad events on to whoever holds the diamond.\\N\\NDuration:\\N8 days"
+  },
+  {
+   "id": "1.18",
+   "zh": "隱形眼藥水\\N\\N可以使自己隱形，令對手看不見自己而不需交租。\\N\\N生效時間：\\N為期五天",
+   "en": "Invisibility Eye Drops\\N\\NMakes you invisible, so opponents cannot see you and you pay no rent.\\N\\NDuration:\\N5 days"
+  },
+  {
+   "id": "1.19",
+   "zh": "人見人愛丸\\N\\N讓別人覺得自己很可愛，令對手不會用攻擊類道具對付你。\\N\\N生效時間：\\N為期五天",
+   "en": "Lovable Pill\\N\\NMakes everyone find you adorable, so opponents will not use attack tools on you.\\N\\NDuration:\\N5 days"
+  },
+  {
+   "id": "1.20",
+   "zh": "儲錢蜜蜂\\N\\N儲錢蜜蜂會把被懲罰圈罰的豆沙包取回來。\\N\\N生效時間：\\N為期五天",
+   "en": "Savings Bee\\N\\NThe Savings Bee brings back dorayaki taken by the Punishment Circle.\\N\\NDuration:\\N5 days"
+  },
+  {
+   "id": "1.21",
+   "zh": "搬遷地圖\\N\\N可任意把兩座建築物位置對掉，特殊建築除外。\\N\\N生效時間：\\N即時生效",
+   "en": "Relocation Map\\N\\NSwap the positions of any two buildings, except special buildings.\\N\\NDuration:\\NInstant"
+  },
+  {
+   "id": "1.22",
+   "zh": "蝸牛屋\\N\\N蝸牛屋會保護你不受仙人圈事件影響。\\N\\N生效時間：\\N為期五天",
+   "en": "Snail House\\N\\NThe Snail House protects you from Sage Circle events.\\N\\NDuration:\\N5 days"
+  },
+  {
+   "id": "1.23",
+   "zh": "靈魂守衛\\N\\N免受任何攻擊、仙人事件、懲罰圈影響，但不能進入商店。\\N\\N生效時間：\\N為期五天",
+   "en": "Soul Guardian\\N\\NImmune to all attacks, Sage events and the Punishment Circle, but you cannot enter shops.\\N\\NDuration:\\N5 days"
+  },
+  {
+   "id": "1.24",
+   "zh": "分身藥水\\N\\N使用後把自己的頭髮拔出變成三個分身。\\N生效時間：\\N為期五天",
+   "en": "Clone Potion\\N\\NPull out your hair and turn it into three clones of yourself.\\NDuration:\\N5 days"
+  },
+  {
+   "id": "1.25",
+   "zh": "失憶棒\\N\\N使對手失憶，忘記收取豆沙包。\\N\\N生效時間：\\N為期五天",
+   "en": "Amnesia Stick\\N\\NMakes an opponent forget to collect their dorayaki.\\N\\NDuration:\\N5 days"
+  },
+  {
+   "id": "1.26",
+   "zh": "睡意槍\\N\\N睡意槍可把別人的睡眠狀態吸走，然後再把睡意傳給另一對手。\\N\\N生效時間：\\N為期五天",
+   "en": "Sleepiness Gun\\N\\NSucks the sleep out of one player and passes it on to another opponent.\\N\\NDuration:\\N5 days"
+  },
+  {
+   "id": "1.27",
+   "zh": "朋友圈\\N\\N使別人和自己成為朋友，令對方不會對你使用攻擊道具。\\N\\N生效時間：\\N為期五天",
+   "en": "Friendship Ring\\N\\NMakes someone your friend, so they will not use attack tools on you.\\N\\NDuration:\\N5 days"
+  },
+  {
+   "id": "1.28",
+   "zh": "護身符\\N\\N使用護身符後，走到仙人圈時所遇到的都會是好事件。\\N生效時間：\\N為期五天",
+   "en": "Lucky Charm\\N\\NWith the charm, every Sage Circle you reach gives a good event.\\NDuration:\\N5 days"
+  },
+  {
+   "id": "1.29",
+   "zh": "盲點星星\\N\\N使自己的影像進入別人的盲點，令人看不見自己，可免交租但不能收租。\\N\\N生效時間\\N為期八天",
+   "en": "Blind-Spot Star\\N\\NPuts your image in other people's blind spot: nobody can see you, no rent to pay, but no rent collected either.\\N\\NDuration\\N8 days"
+  },
+  {
+   "id": "1.30",
+   "zh": "魔術布\\N\\N使用後可跟對手對掉位置。\\N生效時間：\\N即時生效",
+   "en": "Magic Cloth\\N\\NSwap positions with an opponent.\\NDuration:\\NInstant"
+  },
+  {
+   "id": "1.31",
+   "zh": "失物回歸噴霧\\N被懲罰圈所罰的豆沙包會自動回歸。\\N\\N生效時間：\\N為期五天",
+   "en": "Lost-and-Found Spray\\NDorayaki taken by the Punishment Circle come back automatically.\\N\\NDuration:\\N5 days"
+  },
+  {
+   "id": "1.32",
+   "zh": "一分為二刀\\N\\N可把自己一分為二，變出多一個自己。\\N\\N生效時間：\\N為期五天",
+   "en": "Split-in-Two Knife\\N\\NSplit yourself in two and get a second you.\\N\\NDuration:\\N5 days"
+  },
+  {
+   "id": "1.33",
+   "zh": "處境掉換槍\\N\\N把自己跟對手對掉所有東西，包括手上的豆沙包、礦山內的豆沙包、道具和土地。\\N生效時間：\\N即時生效",
+   "en": "Situation Swap Gun\\N\\NSwap everything with an opponent: dorayaki in hand, dorayaki in the mine, tools and land.\\NDuration:\\NInstant"
+  },
+  {
+   "id": "1.34",
+   "zh": "倒霉咪錶\\N\\N倒霉咪錶會把你所遇到的壞事件轉化成豆沙包來賠償給你。\\N\\N生效時間：\\N為期八天",
+   "en": "Misfortune Meter\\N\\NTurns every bad event you meet into dorayaki paid to you as compensation.\\N\\NDuration:\\N8 days"
+  },
+  {
+   "id": "1.35",
+   "zh": "怨恨頭帶\\N\\N把怨恨變成幽靈跟著對手，令對手行惡運。\\N\\N生效時間：\\N為期八天",
+   "en": "Grudge Headband\\N\\NTurns your grudge into a ghost that follows an opponent and brings them bad luck.\\N\\NDuration:\\N8 days"
+  },
+  {
+   "id": "1.36",
+   "zh": "空氣槍\\N\\N把空氣壓縮，然後射出把對手擊至昏睡。\\N生效時間：\\N為期三天",
+   "en": "Air Gun\\N\\NCompresses air and fires it to knock an opponent out cold.\\NDuration:\\N3 days"
+  },
+  {
+   "id": "1.37",
+   "zh": "隨意門\\N\\N穿過隨意門便會傳送至別處。\\N\\N生效時間：\\N為期五天",
+   "en": "Anywhere Door\\N\\NStep through the Anywhere Door to teleport somewhere else.\\N\\NDuration:\\N5 days"
+  },
+  {
+   "id": "1.38",
+   "zh": "竹青蜓\\N\\N可飛離地面，不受地面影響，但亦不能買地或升級。\\N\\N生效時間：\\N為期五天",
+   "en": "Bamboo Copter\\N\\NFly above the ground, unaffected by it, but you cannot buy land or upgrade.\\N\\NDuration:\\N5 days"
+  },
+  {
+   "id": "1.39",
+   "zh": "縮小電筒\\N\\N把對手縮小，縮小後移動距離減半。\\N\\N生效時間：\\N為期五天",
+   "en": "Shrink Flashlight\\N\\NShrinks an opponent; shrunken players move half as far.\\N\\NDuration:\\N5 days"
+  },
+  {
+   "id": "1.40",
+   "zh": "無敵砲台\\N\\N放置在自己的土地上，當對手踏上時，砲台會把他射往倒霉地域。\\N\\N生效時間：\\N即時生效",
+   "en": "Invincible Cannon\\N\\NPlace it on your own land. When an opponent steps on it, the cannon fires them off to the Unlucky Zone.\\N\\NDuration:\\NInstant"
+  },
+  {
+   "id": "1.41",
+   "zh": "自制導彈\\N\\N放置在自己的土地上，當使用者踏上時便可發射導彈攻擊對手令其飛往倒霉地域。\\N生效時間：\\N即時生效",
+   "en": "Homemade Missile\\N\\NPlace it on your own land. When the user steps on it, the missile attacks an opponent and sends them flying to the Unlucky Zone.\\NDuration:\\NInstant"
+  }
+ ],
+ "sage_events": [
+  {
+   "id": "2.0",
+   "zh": "哈！你今天走運了！我就將",
+   "en": "Ha! It's your lucky day! I shall give you "
+  },
+  {
+   "id": "2.1",
+   "zh": "送給你吧！還不快點多謝我！",
+   "en": "! Hurry up and thank me!"
+  },
+  {
+   "id": "2.2",
+   "zh": "哈！你真好運！給你每天行兩次吧！",
+   "en": "Ha! You're lucky! You may move twice a day!"
+  },
+  {
+   "id": "2.3",
+   "zh": "哈！就賜給你可以收雙倍租的能力吧！",
+   "en": "Ha! I grant you the power to collect double rent!"
+  },
+  {
+   "id": "2.4",
+   "zh": "哈哈！就送一塊土地給你！",
+   "en": "Haha! Here's a piece of land for you!"
+  },
+  {
+   "id": "2.5",
+   "zh": "哈！讓我替你升級其中一塊土地吧！",
+   "en": "Ha! Let me upgrade one of your lands for you!"
+  },
+  {
+   "id": "2.6",
+   "zh": "哈！我今天就大發慈悲！讓你們所有人行好運吧！",
+   "en": "Ha! I feel generous today! Good luck to every one of you!"
+  },
+  {
+   "id": "2.7",
+   "zh": "哈！好運己降臨到你的身上了！",
+   "en": "Ha! Good luck has descended upon you!"
+  },
+  {
+   "id": "2.8",
+   "zh": "哈！我已經賜給你不需交租的能力了！",
+   "en": "Ha! I have granted you the power to skip rent!"
+  },
+  {
+   "id": "2.9",
+   "zh": "哈！我會保佑你不受別人攻擊的！",
+   "en": "Ha! I'll protect you from other people's attacks!"
+  },
+  {
+   "id": "2.10",
+   "zh": "賜給你們每人",
+   "en": "Each of you receives "
+  },
+  {
+   "id": "2.11",
+   "zh": "個豆沙包吧！",
+   "en": " dorayaki!"
+  },
+  {
+   "id": "2.12",
+   "zh": "我現在賜給你",
+   "en": "I now grant you "
+  },
+  {
+   "id": "2.13",
+   "zh": "個豆沙包！",
+   "en": " dorayaki!"
+  },
+  {
+   "id": "2.14",
+   "zh": "現在我把礦山的增長值加大了！",
+   "en": "I have raised the growth rate of the mine!"
+  },
+  {
+   "id": "2.15",
+   "zh": "全部人立即給我醒來！",
+   "en": "Everybody wake up this instant!"
+  },
+  {
+   "id": "2.16",
+   "zh": "大家一起玩小遊戲吧！",
+   "en": "Let's all play a mini-game!"
+  },
+  {
+   "id": "2.17",
+   "zh": "給你每座建築物",
+   "en": "For each building you own, you get "
+  },
+  {
+   "id": "2.18",
+   "zh": "個豆沙包吧！",
+   "en": " dorayaki!"
+  },
+  {
+   "id": "2.19",
+   "zh": "快點去買道具吧！現在六折發售啊！",
+   "en": "Go buy some tools! Everything is 40% off right now!"
+  },
+  {
+   "id": "2.20",
+   "zh": "唔！我要你們暫時不能使用道具！",
+   "en": "Hmph! None of you may use tools for a while!"
+  },
+  {
+   "id": "2.21",
+   "zh": "唔！我要你暫時不能使用道具！",
+   "en": "Hmph! You may not use tools for a while!"
+  },
+  {
+   "id": "2.22",
+   "zh": "唔！我要你暫停四個回合！",
+   "en": "Hmph! You skip four rounds!"
+  },
+  {
+   "id": "2.23",
+   "zh": "嘿！你現在不能收租了！",
+   "en": "Heh! You can't collect rent now!"
+  },
+  {
+   "id": "2.24",
+   "zh": "嘿！你現在不能買地了！",
+   "en": "Heh! You can't buy land now!"
+  },
+  {
+   "id": "2.25",
+   "zh": "嘿！你現在不能升級了！",
+   "en": "Heh! You can't upgrade now!"
+  },
+  {
+   "id": "2.26",
+   "zh": "嘿！你現在不能買道具了！",
+   "en": "Heh! You can't buy tools now!"
+  },
+  {
+   "id": "2.27",
+   "zh": "嘿！就罰你不准玩小遊戲吧！",
+   "en": "Heh! As punishment, no mini-games for you!"
+  },
+  {
+   "id": "2.28",
+   "zh": "好好睡一會吧！嘿！嘿！",
+   "en": "Have a nice long sleep! Heh! Heh!"
+  },
+  {
+   "id": "2.29",
+   "zh": "我要把你們全部變小！嘿！嘿！",
+   "en": "I'll shrink all of you! Heh! Heh!"
+  },
+  {
+   "id": "2.30",
+   "zh": "我要把你變小！嘿！嘿！",
+   "en": "I'll shrink you! Heh! Heh!"
+  },
+  {
+   "id": "2.31",
+   "zh": "你們全都會遇上惡運！嘿！嘿！",
+   "en": "Bad luck for all of you! Heh! Heh!"
+  },
+  {
+   "id": "2.32",
+   "zh": "惡運己降臨在你身上了！嘿！嘿！",
+   "en": "Bad luck has descended upon you! Heh! Heh!"
+  },
+  {
+   "id": "2.33",
+   "zh": "你們所有人都要交雙倍租！嘿！嘿！",
+   "en": "Everyone pays double rent! Heh! Heh!"
+  },
+  {
+   "id": "2.34",
+   "zh": "罰你交雙倍租給別人吧！嘿！嘿！",
+   "en": "You pay double rent to others! Heh! Heh!"
+  },
+  {
+   "id": "2.35",
+   "zh": "我要罰你們每人",
+   "en": "I fine each of you "
+  },
+  {
+   "id": "2.36",
+   "zh": "個豆沙包！嘿！嘿！",
+   "en": " dorayaki! Heh! Heh!"
+  },
+  {
+   "id": "2.37",
+   "zh": "我要罰你",
+   "en": "I fine you "
+  },
+  {
+   "id": "2.38",
+   "zh": "個豆沙包！嘿！嘿！",
+   "en": " dorayaki! Heh! Heh!"
+  },
+  {
+   "id": "2.39",
+   "zh": "我要拿走你們一件道具！嘿！嘿！",
+   "en": "I'm taking one tool from each of you! Heh! Heh!"
+  },
+  {
+   "id": "2.40",
+   "zh": "我要拿走你一件道具！嘿！嘿！",
+   "en": "I'm taking one of your tools! Heh! Heh!"
+  },
+  {
+   "id": "2.41",
+   "zh": "大地震……",
+   "en": "Earthquake......"
+  },
+  {
+   "id": "2.42",
+   "zh": "現在我把礦山的增長值減少了！",
+   "en": "I have lowered the growth rate of the mine!"
+  },
+  {
+   "id": "2.43",
+   "zh": "每個砲台罰你",
+   "en": "For each cannon you pay "
+  },
+  {
+   "id": "2.44",
+   "zh": "個豆沙包！",
+   "en": " dorayaki!"
+  },
+  {
+   "id": "2.45",
+   "zh": "大家都給我到倒霉地域受苦吧！嘿！嘿！",
+   "en": "All of you, off to the Unlucky Zone to suffer! Heh! Heh!"
+  },
+  {
+   "id": "2.46",
+   "zh": "你給我到倒霉地域受苦吧！嘿！嘿！",
+   "en": "Off to the Unlucky Zone to suffer! Heh! Heh!"
+  },
+  {
+   "id": "2.47",
+   "zh": "礦山會關閉十天！嘿！嘿！",
+   "en": "The mine is closed for ten days! Heh! Heh!"
+  },
+  {
+   "id": "2.48",
+   "zh": "你們每座建築物都要給我豆沙包！嘿！嘿！",
+   "en": "Every building you own must pay me dorayaki! Heh! Heh!"
+  },
+  {
+   "id": "2.49",
+   "zh": "時光機失控……！",
+   "en": "The Time Machine is out of control......!"
+  },
+  {
+   "id": "2.50",
+   "zh": "大家平分手上的豆沙包吧！",
+   "en": "Everyone, share your dorayaki equally!"
+  }
+ ],
+ "doraemon": [
+  {
+   "id": "3.0",
+   "zh": "遊戲開始了！",
+   "en": "The game has begun!"
+  },
+  {
+   "id": "3.1",
+   "zh": "豆沙包萬歲！",
+   "en": "Long live dorayaki!"
+  },
+  {
+   "id": "3.2",
+   "zh": "豆沙包！豆沙包！豆沙包……",
+   "en": "Dorayaki! Dorayaki! Dorayaki......"
+  },
+  {
+   "id": "3.3",
+   "zh": "哈哈！太好了！",
+   "en": "Haha! Wonderful!"
+  },
+  {
+   "id": "3.4",
+   "zh": "今天真高興！",
+   "en": "What a happy day!"
+  },
+  {
+   "id": "3.5",
+   "zh": "嗚……不太好吧！",
+   "en": "Hmm...... that's not so good!"
+  },
+  {
+   "id": "3.6",
+   "zh": "為……為什麼！",
+   "en": "Wh... why!"
+  },
+  {
+   "id": "3.7",
+   "zh": "噢！",
+   "en": "Oh!"
+  },
+  {
+   "id": "3.8",
+   "zh": "為什麼是我！",
+   "en": "Why me!"
+  },
+  {
+   "id": "3.9",
+   "zh": "呀！我的豆沙包呀！",
+   "en": "Ah! My dorayaki!"
+  },
+  {
+   "id": "3.10",
+   "zh": "不要這樣好嗎！",
+   "en": "Please don't do this!"
+  },
+  {
+   "id": "3.11",
+   "zh": "豆沙包不見了！",
+   "en": "My dorayaki are gone!"
+  },
+  {
+   "id": "3.12",
+   "zh": "好！向豆沙包前進！",
+   "en": "Right! Onward to the dorayaki!"
+  },
+  {
+   "id": "3.13",
+   "zh": "買些東西放進百寶袋吧！",
+   "en": "Let's buy some things for the 4-D pocket!"
+  },
+  {
+   "id": "3.14",
+   "zh": "用豆沙包換道具……有點不捨得呢！",
+   "en": "Trading dorayaki for tools...... I can hardly bear it!"
+  },
+  {
+   "id": "3.15",
+   "zh": "留多點豆沙包來吃比較好呢！",
+   "en": "Better keep more dorayaki to eat!"
+  },
+  {
+   "id": "3.16",
+   "zh": "大家一起玩吧！",
+   "en": "Let's all play together!"
+  },
+  {
+   "id": "3.17",
+   "zh": "太好了！",
+   "en": "Wonderful!"
+  },
+  {
+   "id": "3.18",
+   "zh": "唔……",
+   "en": "Hmm......"
+  },
+  {
+   "id": "3.19",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "3.20",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "3.21",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "3.22",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "3.23",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "3.24",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "3.25",
+   "zh": "呀！為什麼會輸的！",
+   "en": "Ah! Why did I lose!"
+  },
+  {
+   "id": "3.26",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "3.27",
+   "zh": "這裡沒有建築物啦！\t",
+   "en": "There's no building here!"
+  },
+  {
+   "id": "3.28",
+   "zh": "沒有地方可以使用呢！",
+   "en": "There's nowhere to use it!"
+  },
+  {
+   "id": "3.29",
+   "zh": "還有道具跟0呢！",
+   "en": "A tool is still following me!"
+  },
+  {
+   "id": "3.30",
+   "zh": "這不是普通的建築物！",
+   "en": "This isn't an ordinary building!"
+  },
+  {
+   "id": "3.31",
+   "zh": "這是我的地方呀！",
+   "en": "This is my own place!"
+  },
+  {
+   "id": "3.32",
+   "zh": "這件道具不能使用！",
+   "en": "This tool can't be used!"
+  },
+  {
+   "id": "3.33",
+   "zh": "這個月不是用過嗎？",
+   "en": "Didn't I already use it this month?"
+  },
+  {
+   "id": "3.34",
+   "zh": "不可以選擇呢！",
+   "en": "I can't choose that!"
+  },
+  {
+   "id": "3.35",
+   "zh": "已經有了！",
+   "en": "Already have one!"
+  },
+  {
+   "id": "3.36",
+   "zh": "最少也要有兩座建築物啦！",
+   "en": "You need at least two buildings!"
+  },
+  {
+   "id": "3.37",
+   "zh": "沒有地方可以站了！",
+   "en": "There's no room to stand!"
+  },
+  {
+   "id": "3.38",
+   "zh": "大家也很精神呢！",
+   "en": "Everyone is wide awake!"
+  },
+  {
+   "id": "3.39",
+   "zh": "這個用過了！",
+   "en": "Already used this one!"
+  },
+  {
+   "id": "3.40",
+   "zh": "還選誰好呢！",
+   "en": "Who else should I pick!"
+  },
+  {
+   "id": "3.41",
+   "zh": "這裡已經有建築物了！",
+   "en": "There's already a building here!"
+  },
+  {
+   "id": "3.42",
+   "zh": "這地不是我的！",
+   "en": "This land isn't mine!"
+  },
+  {
+   "id": "3.43",
+   "zh": "看來沒有建築物呢！",
+   "en": "Looks like there's no building!"
+  },
+  {
+   "id": "3.44",
+   "zh": "這裡不會有老鼠吧？",
+   "en": "There won't be mice here, right?"
+  },
+  {
+   "id": "3.45",
+   "zh": "咦！沒有人到過這裡嗎？",
+   "en": "Huh! Nobody has been here before?"
+  },
+  {
+   "id": "3.46",
+   "zh": "要不要這裡好呢？",
+   "en": "Should I take this place?"
+  },
+  {
+   "id": "3.47",
+   "zh": "又多一個地方了！",
+   "en": "One more place for me!"
+  },
+  {
+   "id": "3.48",
+   "zh": "還是留住豆沙包吧！",
+   "en": "Better hold on to my dorayaki!"
+  },
+  {
+   "id": "3.49",
+   "zh": "把它升級或賣掉好呢？",
+   "en": "Upgrade it or sell it?"
+  },
+  {
+   "id": "3.50",
+   "zh": "升級比賣掉好一點吧！",
+   "en": "Upgrading beats selling, I think!"
+  },
+  {
+   "id": "3.51",
+   "zh": "升級也不錯呢！",
+   "en": "Upgrading is nice too!"
+  },
+  {
+   "id": "3.52",
+   "zh": "真可惜！",
+   "en": "What a pity!"
+  },
+  {
+   "id": "3.53",
+   "zh": "留下還是賣掉好呢？",
+   "en": "Keep it or sell it?"
+  },
+  {
+   "id": "3.54",
+   "zh": "呀……!",
+   "en": "Ah......!"
+  },
+  {
+   "id": "3.55",
+   "zh": "噢……辛辛苦苦又來到月結了！",
+   "en": "Oh...... after all that hard work, it's month end again!"
+  },
+  {
+   "id": "3.56",
+   "zh": "這個月也要努力呢！",
+   "en": "I must work hard this month too!"
+  },
+  {
+   "id": "3.57",
+   "zh": "最愛豆沙包了！",
+   "en": "I love dorayaki the most!"
+  },
+  {
+   "id": "3.58",
+   "zh": "你不玩了嗎……",
+   "en": "You're not playing any more......"
+  },
+  {
+   "id": "3.59",
+   "zh": "大家一起玩大富翁吧！",
+   "en": "Let's all play Monopoly!"
+  },
+  {
+   "id": "3.60",
+   "zh": "哇！真行運！",
+   "en": "Wow! What luck!"
+  },
+  {
+   "id": "3.61",
+   "zh": "實在太高興了！",
+   "en": "I'm so happy!"
+  },
+  {
+   "id": "3.62",
+   "zh": "啊！不能拿豆沙包嗎？",
+   "en": "Ah! You can't take my dorayaki?"
+  },
+  {
+   "id": "3.63",
+   "zh": "有機器人小姐！沒人能拿我的豆沙包！",
+   "en": "I've got Robot Girl! Nobody can take my dorayaki!"
+  },
+  {
+   "id": "3.64",
+   "zh": "給我豆沙包吧！",
+   "en": "Give me dorayaki!"
+  },
+  {
+   "id": "3.65",
+   "zh": "給我豆沙包吧！",
+   "en": "Give me dorayaki!"
+  },
+  {
+   "id": "3.66",
+   "zh": "你猜我在那裡？",
+   "en": "Guess where I am?"
+  },
+  {
+   "id": "3.67",
+   "zh": "咦！這不是我剛掉了的豆沙包嗎？",
+   "en": "Huh! Aren't these the dorayaki I just lost?"
+  },
+  {
+   "id": "3.68",
+   "zh": "蝸牛屋真安全！",
+   "en": "The Snail House is so safe!"
+  },
+  {
+   "id": "3.69",
+   "zh": "靈魂守衛真可靠！",
+   "en": "The Soul Guardian is so reliable!"
+  },
+  {
+   "id": "3.70",
+   "zh": "唔……什麼事呢？",
+   "en": "Hmm...... what was that?"
+  },
+  {
+   "id": "3.71",
+   "zh": "是否看不到我呢！",
+   "en": "Can you not see me?"
+  },
+  {
+   "id": "3.72",
+   "zh": "豆沙包回來吧！",
+   "en": "Dorayaki, come back!"
+  },
+  {
+   "id": "3.73",
+   "zh": "惡運沒有什麼大不了！",
+   "en": "Bad luck is no big deal!"
+  },
+  {
+   "id": "3.74",
+   "zh": "噢！沒有豆沙包了！",
+   "en": "Oh! No more dorayaki!"
+  },
+  {
+   "id": "3.75",
+   "zh": "zzz…zzz…",
+   "en": "zzz...zzz..."
+  },
+  {
+   "id": "3.76",
+   "zh": "不……不夠豆沙包呢……",
+   "en": "Not... not enough dorayaki......"
+  },
+  {
+   "id": "3.77",
+   "zh": "自制道彈找不到目標！",
+   "en": "The Homemade Missile can't find a target!"
+  },
+  {
+   "id": "3.78",
+   "zh": "哈！不用被罰我心愛的豆沙包啦！",
+   "en": "Ha! My beloved dorayaki won't be fined!"
+  },
+  {
+   "id": "3.79",
+   "zh": "這裡沒有存檔。",
+   "en": "There is no save file here."
+  },
+  {
+   "id": "3.80",
+   "zh": "已經存檔了！",
+   "en": "Saved!"
+  },
+  {
+   "id": "3.81",
+   "zh": "存檔發生錯誤啊！",
+   "en": "An error occurred while saving!"
+  },
+  {
+   "id": "3.82",
+   "zh": "這件道具不能使用呢！",
+   "en": "This tool can't be used!"
+  },
+  {
+   "id": "3.83",
+   "zh": "啊！這裡一點豆沙包也沒有呢！",
+   "en": "Ah! Not a single dorayaki here!"
+  },
+  {
+   "id": "3.84",
+   "zh": "檔案已存在，要覆蓋嗎？",
+   "en": "The file already exists. Overwrite it?"
+  },
+  {
+   "id": "3.85",
+   "zh": "您確定嗎？",
+   "en": "Are you sure?"
+  },
+  {
+   "id": "3.86",
+   "zh": "您是否要印出証書呢？",
+   "en": "Do you want to print the certificate?"
+  },
+  {
+   "id": "3.87",
+   "zh": "印出的証書是否正確呢？",
+   "en": "Did the certificate print correctly?"
+  },
+  {
+   "id": "3.88",
+   "zh": "是否要再印呢？",
+   "en": "Print again?"
+  },
+  {
+   "id": "3.89",
+   "zh": "多謝！多謝！",
+   "en": "Thank you! Thank you!"
+  },
+  {
+   "id": "3.90",
+   "zh": "可以行兩次太好了！",
+   "en": "Moving twice — wonderful!"
+  },
+  {
+   "id": "3.91",
+   "zh": "前進加前進！哈哈！",
+   "en": "Forward and forward again! Haha!"
+  },
+  {
+   "id": "3.92",
+   "zh": "可以多吃點豆沙包了！",
+   "en": "I can eat more dorayaki now!"
+  },
+  {
+   "id": "3.93",
+   "zh": "哇！可以拿兩倍豆沙包呀！",
+   "en": "Wow! Double dorayaki for me!"
+  },
+  {
+   "id": "3.94",
+   "zh": "多謝您的地啊！",
+   "en": "Thank you for the land!"
+  },
+  {
+   "id": "3.95",
+   "zh": "升級了！",
+   "en": "Upgraded!"
+  },
+  {
+   "id": "3.96",
+   "zh": "好運來了！",
+   "en": "Good luck is here!"
+  },
+  {
+   "id": "3.97",
+   "zh": "不用交租太好了！",
+   "en": "No rent to pay — wonderful!"
+  },
+  {
+   "id": "3.98",
+   "zh": "你們不可以拿我的豆沙包呀！",
+   "en": "You can't take my dorayaki!"
+  },
+  {
+   "id": "3.99",
+   "zh": "我不怕道具了！",
+   "en": "I'm not afraid of tools any more!"
+  },
+  {
+   "id": "3.100",
+   "zh": "大家一起吃豆沙包吧！",
+   "en": "Let's all eat dorayaki together!"
+  },
+  {
+   "id": "3.101",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "3.102",
+   "zh": "啊…天亮了！",
+   "en": "Ah... it's morning!"
+  },
+  {
+   "id": "3.103",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "3.104",
+   "zh": "快看看有多少建築物呢？",
+   "en": "Quick, let's see how many buildings there are!"
+  },
+  {
+   "id": "3.105",
+   "zh": "快去道具店看看吧！",
+   "en": "Let's go check the tool shop!"
+  },
+  {
+   "id": "3.106",
+   "zh": "我也不能用道具呢……",
+   "en": "I can't use tools either......"
+  },
+  {
+   "id": "3.107",
+   "zh": "為什麼不能前進！",
+   "en": "Why can't I move!"
+  },
+  {
+   "id": "3.108",
+   "zh": "噢…不能拿豆沙包嗎？",
+   "en": "Oh... can't I take any dorayaki?"
+  },
+  {
+   "id": "3.109",
+   "zh": "為何會這樣的！",
+   "en": "Why is this happening!"
+  },
+  {
+   "id": "3.110",
+   "zh": "不能買地嗎？",
+   "en": "I can't buy land?"
+  },
+  {
+   "id": "3.111",
+   "zh": "我很想買地呢！",
+   "en": "I really want to buy land!"
+  },
+  {
+   "id": "3.112",
+   "zh": "不能升級嗎？",
+   "en": "I can't upgrade?"
+  },
+  {
+   "id": "3.113",
+   "zh": "我很想升級呢！",
+   "en": "I really want to upgrade!"
+  },
+  {
+   "id": "3.114",
+   "zh": "暫時不能買道具了！",
+   "en": "I can't buy tools for now!"
+  },
+  {
+   "id": "3.115",
+   "zh": "很想買道具呢！",
+   "en": "I really want to buy tools!"
+  },
+  {
+   "id": "3.116",
+   "zh": "只有我不能玩小遊戲嗎？",
+   "en": "Am I the only one who can't play mini-games?"
+  },
+  {
+   "id": "3.117",
+   "zh": "小遊戲可是很好玩的啊！",
+   "en": "Mini-games are so much fun!"
+  },
+  {
+   "id": "3.118",
+   "zh": "zzz…zzz…",
+   "en": "zzz...zzz..."
+  },
+  {
+   "id": "3.119",
+   "zh": "哇！變得很小啦！",
+   "en": "Wow! I've become tiny!"
+  },
+  {
+   "id": "3.120",
+   "zh": "不……不幸……",
+   "en": "No... misfortune......"
+  },
+  {
+   "id": "3.121",
+   "zh": "唉……倒運來了……",
+   "en": "Sigh...... bad luck is here......"
+  },
+  {
+   "id": "3.122",
+   "zh": "噢……要給雙倍租了！",
+   "en": "Oh...... I have to pay double rent!"
+  },
+  {
+   "id": "3.123",
+   "zh": "不要拿我的豆沙包呀！",
+   "en": "Don't take my dorayaki!"
+  },
+  {
+   "id": "3.124",
+   "zh": "百寶袋穿了呢！",
+   "en": "My 4-D pocket has a hole in it!"
+  },
+  {
+   "id": "3.125",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "3.126",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "3.127",
+   "zh": "這是我的地呢！為何還要付豆沙包呀！",
+   "en": "This is my land! Why do I still have to pay dorayaki!"
+  },
+  {
+   "id": "3.128",
+   "zh": "啊啊啊……啊啊……啊……",
+   "en": "Aaah...... aah...... ah......"
+  },
+  {
+   "id": "3.129",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "3.130",
+   "zh": "這是我的地呢！為何還要付豆沙包呀！",
+   "en": "This is my land! Why do I still have to pay dorayaki!"
+  },
+  {
+   "id": "3.131",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "3.132",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "3.133",
+   "zh": "得到了",
+   "en": "Got "
+  },
+  {
+   "id": "3.134",
+   "zh": "失去了",
+   "en": "Lost "
+  },
+  {
+   "id": "3.135",
+   "zh": "！",
+   "en": "!"
+  }
+ ],
+ "suneo": [
+  {
+   "id": "4.0",
+   "zh": "玩大富翁遊戲是我的強項，你們輸定了！",
+   "en": "Monopoly is my speciality — you're all going to lose!"
+  },
+  {
+   "id": "4.1",
+   "zh": "上天待我真好！",
+   "en": "Heaven is good to me!"
+  },
+  {
+   "id": "4.2",
+   "zh": "哈！真好運！",
+   "en": "Ha! What luck!"
+  },
+  {
+   "id": "4.3",
+   "zh": "幸運降臨的時候，真是擋不住！",
+   "en": "When luck arrives, nothing can stop it!"
+  },
+  {
+   "id": "4.4",
+   "zh": "今天真是值等紀念的日子！",
+   "en": "Today is a day worth remembering!"
+  },
+  {
+   "id": "4.5",
+   "zh": "哎！真倒霉！",
+   "en": "Ugh! What bad luck!"
+  },
+  {
+   "id": "4.6",
+   "zh": "我真是命苦！",
+   "en": "My life is so hard!"
+  },
+  {
+   "id": "4.7",
+   "zh": "為甚麼要這樣對我！？",
+   "en": "Why do this to me!?"
+  },
+  {
+   "id": "4.8",
+   "zh": "我不玩了！",
+   "en": "I quit!"
+  },
+  {
+   "id": "4.9",
+   "zh": "別搶我的豆沙包呀！",
+   "en": "Don't grab my dorayaki!"
+  },
+  {
+   "id": "4.10",
+   "zh": "我一定要你雙倍俸還的！",
+   "en": "You'll pay me back double!"
+  },
+  {
+   "id": "4.11",
+   "zh": "少少豆沙包，我不會介意的！",
+   "en": "A few dorayaki — I don't mind!"
+  },
+  {
+   "id": "4.12",
+   "zh": "讓我繼續前進吧！",
+   "en": "Let me keep going!"
+  },
+  {
+   "id": "4.13",
+   "zh": "唔！是時侯購買道具了！",
+   "en": "Hmm! Time to buy tools!"
+  },
+  {
+   "id": "4.14",
+   "zh": "今天的收獲真豐富！",
+   "en": "What a rich haul today!"
+  },
+  {
+   "id": "4.15",
+   "zh": "都沒有甚麼好貨色！",
+   "en": "Nothing good for sale at all!"
+  },
+  {
+   "id": "4.16",
+   "zh": "比試一下吧！",
+   "en": "Let's have a contest!"
+  },
+  {
+   "id": "4.17",
+   "zh": "哈！又是我贏了！",
+   "en": "Ha! I win again!"
+  },
+  {
+   "id": "4.18",
+   "zh": "哼！我還未盡全力！",
+   "en": "Hmph! I wasn't even trying!"
+  },
+  {
+   "id": "4.19",
+   "zh": "--",
+   "en": "--"
+  },
+  {
+   "id": "4.20",
+   "zh": "--",
+   "en": "--"
+  },
+  {
+   "id": "4.21",
+   "zh": "--",
+   "en": "--"
+  },
+  {
+   "id": "4.22",
+   "zh": "--",
+   "en": "--"
+  },
+  {
+   "id": "4.23",
+   "zh": "--",
+   "en": "--"
+  },
+  {
+   "id": "4.24",
+   "zh": "--",
+   "en": "--"
+  },
+  {
+   "id": "4.25",
+   "zh": "呀！我還未輸的！",
+   "en": "Ah! I haven't lost yet!"
+  },
+  {
+   "id": "4.26",
+   "zh": "--",
+   "en": "--"
+  },
+  {
+   "id": "4.27",
+   "zh": "這裡沒有自己的建築物啊！",
+   "en": "There's none of my buildings here!"
+  },
+  {
+   "id": "4.28",
+   "zh": "這裡沒有自己的土地啊！",
+   "en": "There's none of my land here!"
+  },
+  {
+   "id": "4.29",
+   "zh": "有跟身的道具呀！",
+   "en": "A tool is still attached to me!"
+  },
+  {
+   "id": "4.30",
+   "zh": "這是特殊建築物啊！",
+   "en": "This is a special building!"
+  },
+  {
+   "id": "4.31",
+   "zh": "我不能對自己的土地使用這個道具啊！",
+   "en": "I can't use this tool on my own land!"
+  },
+  {
+   "id": "4.32",
+   "zh": "沒有人可以使用！",
+   "en": "There's nobody to use it on!"
+  },
+  {
+   "id": "4.33",
+   "zh": "今個月已經使用了這件道具了！",
+   "en": "I already used this tool this month!"
+  },
+  {
+   "id": "4.34",
+   "zh": "沒有對手可以選擇！",
+   "en": "No opponent to choose!"
+  },
+  {
+   "id": "4.35",
+   "zh": "這件道具正在使用中！",
+   "en": "This tool is already in use!"
+  },
+  {
+   "id": "4.36",
+   "zh": "不能使用在少於兩幢建築物的地圖上！",
+   "en": "Can't be used on a map with fewer than two buildings!"
+  },
+  {
+   "id": "4.37",
+   "zh": "沒有足夠的空間！",
+   "en": "Not enough space!"
+  },
+  {
+   "id": "4.38",
+   "zh": "沒有對手被催眠，不能使用！",
+   "en": "No opponent is asleep, so it can't be used!"
+  },
+  {
+   "id": "4.39",
+   "zh": "沒有對手在正常狀態，不能使用！",
+   "en": "No opponent is in a normal state, so it can't be used!"
+  },
+  {
+   "id": "4.40",
+   "zh": "請選擇使用對象！",
+   "en": "Please choose a target!"
+  },
+  {
+   "id": "4.41",
+   "zh": "你不能對建築物使用這件道具！",
+   "en": "You can't use this tool on a building!"
+  },
+  {
+   "id": "4.42",
+   "zh": "這塊土地不是我的！",
+   "en": "This land isn't mine!"
+  },
+  {
+   "id": "4.43",
+   "zh": "噢！沒有自己的空地啊！",
+   "en": "Oh! No empty land of my own!"
+  },
+  {
+   "id": "4.44",
+   "zh": "哈！買不買好呢？",
+   "en": "Ha! To buy or not to buy?"
+  },
+  {
+   "id": "4.45",
+   "zh": "又有得買地了！",
+   "en": "Land for sale again!"
+  },
+  {
+   "id": "4.46",
+   "zh": "噢！讓我想一想吧！",
+   "en": "Oh! Let me think!"
+  },
+  {
+   "id": "4.47",
+   "zh": "我又多一塊土地了！",
+   "en": "One more piece of land for me!"
+  },
+  {
+   "id": "4.48",
+   "zh": "都是節儉些好！",
+   "en": "Better to be frugal!"
+  },
+  {
+   "id": "4.49",
+   "zh": "哎瀅！又有煩惱了！",
+   "en": "Oh no! More trouble!"
+  },
+  {
+   "id": "4.50",
+   "zh": "升級好不好呢？",
+   "en": "Should I upgrade?"
+  },
+  {
+   "id": "4.51",
+   "zh": "好！讓我升級吧！",
+   "en": "Yes! Let me upgrade!"
+  },
+  {
+   "id": "4.52",
+   "zh": "唔…沒法子了！",
+   "en": "Hmm... no choice!"
+  },
+  {
+   "id": "4.53",
+   "zh": "不能升級了！",
+   "en": "I can't upgrade!"
+  },
+  {
+   "id": "4.54",
+   "zh": "哎！",
+   "en": "Ugh!"
+  },
+  {
+   "id": "4.55",
+   "zh": "一個月又過去了！",
+   "en": "Another month gone!"
+  },
+  {
+   "id": "4.56",
+   "zh": "今天是新的開始，我要努力了！",
+   "en": "Today is a fresh start — I'll work hard!"
+  },
+  {
+   "id": "4.57",
+   "zh": "哈！我真是天才！",
+   "en": "Ha! I'm a genius!"
+  },
+  {
+   "id": "4.58",
+   "zh": "噢！再次努力吧！",
+   "en": "Oh! Try harder next time!"
+  },
+  {
+   "id": "4.59",
+   "zh": "你真有眼光！",
+   "en": "You have good taste!"
+  },
+  {
+   "id": "4.60",
+   "zh": "嘩！發達了！",
+   "en": "Wow! I'm rich!"
+  },
+  {
+   "id": "4.61",
+   "zh": "太無挑戰性了！我又獲得勝利！",
+   "en": "Too easy! I win again!"
+  },
+  {
+   "id": "4.62",
+   "zh": "喂！快些開門呀！",
+   "en": "Hey! Open the door!"
+  },
+  {
+   "id": "4.63",
+   "zh": "機械人小姐真好！",
+   "en": "Robot Girl is great!"
+  },
+  {
+   "id": "4.64",
+   "zh": "哈！又有租收了！",
+   "en": "Ha! More rent coming in!"
+  },
+  {
+   "id": "4.65",
+   "zh": "哈！快給我吧！",
+   "en": "Ha! Hand it over!"
+  },
+  {
+   "id": "4.66",
+   "zh": "我贏定了！",
+   "en": "I'm sure to win!"
+  },
+  {
+   "id": "4.67",
+   "zh": "我有小蜜蜂，你對付不到我吧！",
+   "en": "I've got the little bee — you can't touch me!"
+  },
+  {
+   "id": "4.68",
+   "zh": "我有蝸牛屋呢！",
+   "en": "I've got a Snail House!"
+  },
+  {
+   "id": "4.69",
+   "zh": "我有靈魂守衛的保護，不怕你的攻擘！",
+   "en": "The Soul Guardian protects me — your attacks don't scare me!"
+  },
+  {
+   "id": "4.70",
+   "zh": "啊！我在做甚麼！？",
+   "en": "Ah! What am I doing!?"
+  },
+  {
+   "id": "4.71",
+   "zh": "無敵了！",
+   "en": "Invincible!"
+  },
+  {
+   "id": "4.72",
+   "zh": "不用輸了！",
+   "en": "No need to lose now!"
+  },
+  {
+   "id": "4.73",
+   "zh": "真好！豆沙包回來了！",
+   "en": "Great! The dorayaki are back!"
+  },
+  {
+   "id": "4.74",
+   "zh": "噢！豆沙包不夠啊！",
+   "en": "Oh! Not enough dorayaki!"
+  },
+  {
+   "id": "4.75",
+   "zh": "zzz…zzz…",
+   "en": "zzz...zzz..."
+  },
+  {
+   "id": "4.76",
+   "zh": "我的豆沙包用光了！",
+   "en": "I've used up all my dorayaki!"
+  },
+  {
+   "id": "4.77",
+   "zh": "今天就放過你們吧！",
+   "en": "I'll let you off today!"
+  },
+  {
+   "id": "4.78",
+   "zh": "哈！不用交租！",
+   "en": "Ha! No rent!"
+  },
+  {
+   "id": "4.79",
+   "zh": "這裡沒有存檔！",
+   "en": "There is no save file here!"
+  },
+  {
+   "id": "4.80",
+   "zh": "已經存檔了！",
+   "en": "Saved!"
+  },
+  {
+   "id": "4.81",
+   "zh": "存檔發生錯誤啊！",
+   "en": "An error occurred while saving!"
+  },
+  {
+   "id": "4.82",
+   "zh": "可惡！用不到這件道具！",
+   "en": "Damn! Can't use this tool!"
+  },
+  {
+   "id": "4.83",
+   "zh": "為甚麼沒有豆沙包？",
+   "en": "Why are there no dorayaki?"
+  },
+  {
+   "id": "4.84",
+   "zh": "檔案已存在，要覆蓋嗎？",
+   "en": "The file already exists. Overwrite it?"
+  },
+  {
+   "id": "4.85",
+   "zh": "您確定嗎？",
+   "en": "Are you sure?"
+  },
+  {
+   "id": "4.86",
+   "zh": "您是否要印出証書呢？",
+   "en": "Do you want to print the certificate?"
+  },
+  {
+   "id": "4.87",
+   "zh": "印出的証書是否正確呢？",
+   "en": "Did the certificate print correctly?"
+  },
+  {
+   "id": "4.88",
+   "zh": "是否要再印呢？",
+   "en": "Print again?"
+  },
+  {
+   "id": "4.89",
+   "zh": "真是謝謝你！",
+   "en": "Thank you very much!"
+  },
+  {
+   "id": "4.90",
+   "zh": "嘩！可以前進兩次了！",
+   "en": "Wow! I can move twice!"
+  },
+  {
+   "id": "4.91",
+   "zh": "再次前進！",
+   "en": "Forward again!"
+  },
+  {
+   "id": "4.92",
+   "zh": "哈哈！可以多收一倍租了！",
+   "en": "Haha! Double rent for me!"
+  },
+  {
+   "id": "4.93",
+   "zh": "多收了你的租！不好意思！",
+   "en": "I charged you extra rent! Sorry!"
+  },
+  {
+   "id": "4.94",
+   "zh": "嘩！這地是免費的啊！",
+   "en": "Wow! This land is free!"
+  },
+  {
+   "id": "4.95",
+   "zh": "免費升級呢！真行運！",
+   "en": "A free upgrade! What luck!"
+  },
+  {
+   "id": "4.96",
+   "zh": "是行運的日子啊！",
+   "en": "It's my lucky day!"
+  },
+  {
+   "id": "4.97",
+   "zh": "嘩！不用交租！真行運！",
+   "en": "Wow! No rent! What luck!"
+  },
+  {
+   "id": "4.98",
+   "zh": "下一次再收我租吧！",
+   "en": "Charge me rent next time!"
+  },
+  {
+   "id": "4.99",
+   "zh": "我不怕你們的道具了！",
+   "en": "I'm not afraid of your tools!"
+  },
+  {
+   "id": "4.100",
+   "zh": "嘩！豆沙包啊！",
+   "en": "Wow! Dorayaki!"
+  },
+  {
+   "id": "4.101",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "4.102",
+   "zh": "唔！讓我再睡一會吧！",
+   "en": "Hmm! Let me sleep a bit longer!"
+  },
+  {
+   "id": "4.103",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "4.104",
+   "zh": "嘩！多謝你的豆沙包！",
+   "en": "Wow! Thanks for the dorayaki!"
+  },
+  {
+   "id": "4.105",
+   "zh": "可以買更多的道具了！",
+   "en": "I can buy more tools now!"
+  },
+  {
+   "id": "4.106",
+   "zh": "啊！為何我不使用道具呢？",
+   "en": "Ah! Why can't I use tools?"
+  },
+  {
+   "id": "4.107",
+   "zh": "咦？為何我走不動呢？",
+   "en": "Huh? Why can't I move?"
+  },
+  {
+   "id": "4.108",
+   "zh": "呀！為何我不能收租呢？",
+   "en": "Ah! Why can't I collect rent?"
+  },
+  {
+   "id": "4.109",
+   "zh": "喂！交租呀！不要走啊！",
+   "en": "Hey! Pay your rent! Don't leave!"
+  },
+  {
+   "id": "4.110",
+   "zh": "啊！不能買地呢！噢！",
+   "en": "Ah! Can't buy land! Oh!"
+  },
+  {
+   "id": "4.111",
+   "zh": "不能買地，真是可惜呢！",
+   "en": "What a pity I can't buy land!"
+  },
+  {
+   "id": "4.112",
+   "zh": "啊！為何我不能升級啊？",
+   "en": "Ah! Why can't I upgrade?"
+  },
+  {
+   "id": "4.113",
+   "zh": "下次再升級吧！",
+   "en": "Upgrade next time then!"
+  },
+  {
+   "id": "4.114",
+   "zh": "呀！我還想買道具呢！",
+   "en": "Ah! I still want to buy tools!"
+  },
+  {
+   "id": "4.115",
+   "zh": "讓我進去呀！",
+   "en": "Let me in!"
+  },
+  {
+   "id": "4.116",
+   "zh": "呀！我要玩小遊戲啊！",
+   "en": "Ah! I want to play mini-games!"
+  },
+  {
+   "id": "4.117",
+   "zh": "和我一起玩吧！好嗎？",
+   "en": "Play with me! Okay?"
+  },
+  {
+   "id": "4.118",
+   "zh": "呼…………呼…",
+   "en": "Snore............ snore..."
+  },
+  {
+   "id": "4.119",
+   "zh": "啊！……",
+   "en": "Ah!......"
+  },
+  {
+   "id": "4.120",
+   "zh": "啊！我不要行衰運呀！",
+   "en": "Ah! I don't want bad luck!"
+  },
+  {
+   "id": "4.121",
+   "zh": "行衰運了！",
+   "en": "Bad luck!"
+  },
+  {
+   "id": "4.122",
+   "zh": "啊！你多收了我的豆沙包呢！",
+   "en": "Ah! You took too many of my dorayaki!"
+  },
+  {
+   "id": "4.123",
+   "zh": "啊！不要拿走我的豆沙包啊！",
+   "en": "Ah! Don't take my dorayaki!"
+  },
+  {
+   "id": "4.124",
+   "zh": "啊！不要拿走我的道具啊！",
+   "en": "Ah! Don't take my tools!"
+  },
+  {
+   "id": "4.125",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "4.126",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "4.127",
+   "zh": "啊！不要拿走我的豆沙包啊！",
+   "en": "Ah! Don't take my dorayaki!"
+  },
+  {
+   "id": "4.128",
+   "zh": "啊！我不要往那裡呀！",
+   "en": "Ah! I don't want to go there!"
+  },
+  {
+   "id": "4.129",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "4.130",
+   "zh": "啊！我的豆沙包呀！",
+   "en": "Ah! My dorayaki!"
+  },
+  {
+   "id": "4.131",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "4.132",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "4.133",
+   "zh": "得到了",
+   "en": "Got "
+  },
+  {
+   "id": "4.134",
+   "zh": "失去了",
+   "en": "Lost "
+  },
+  {
+   "id": "4.135",
+   "zh": "！",
+   "en": "!"
+  }
+ ],
+ "nobita": [
+  {
+   "id": "5.0",
+   "zh": "嗨！好久不見了！",
+   "en": "Hi! Long time no see!"
+  },
+  {
+   "id": "5.1",
+   "zh": "嗯！太好了！",
+   "en": "Yes! Great!"
+  },
+  {
+   "id": "5.2",
+   "zh": "嘩！真高興！",
+   "en": "Wow! I'm so happy!"
+  },
+  {
+   "id": "5.3",
+   "zh": "哈哈！真是好運！",
+   "en": "Haha! What good luck!"
+  },
+  {
+   "id": "5.4",
+   "zh": "哇！好高興啊！",
+   "en": "Wow! I'm so glad!"
+  },
+  {
+   "id": "5.5",
+   "zh": "唉！今天真倒霉！",
+   "en": "Sigh! What a bad day!"
+  },
+  {
+   "id": "5.6",
+   "zh": "為什麼不好的事都發生在我身上！",
+   "en": "Why do bad things always happen to me!"
+  },
+  {
+   "id": "5.7",
+   "zh": "啊！……真是行倒運！",
+   "en": "Ah!...... such bad luck!"
+  },
+  {
+   "id": "5.8",
+   "zh": "嗚！……真討厭！",
+   "en": "Boo!...... I hate this!"
+  },
+  {
+   "id": "5.9",
+   "zh": "哇！幹什麼！",
+   "en": "Hey! What are you doing!"
+  },
+  {
+   "id": "5.10",
+   "zh": "啊！我的豆沙包！",
+   "en": "Ah! My dorayaki!"
+  },
+  {
+   "id": "5.11",
+   "zh": "哇！不要啊！",
+   "en": "Wow! No!"
+  },
+  {
+   "id": "5.12",
+   "zh": "哇！前進！前進！",
+   "en": "Wow! Forward! Forward!"
+  },
+  {
+   "id": "5.13",
+   "zh": "嗯！要買什麼呢？",
+   "en": "Hmm! What shall I buy?"
+  },
+  {
+   "id": "5.14",
+   "zh": "真是大豐收！",
+   "en": "What a big haul!"
+  },
+  {
+   "id": "5.15",
+   "zh": "貨物的類別真少呢！",
+   "en": "There are so few kinds of goods!"
+  },
+  {
+   "id": "5.16",
+   "zh": "Yeah！大家快來玩吧！",
+   "en": "Yeah! Everyone come and play!"
+  },
+  {
+   "id": "5.17",
+   "zh": "好了！勝利！勝利！",
+   "en": "Right! Victory! Victory!"
+  },
+  {
+   "id": "5.18",
+   "zh": "真鬥不過你……",
+   "en": "I really can't beat you......"
+  },
+  {
+   "id": "5.19",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "5.20",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "5.21",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "5.22",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "5.23",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "5.24",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "5.25",
+   "zh": "嗚……輸……輸了……",
+   "en": "Boo...... I... I lost......"
+  },
+  {
+   "id": "5.26",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "5.27",
+   "zh": "唔！這裡還沒有建築物呢！",
+   "en": "Hmm! There's no building here yet!"
+  },
+  {
+   "id": "5.28",
+   "zh": "啊！四周也沒有地呢！",
+   "en": "Ah! There's no land around here!"
+  },
+  {
+   "id": "5.29",
+   "zh": "唔！有跟身道具在呢！",
+   "en": "Hmm! A tool is still following me!"
+  },
+  {
+   "id": "5.30",
+   "zh": "啊！這是特別建築物呢！",
+   "en": "Ah! This is a special building!"
+  },
+  {
+   "id": "5.31",
+   "zh": "這地是我的，不需使用道具吧！",
+   "en": "This land is mine, no need for a tool!"
+  },
+  {
+   "id": "5.32",
+   "zh": "啊！不能使用在別人身上呢！",
+   "en": "Ah! It can't be used on others!"
+  },
+  {
+   "id": "5.33",
+   "zh": "唔！這個月已經用過了！",
+   "en": "Hmm! Already used this month!"
+  },
+  {
+   "id": "5.34",
+   "zh": "唔！沒有使用對象呢！",
+   "en": "Hmm! No target to use it on!"
+  },
+  {
+   "id": "5.35",
+   "zh": "唔！正在使用呢！",
+   "en": "Hmm! It's already in use!"
+  },
+  {
+   "id": "5.36",
+   "zh": "沒有兩個建築物在地圖上！",
+   "en": "There aren't two buildings on the map!"
+  },
+  {
+   "id": "5.37",
+   "zh": "還沒有足夠的地方啊！",
+   "en": "Not enough room yet!"
+  },
+  {
+   "id": "5.38",
+   "zh": "沒有人在睡呢！這是不行的啊！",
+   "en": "Nobody is sleeping! That won't work!"
+  },
+  {
+   "id": "5.39",
+   "zh": "啊！不能使用呢！",
+   "en": "Ah! It can't be used!"
+  },
+  {
+   "id": "5.40",
+   "zh": "唔！要選擇下一個對手了！",
+   "en": "Hmm! Choose the next opponent!"
+  },
+  {
+   "id": "5.41",
+   "zh": "這地上已有建築物！這是不行的呢！",
+   "en": "There's a building on this land already! That won't work!"
+  },
+  {
+   "id": "5.42",
+   "zh": "這不是我的地方！",
+   "en": "This isn't my place!"
+  },
+  {
+   "id": "5.43",
+   "zh": "怎麼四周都沒有我的空地！",
+   "en": "Why is there no empty land of mine around here!"
+  },
+  {
+   "id": "5.44",
+   "zh": "嘩！有機會買地了！",
+   "en": "Wow! A chance to buy land!"
+  },
+  {
+   "id": "5.45",
+   "zh": "嘩！買地！買地！",
+   "en": "Wow! Buy land! Buy land!"
+  },
+  {
+   "id": "5.46",
+   "zh": "啊！是買地的時侯！",
+   "en": "Ah! Time to buy land!"
+  },
+  {
+   "id": "5.47",
+   "zh": "啊！我又多買一幅地呢！",
+   "en": "Ah! I bought another piece of land!"
+  },
+  {
+   "id": "5.48",
+   "zh": "價錢這麼貴，我才不買呢！",
+   "en": "So expensive — I'm not buying!"
+  },
+  {
+   "id": "5.49",
+   "zh": "嘩！有機會升級了！",
+   "en": "Wow! A chance to upgrade!"
+  },
+  {
+   "id": "5.50",
+   "zh": "啊！又回到這裡！要升級或賣地嗎？",
+   "en": "Ah! Back here again! Upgrade or sell?"
+  },
+  {
+   "id": "5.51",
+   "zh": "嘻！升級了！升級了！",
+   "en": "Hee! Upgraded! Upgraded!"
+  },
+  {
+   "id": "5.52",
+   "zh": "嘩！豆沙包！豆沙包！",
+   "en": "Wow! Dorayaki! Dorayaki!"
+  },
+  {
+   "id": "5.53",
+   "zh": "啊！可以賣地呢！",
+   "en": "Ah! I can sell the land!"
+  },
+  {
+   "id": "5.54",
+   "zh": "啊！……",
+   "en": "Ah!......"
+  },
+  {
+   "id": "5.55",
+   "zh": "到月結了！好緊張呀！",
+   "en": "Month end! I'm so nervous!"
+  },
+  {
+   "id": "5.56",
+   "zh": "又是新的一個月了！",
+   "en": "A new month again!"
+  },
+  {
+   "id": "5.57",
+   "zh": "這個月我是第一名喔！",
+   "en": "I'm number one this month!"
+  },
+  {
+   "id": "5.58",
+   "zh": "啊！真可惜呢！",
+   "en": "Ah! What a pity!"
+  },
+  {
+   "id": "5.59",
+   "zh": "唔！好開心啊！",
+   "en": "Hmm! I'm so happy!"
+  },
+  {
+   "id": "5.60",
+   "zh": "今天真好運！竟在地上拾到道具！",
+   "en": "What luck! I found a tool on the ground!"
+  },
+  {
+   "id": "5.61",
+   "zh": "哈哈！勝利了！勝利了！",
+   "en": "Haha! Victory! Victory!"
+  },
+  {
+   "id": "5.62",
+   "zh": "噢！暫時不能取回豆沙包呢！",
+   "en": "Oh! I can't get my dorayaki back for now!"
+  },
+  {
+   "id": "5.63",
+   "zh": "呵呵！想要我的豆沙包，下一次吧！",
+   "en": "Heh heh! You want my dorayaki? Next time!"
+  },
+  {
+   "id": "5.64",
+   "zh": "哈哈！多謝你的豆沙包！嘻嘻！",
+   "en": "Haha! Thanks for the dorayaki! Hee hee!"
+  },
+  {
+   "id": "5.65",
+   "zh": "給我豆沙包吧！",
+   "en": "Give me dorayaki!"
+  },
+  {
+   "id": "5.66",
+   "zh": "呼！真險！",
+   "en": "Phew! That was close!"
+  },
+  {
+   "id": "5.67",
+   "zh": "多謝您！小蜜蜂！",
+   "en": "Thank you, little bee!"
+  },
+  {
+   "id": "5.68",
+   "zh": "有蝸牛屋保護呢！",
+   "en": "The Snail House protects me!"
+  },
+  {
+   "id": "5.69",
+   "zh": "幸得靈魂守衛保護呢！",
+   "en": "Thank goodness for the Soul Guardian!"
+  },
+  {
+   "id": "5.70",
+   "zh": "呵！我在幹什麼呢？",
+   "en": "Huh! What am I doing?"
+  },
+  {
+   "id": "5.71",
+   "zh": "呵！沒有人可看到我！",
+   "en": "Heh! Nobody can see me!"
+  },
+  {
+   "id": "5.72",
+   "zh": "嘻！又省回不少豆沙包！",
+   "en": "Hee! Saved a lot of dorayaki again!"
+  },
+  {
+   "id": "5.73",
+   "zh": "哈！倒霉咪錶真有用！",
+   "en": "Ha! The Misfortune Meter is so useful!"
+  },
+  {
+   "id": "5.74",
+   "zh": "嘩！這道具很貴呢！",
+   "en": "Wow! This tool is expensive!"
+  },
+  {
+   "id": "5.75",
+   "zh": "zzz…zzz…",
+   "en": "zzz...zzz..."
+  },
+  {
+   "id": "5.76",
+   "zh": "啊！不夠豆沙包！",
+   "en": "Ah! Not enough dorayaki!"
+  },
+  {
+   "id": "5.77",
+   "zh": "自製導彈不能使用呢！",
+   "en": "The Homemade Missile can't be used!"
+  },
+  {
+   "id": "5.78",
+   "zh": "謝謝你不收我的豆沙包！",
+   "en": "Thanks for not taking my dorayaki!"
+  },
+  {
+   "id": "5.79",
+   "zh": "這裡沒有存檔！",
+   "en": "There is no save file here!"
+  },
+  {
+   "id": "5.80",
+   "zh": "已經存檔了！",
+   "en": "Saved!"
+  },
+  {
+   "id": "5.81",
+   "zh": "存檔發生錯誤啊！",
+   "en": "An error occurred while saving!"
+  },
+  {
+   "id": "5.82",
+   "zh": "啊！不能使用這個呢！",
+   "en": "Ah! Can't use this one!"
+  },
+  {
+   "id": "5.83",
+   "zh": "咦！為何沒有豆沙包？",
+   "en": "Huh! Why are there no dorayaki?"
+  },
+  {
+   "id": "5.84",
+   "zh": "檔案已存在，要覆蓋嗎？",
+   "en": "The file already exists. Overwrite it?"
+  },
+  {
+   "id": "5.85",
+   "zh": "您確定嗎？",
+   "en": "Are you sure?"
+  },
+  {
+   "id": "5.86",
+   "zh": "您是否要印出証書呢？",
+   "en": "Do you want to print the certificate?"
+  },
+  {
+   "id": "5.87",
+   "zh": "印出的証書是否正確呢？",
+   "en": "Did the certificate print correctly?"
+  },
+  {
+   "id": "5.88",
+   "zh": "是否要再印呢？",
+   "en": "Print again?"
+  },
+  {
+   "id": "5.89",
+   "zh": "真是太好了！謝謝了！",
+   "en": "That's great! Thank you!"
+  },
+  {
+   "id": "5.90",
+   "zh": "好！我可以行兩次了！",
+   "en": "Yes! I can move twice!"
+  },
+  {
+   "id": "5.91",
+   "zh": "好！又再前進！",
+   "en": "Yes! Forward again!"
+  },
+  {
+   "id": "5.92",
+   "zh": "哈哈！大家不要忘了給我雙倍租啊！",
+   "en": "Haha! Don't forget to pay me double rent!"
+  },
+  {
+   "id": "5.93",
+   "zh": "多謝你的豆沙包！",
+   "en": "Thanks for the dorayaki!"
+  },
+  {
+   "id": "5.94",
+   "zh": "多了一塊免費土地啊！",
+   "en": "One more free piece of land!"
+  },
+  {
+   "id": "5.95",
+   "zh": "免費升了一級！",
+   "en": "A free upgrade!"
+  },
+  {
+   "id": "5.96",
+   "zh": "真是太好運了！",
+   "en": "What great luck!"
+  },
+  {
+   "id": "5.97",
+   "zh": "我可以不用交租了！",
+   "en": "I don't have to pay rent!"
+  },
+  {
+   "id": "5.98",
+   "zh": "不用交租！真好！",
+   "en": "No rent! Great!"
+  },
+  {
+   "id": "5.99",
+   "zh": "你們的道具對我沒用了！",
+   "en": "Your tools don't work on me any more!"
+  },
+  {
+   "id": "5.100",
+   "zh": "好！又多了豆沙包！",
+   "en": "Yes! More dorayaki!"
+  },
+  {
+   "id": "5.101",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "5.102",
+   "zh": "啊…唔！睡得真好！",
+   "en": "Ah... hmm! I slept so well!"
+  },
+  {
+   "id": "5.103",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "5.104",
+   "zh": "又多了豆沙包！",
+   "en": "More dorayaki!"
+  },
+  {
+   "id": "5.105",
+   "zh": "道具大平賣！",
+   "en": "Tools on sale!"
+  },
+  {
+   "id": "5.106",
+   "zh": "我的百寶袋在哪裡？",
+   "en": "Where is my 4-D pocket?"
+  },
+  {
+   "id": "5.107",
+   "zh": "不能前進！真沒趣！",
+   "en": "Can't move! How boring!"
+  },
+  {
+   "id": "5.108",
+   "zh": "嗚…不能收租！",
+   "en": "Boo... I can't collect rent!"
+  },
+  {
+   "id": "5.109",
+   "zh": "嗚…不能收租！真慘！",
+   "en": "Boo... I can't collect rent! How awful!"
+  },
+  {
+   "id": "5.110",
+   "zh": "嗚…不能買地！真慘！",
+   "en": "Boo... I can't buy land! How awful!"
+  },
+  {
+   "id": "5.111",
+   "zh": "啊！空地啊！但不能買呢！",
+   "en": "Ah! Empty land! But I can't buy it!"
+  },
+  {
+   "id": "5.112",
+   "zh": "嗚…不能升級！真討厭！",
+   "en": "Boo... I can't upgrade! I hate it!"
+  },
+  {
+   "id": "5.113",
+   "zh": "啊！不能升級呢！",
+   "en": "Ah! I can't upgrade!"
+  },
+  {
+   "id": "5.114",
+   "zh": "為何不讓我買道具呢？",
+   "en": "Why won't you let me buy tools?"
+  },
+  {
+   "id": "5.115",
+   "zh": "暫停營業？",
+   "en": "Closed for business?"
+  },
+  {
+   "id": "5.116",
+   "zh": "不能玩小遊戲！真沒趣！",
+   "en": "Can't play mini-games! How boring!"
+  },
+  {
+   "id": "5.117",
+   "zh": "你們不和我一起玩嗎？",
+   "en": "Won't you play with me?"
+  },
+  {
+   "id": "5.118",
+   "zh": "呼…………呼…",
+   "en": "Snore............ snore..."
+  },
+  {
+   "id": "5.119",
+   "zh": "啊！別將我縮小呀！",
+   "en": "Ah! Don't shrink me!"
+  },
+  {
+   "id": "5.120",
+   "zh": "啊！不要啊！",
+   "en": "Ah! No!"
+  },
+  {
+   "id": "5.121",
+   "zh": "又行倒運了！",
+   "en": "Bad luck again!"
+  },
+  {
+   "id": "5.122",
+   "zh": "啊！真是雙重打擊啊！",
+   "en": "Ah! A double blow!"
+  },
+  {
+   "id": "5.123",
+   "zh": "嘩！我的豆沙包不見了！",
+   "en": "Wow! My dorayaki are gone!"
+  },
+  {
+   "id": "5.124",
+   "zh": "咦？百寶袋裡好像少了東西？",
+   "en": "Huh? Is something missing from my 4-D pocket?"
+  },
+  {
+   "id": "5.125",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "5.126",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "5.127",
+   "zh": "啊！不要呀！",
+   "en": "Ah! No!"
+  },
+  {
+   "id": "5.128",
+   "zh": "啊！不要呀！",
+   "en": "Ah! No!"
+  },
+  {
+   "id": "5.129",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "5.130",
+   "zh": "啊！真是損失慘重！",
+   "en": "Ah! What a heavy loss!"
+  },
+  {
+   "id": "5.131",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "5.132",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "5.133",
+   "zh": "得到了",
+   "en": "Got "
+  },
+  {
+   "id": "5.134",
+   "zh": "失去了",
+   "en": "Lost "
+  },
+  {
+   "id": "5.135",
+   "zh": "！",
+   "en": "!"
+  }
+ ],
+ "shizuka": [
+  {
+   "id": "6.0",
+   "zh": "我是一位人見人愛的女孩子！",
+   "en": "I'm a girl everyone loves!"
+  },
+  {
+   "id": "6.1",
+   "zh": "Yeah！",
+   "en": "Yeah!"
+  },
+  {
+   "id": "6.2",
+   "zh": "幸運之神也幫我呢！",
+   "en": "The goddess of luck is helping me!"
+  },
+  {
+   "id": "6.3",
+   "zh": "真高興！天助我也！",
+   "en": "So happy! Heaven helps me!"
+  },
+  {
+   "id": "6.4",
+   "zh": "啦！啦！啦！啦！",
+   "en": "La! La! La! La!"
+  },
+  {
+   "id": "6.5",
+   "zh": "要加倍努力才行！",
+   "en": "I must try twice as hard!"
+  },
+  {
+   "id": "6.6",
+   "zh": "天無絕人之路！",
+   "en": "Heaven never closes every door!"
+  },
+  {
+   "id": "6.7",
+   "zh": "為什麼會有這樣的下場！",
+   "en": "Why does it end like this!"
+  },
+  {
+   "id": "6.8",
+   "zh": "可能紅顏多薄命是真的！",
+   "en": "Maybe beauties really are ill-fated!"
+  },
+  {
+   "id": "6.9",
+   "zh": "嗚！嗚！欺負人家！",
+   "en": "Boo! Boo! Bullying me!"
+  },
+  {
+   "id": "6.10",
+   "zh": "為什麼連我也要被罰呢！",
+   "en": "Why am I being fined too!"
+  },
+  {
+   "id": "6.11",
+   "zh": "為什麼上天要這樣懲罰我！",
+   "en": "Why is heaven punishing me like this!"
+  },
+  {
+   "id": "6.12",
+   "zh": "又可以跨進一步了！",
+   "en": "One more step forward!"
+  },
+  {
+   "id": "6.13",
+   "zh": "看看有沒有漂亮的衣服！",
+   "en": "Let's see if there are any pretty clothes!"
+  },
+  {
+   "id": "6.14",
+   "zh": "又有新的道具啦！",
+   "en": "New tools again!"
+  },
+  {
+   "id": "6.15",
+   "zh": "都沒有漂亮的衣服！",
+   "en": "No pretty clothes at all!"
+  },
+  {
+   "id": "6.16",
+   "zh": "真開心！又可以和大家一起玩了！",
+   "en": "So happy! I can play with everyone again!"
+  },
+  {
+   "id": "6.17",
+   "zh": "不要低估女孩子的實力啊！",
+   "en": "Don't underestimate a girl's strength!"
+  },
+  {
+   "id": "6.18",
+   "zh": "為何不讓我勝出呢！",
+   "en": "Why won't you let me win!"
+  },
+  {
+   "id": "6.19",
+   "zh": "不要偷看我！",
+   "en": "Don't peek at me!"
+  },
+  {
+   "id": "6.20",
+   "zh": "真舒服！",
+   "en": "So comfortable!"
+  },
+  {
+   "id": "6.21",
+   "zh": "--",
+   "en": "--"
+  },
+  {
+   "id": "6.22",
+   "zh": "--",
+   "en": "--"
+  },
+  {
+   "id": "6.23",
+   "zh": "--",
+   "en": "--"
+  },
+  {
+   "id": "6.24",
+   "zh": "--",
+   "en": "--"
+  },
+  {
+   "id": "6.25",
+   "zh": "為什麼我會輸的？",
+   "en": "Why did I lose?"
+  },
+  {
+   "id": "6.26",
+   "zh": "--",
+   "en": "--"
+  },
+  {
+   "id": "6.27",
+   "zh": "這裡沒有建築物呢！",
+   "en": "There's no building here!"
+  },
+  {
+   "id": "6.28",
+   "zh": "附近一塊空地也沒有！",
+   "en": "Not a single empty plot nearby!"
+  },
+  {
+   "id": "6.29",
+   "zh": "還有道具跟著呢！",
+   "en": "A tool is still following me!"
+  },
+  {
+   "id": "6.30",
+   "zh": "這不是一般的建築物呢！",
+   "en": "This isn't an ordinary building!"
+  },
+  {
+   "id": "6.31",
+   "zh": "附近的土地都是我的，無必要使用道具！",
+   "en": "All the land nearby is mine, no need for a tool!"
+  },
+  {
+   "id": "6.32",
+   "zh": "無法使用！唯有選擇別的吧！",
+   "en": "Can't use it! I'll have to pick another!"
+  },
+  {
+   "id": "6.33",
+   "zh": "噫！原來這個月使用了！",
+   "en": "Oh! I already used it this month!"
+  },
+  {
+   "id": "6.34",
+   "zh": "為什麼！無法選擇對手呢！",
+   "en": "Why! I can't choose an opponent!"
+  },
+  {
+   "id": "6.35",
+   "zh": "噫！用了不能再用？",
+   "en": "Oh! Once used, it can't be used again?"
+  },
+  {
+   "id": "6.36",
+   "zh": "為什麼兩座建築物也沒有啊？",
+   "en": "Why aren't there even two buildings?"
+  },
+  {
+   "id": "6.37",
+   "zh": "噫！沒有位啦！",
+   "en": "Oh! No room!"
+  },
+  {
+   "id": "6.38",
+   "zh": "為什麼沒有人睡覺？",
+   "en": "Why isn't anybody sleeping?"
+  },
+  {
+   "id": "6.39",
+   "zh": "沒有可惡的對手值得對付！",
+   "en": "No nasty opponent worth dealing with!"
+  },
+  {
+   "id": "6.40",
+   "zh": "選擇一個對手吧！",
+   "en": "Choose an opponent!"
+  },
+  {
+   "id": "6.41",
+   "zh": "噫！有建築物呢！",
+   "en": "Oh! There's a building here!"
+  },
+  {
+   "id": "6.42",
+   "zh": "不可以的！這土地不是我的！",
+   "en": "No! This land isn't mine!"
+  },
+  {
+   "id": "6.43",
+   "zh": "沒有建築物呢！",
+   "en": "There's no building!"
+  },
+  {
+   "id": "6.44",
+   "zh": "花一些豆沙包來買地好不好呢？",
+   "en": "Shall I spend some dorayaki on land?"
+  },
+  {
+   "id": "6.45",
+   "zh": "買地來增加勝利的機會好不好呢？",
+   "en": "Shall I buy land to raise my chances of winning?"
+  },
+  {
+   "id": "6.46",
+   "zh": "買新的土地來建造樓房好不好呢？",
+   "en": "Shall I buy new land to build a house?"
+  },
+  {
+   "id": "6.47",
+   "zh": "又有新地啦！",
+   "en": "New land again!"
+  },
+  {
+   "id": "6.48",
+   "zh": "不買地也不代表會輸的！",
+   "en": "Not buying land doesn't mean I'll lose!"
+  },
+  {
+   "id": "6.49",
+   "zh": "升級或是賣地比較好呢？",
+   "en": "Upgrade or sell?"
+  },
+  {
+   "id": "6.50",
+   "zh": "升級或是賣地真難決擇呢！",
+   "en": "Upgrade or sell — such a hard choice!"
+  },
+  {
+   "id": "6.51",
+   "zh": "可以升級真開心！",
+   "en": "So happy I can upgrade!"
+  },
+  {
+   "id": "6.52",
+   "zh": "又可以回復原狀了！",
+   "en": "Back to normal again!"
+  },
+  {
+   "id": "6.53",
+   "zh": "嗚！嗚！真慘！又要賣地！",
+   "en": "Boo! Boo! How awful! Selling land again!"
+  },
+  {
+   "id": "6.54",
+   "zh": "哎瀅！",
+   "en": "Oh no!"
+  },
+  {
+   "id": "6.55",
+   "zh": "又到月結了！",
+   "en": "Month end again!"
+  },
+  {
+   "id": "6.56",
+   "zh": "希望下一次月結快點來呢！",
+   "en": "I hope the next month end comes soon!"
+  },
+  {
+   "id": "6.57",
+   "zh": "要不要分一些豆沙包給你們？",
+   "en": "Shall I share some dorayaki with you?"
+  },
+  {
+   "id": "6.58",
+   "zh": "噢！不要灰心，下次努力吧！",
+   "en": "Oh! Don't lose heart, try again next time!"
+  },
+  {
+   "id": "6.59",
+   "zh": "謝謝你選我！",
+   "en": "Thank you for choosing me!"
+  },
+  {
+   "id": "6.60",
+   "zh": "是誰遺失的？暫時替遺失的人保管吧！",
+   "en": "Who lost this? I'll keep it for them for now!"
+  },
+  {
+   "id": "6.61",
+   "zh": "真高興！我贏了！",
+   "en": "So happy! I won!"
+  },
+  {
+   "id": "6.62",
+   "zh": "噫！今天沒有開門呢！",
+   "en": "Oh! It isn't open today!"
+  },
+  {
+   "id": "6.63",
+   "zh": "機械人小姐好惡呢！",
+   "en": "Robot Girl is so fierce!"
+  },
+  {
+   "id": "6.64",
+   "zh": "交租變收租！真好！",
+   "en": "Paying rent turned into collecting rent! Great!"
+  },
+  {
+   "id": "6.65",
+   "zh": "哈！哈！哈！",
+   "en": "Ha! Ha! Ha!"
+  },
+  {
+   "id": "6.66",
+   "zh": "我在這裡，你看不見嗎？",
+   "en": "I'm right here, can't you see me?"
+  },
+  {
+   "id": "6.67",
+   "zh": "有了小蜜蜂，不能罰我的豆沙包呢！",
+   "en": "With the little bee, my dorayaki can't be fined!"
+  },
+  {
+   "id": "6.68",
+   "zh": "有蝸牛屋保護呢！",
+   "en": "The Snail House protects me!"
+  },
+  {
+   "id": "6.69",
+   "zh": "幸得靈魂守衛保護！",
+   "en": "Thank goodness for the Soul Guardian!"
+  },
+  {
+   "id": "6.70",
+   "zh": "噫！我忘了做什麼呢！？",
+   "en": "Oh! What did I forget to do!?"
+  },
+  {
+   "id": "6.71",
+   "zh": "你看不見我吧！",
+   "en": "You can't see me!"
+  },
+  {
+   "id": "6.72",
+   "zh": "你不能罰我的豆沙包呢！",
+   "en": "You can't fine my dorayaki!"
+  },
+  {
+   "id": "6.73",
+   "zh": "沒想到連惡運也可以變豆沙包！",
+   "en": "I never knew even bad luck could turn into dorayaki!"
+  },
+  {
+   "id": "6.74",
+   "zh": "哎瀅！沒有足夠的豆沙包買道具呢！",
+   "en": "Oh no! Not enough dorayaki to buy tools!"
+  },
+  {
+   "id": "6.75",
+   "zh": "zzz…zzz…",
+   "en": "zzz...zzz..."
+  },
+  {
+   "id": "6.76",
+   "zh": "哎喲！沒有足夠的豆沙包買呢！",
+   "en": "Oh dear! Not enough dorayaki to buy it!"
+  },
+  {
+   "id": "6.77",
+   "zh": "噫！沒有可以選擇的對手呢！",
+   "en": "Oh! No opponent to choose from!"
+  },
+  {
+   "id": "6.78",
+   "zh": "不須要交租，真開心！",
+   "en": "No need to pay rent — so happy!"
+  },
+  {
+   "id": "6.79",
+   "zh": "這裡沒有存檔！",
+   "en": "There is no save file here!"
+  },
+  {
+   "id": "6.80",
+   "zh": "已經存檔了！",
+   "en": "Saved!"
+  },
+  {
+   "id": "6.81",
+   "zh": "存檔發生錯誤啊！",
+   "en": "An error occurred while saving!"
+  },
+  {
+   "id": "6.82",
+   "zh": "這道具不能使用呢！",
+   "en": "This tool can't be used!"
+  },
+  {
+   "id": "6.83",
+   "zh": "騙人的！",
+   "en": "Liar!"
+  },
+  {
+   "id": "6.84",
+   "zh": "檔案已存在，要覆蓋嗎？",
+   "en": "The file already exists. Overwrite it?"
+  },
+  {
+   "id": "6.85",
+   "zh": "您確定嗎？",
+   "en": "Are you sure?"
+  },
+  {
+   "id": "6.86",
+   "zh": "您是否要印出証書呢？",
+   "en": "Do you want to print the certificate?"
+  },
+  {
+   "id": "6.87",
+   "zh": "印出的証書是否正確呢？",
+   "en": "Did the certificate print correctly?"
+  },
+  {
+   "id": "6.88",
+   "zh": "是否要再印呢？",
+   "en": "Print again?"
+  },
+  {
+   "id": "6.89",
+   "zh": "嘩！謝謝你送我的道具！",
+   "en": "Wow! Thank you for the tool!"
+  },
+  {
+   "id": "6.90",
+   "zh": "哈！可以行多一次了！",
+   "en": "Ha! I can move once more!"
+  },
+  {
+   "id": "6.91",
+   "zh": "我多走一次喔！",
+   "en": "I get an extra move!"
+  },
+  {
+   "id": "6.92",
+   "zh": "嘩！可以多收豆沙包！真開心！",
+   "en": "Wow! More dorayaki to collect! So happy!"
+  },
+  {
+   "id": "6.93",
+   "zh": "謝謝！",
+   "en": "Thank you!"
+  },
+  {
+   "id": "6.94",
+   "zh": "是免費的哦！",
+   "en": "It's free!"
+  },
+  {
+   "id": "6.95",
+   "zh": "免費升級呢！",
+   "en": "A free upgrade!"
+  },
+  {
+   "id": "6.96",
+   "zh": "啊！太好了！",
+   "en": "Ah! Wonderful!"
+  },
+  {
+   "id": "6.97",
+   "zh": "啊！不用交租呢！",
+   "en": "Ah! No rent to pay!"
+  },
+  {
+   "id": "6.98",
+   "zh": "哈哈！沒有用的！",
+   "en": "Haha! It's useless!"
+  },
+  {
+   "id": "6.99",
+   "zh": "不可以攻擊我呢！",
+   "en": "You can't attack me!"
+  },
+  {
+   "id": "6.100",
+   "zh": "啊！多謝你的豆沙包了！",
+   "en": "Ah! Thanks for the dorayaki!"
+  },
+  {
+   "id": "6.101",
+   "zh": "--",
+   "en": "--"
+  },
+  {
+   "id": "6.102",
+   "zh": "啊……大家早晨！",
+   "en": "Ah...... good morning, everyone!"
+  },
+  {
+   "id": "6.103",
+   "zh": "--",
+   "en": "--"
+  },
+  {
+   "id": "6.104",
+   "zh": "好多豆沙包啊！太好了！",
+   "en": "So many dorayaki! Wonderful!"
+  },
+  {
+   "id": "6.105",
+   "zh": "減價啊！要買多點道具了！",
+   "en": "A sale! I'll buy more tools!"
+  },
+  {
+   "id": "6.106",
+   "zh": "嗚……不能用有趣的道具了！",
+   "en": "Boo...... I can't use the fun tools!"
+  },
+  {
+   "id": "6.107",
+   "zh": "啊！要休息一會兒！",
+   "en": "Ah! I need a little rest!"
+  },
+  {
+   "id": "6.108",
+   "zh": "嗚……不可以收租呢！",
+   "en": "Boo...... I can't collect rent!"
+  },
+  {
+   "id": "6.109",
+   "zh": "噢！收不到豆沙包了！",
+   "en": "Oh! I can't collect any dorayaki!"
+  },
+  {
+   "id": "6.110",
+   "zh": "啊！不可以買地呢！",
+   "en": "Ah! I can't buy land!"
+  },
+  {
+   "id": "6.111",
+   "zh": "噢！我好想買啊！",
+   "en": "Oh! I really want to buy it!"
+  },
+  {
+   "id": "6.112",
+   "zh": "不能升級真慘呢！",
+   "en": "How awful that I can't upgrade!"
+  },
+  {
+   "id": "6.113",
+   "zh": "嗚……我有豆沙包但……！",
+   "en": "Boo...... I have the dorayaki but......!"
+  },
+  {
+   "id": "6.114",
+   "zh": "噢！不能買道具！",
+   "en": "Oh! I can't buy tools!"
+  },
+  {
+   "id": "6.115",
+   "zh": "開門！開門！我要買東西呢！",
+   "en": "Open up! Open up! I want to buy something!"
+  },
+  {
+   "id": "6.116",
+   "zh": "嗚……不可以玩小遊戲！",
+   "en": "Boo...... I can't play mini-games!"
+  },
+  {
+   "id": "6.117",
+   "zh": "嗚……我也要玩……",
+   "en": "Boo...... I want to play too......"
+  },
+  {
+   "id": "6.118",
+   "zh": "zzz……",
+   "en": "zzz......"
+  },
+  {
+   "id": "6.119",
+   "zh": "啊……",
+   "en": "Ah......"
+  },
+  {
+   "id": "6.120",
+   "zh": "啊！真倒運呢！",
+   "en": "Ah! What bad luck!"
+  },
+  {
+   "id": "6.121",
+   "zh": "嗚……真慘呢！",
+   "en": "Boo...... how awful!"
+  },
+  {
+   "id": "6.122",
+   "zh": "啊！禍不單行！",
+   "en": "Ah! Misfortunes never come alone!"
+  },
+  {
+   "id": "6.123",
+   "zh": "嗚……為什麼要罰我啊！",
+   "en": "Boo...... why fine me!"
+  },
+  {
+   "id": "6.124",
+   "zh": "呀！我的道具不見了！",
+   "en": "Ah! My tool is gone!"
+  },
+  {
+   "id": "6.125",
+   "zh": "--",
+   "en": "--"
+  },
+  {
+   "id": "6.126",
+   "zh": "--",
+   "en": "--"
+  },
+  {
+   "id": "6.127",
+   "zh": "嗚……真慘呢！",
+   "en": "Boo...... how awful!"
+  },
+  {
+   "id": "6.128",
+   "zh": "啊……",
+   "en": "Ah......"
+  },
+  {
+   "id": "6.129",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "6.130",
+   "zh": "啊！真是行倒運啊！",
+   "en": "Ah! Such bad luck!"
+  },
+  {
+   "id": "6.131",
+   "zh": "--",
+   "en": "--"
+  },
+  {
+   "id": "6.132",
+   "zh": "--",
+   "en": "--"
+  },
+  {
+   "id": "6.133",
+   "zh": "得到了",
+   "en": "Got "
+  },
+  {
+   "id": "6.134",
+   "zh": "失去了",
+   "en": "Lost "
+  },
+  {
+   "id": "6.135",
+   "zh": "！",
+   "en": "!"
+  }
+ ],
+ "dorami": [
+  {
+   "id": "7.0",
+   "zh": "大富翁！難不倒我的！",
+   "en": "Monopoly! It can't beat me!"
+  },
+  {
+   "id": "7.1",
+   "zh": "Lucky！Lucky！",
+   "en": "Lucky! Lucky!"
+  },
+  {
+   "id": "7.2",
+   "zh": "今天真好運呢！",
+   "en": "What a lucky day!"
+  },
+  {
+   "id": "7.3",
+   "zh": "萬歲！萬歲！",
+   "en": "Hooray! Hooray!"
+  },
+  {
+   "id": "7.4",
+   "zh": "好運沒法擋！",
+   "en": "Nothing can stop good luck!"
+  },
+  {
+   "id": "7.5",
+   "zh": "為何會這樣的呢！",
+   "en": "Why is this happening!"
+  },
+  {
+   "id": "7.6",
+   "zh": "噢！我的天啊！",
+   "en": "Oh! My goodness!"
+  },
+  {
+   "id": "7.7",
+   "zh": "啊！媽媽……",
+   "en": "Ah! Mummy......"
+  },
+  {
+   "id": "7.8",
+   "zh": "噢！真倒霉！",
+   "en": "Oh! What bad luck!"
+  },
+  {
+   "id": "7.9",
+   "zh": "噢！真倒霉！",
+   "en": "Oh! What bad luck!"
+  },
+  {
+   "id": "7.10",
+   "zh": "完了！完了！",
+   "en": "It's over! It's over!"
+  },
+  {
+   "id": "7.11",
+   "zh": "對我仁慈一點好嗎！",
+   "en": "Be a little kinder to me!"
+  },
+  {
+   "id": "7.12",
+   "zh": "前進！前進！",
+   "en": "Forward! Forward!"
+  },
+  {
+   "id": "7.13",
+   "zh": "買些道具吧！",
+   "en": "Let's buy some tools!"
+  },
+  {
+   "id": "7.14",
+   "zh": "到我大顯神威了！",
+   "en": "Time to show my power!"
+  },
+  {
+   "id": "7.15",
+   "zh": "沒有半點好貨色！",
+   "en": "Not a single good item!"
+  },
+  {
+   "id": "7.16",
+   "zh": "玩遊戲我最在行！",
+   "en": "Games are my thing!"
+  },
+  {
+   "id": "7.17",
+   "zh": "這麼簡單的遊戲難不倒我的！",
+   "en": "Such a simple game can't beat me!"
+  },
+  {
+   "id": "7.18",
+   "zh": "讓你們神氣一會兒吧！",
+   "en": "Enjoy your moment of glory!"
+  },
+  {
+   "id": "7.19",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "7.20",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "7.21",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "7.22",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "7.23",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "7.24",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "7.25",
+   "zh": "下次我一定會……",
+   "en": "Next time I'll definitely......"
+  },
+  {
+   "id": "7.26",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "7.27",
+   "zh": "建築物呢？",
+   "en": "Where's the building?"
+  },
+  {
+   "id": "7.28",
+   "zh": "沒有地方使用呢！",
+   "en": "Nowhere to use it!"
+  },
+  {
+   "id": "7.29",
+   "zh": "後面有人啊！",
+   "en": "Someone is behind me!"
+  },
+  {
+   "id": "7.30",
+   "zh": "這不是普通的建築物呢！",
+   "en": "This isn't an ordinary building!"
+  },
+  {
+   "id": "7.31",
+   "zh": "這地方是我的！",
+   "en": "This place is mine!"
+  },
+  {
+   "id": "7.32",
+   "zh": "沒有人物可使用呢！",
+   "en": "No character to use it on!"
+  },
+  {
+   "id": "7.33",
+   "zh": "這個月用過了！",
+   "en": "Already used this month!"
+  },
+  {
+   "id": "7.34",
+   "zh": "沒有人物可選擇呢！",
+   "en": "No character to choose!"
+  },
+  {
+   "id": "7.35",
+   "zh": "己經有了！",
+   "en": "Already have it!"
+  },
+  {
+   "id": "7.36",
+   "zh": "要有兩座建築物才肯！",
+   "en": "Only with two buildings!"
+  },
+  {
+   "id": "7.37",
+   "zh": "沒有地方站了！",
+   "en": "No room to stand!"
+  },
+  {
+   "id": "7.38",
+   "zh": "沒有人睡著呢！",
+   "en": "Nobody is asleep!"
+  },
+  {
+   "id": "7.39",
+   "zh": "這個不能用！",
+   "en": "This can't be used!"
+  },
+  {
+   "id": "7.40",
+   "zh": "還有多選擇一人呢！",
+   "en": "Pick one more person!"
+  },
+  {
+   "id": "7.41",
+   "zh": "這裡已有建築物！",
+   "en": "There's a building here already!"
+  },
+  {
+   "id": "7.42",
+   "zh": "這裡不是我的呢！",
+   "en": "This isn't mine!"
+  },
+  {
+   "id": "7.43",
+   "zh": "沒有我的建築物！",
+   "en": "None of my buildings!"
+  },
+  {
+   "id": "7.44",
+   "zh": "很便宜呢！",
+   "en": "So cheap!"
+  },
+  {
+   "id": "7.45",
+   "zh": "不錯！不錯！",
+   "en": "Not bad! Not bad!"
+  },
+  {
+   "id": "7.46",
+   "zh": "啊……！",
+   "en": "Ah......!"
+  },
+  {
+   "id": "7.47",
+   "zh": "好吧！",
+   "en": "All right!"
+  },
+  {
+   "id": "7.48",
+   "zh": "下一次吧！",
+   "en": "Next time!"
+  },
+  {
+   "id": "7.49",
+   "zh": "升級還是賣了它好呢！",
+   "en": "Upgrade it or sell it?"
+  },
+  {
+   "id": "7.50",
+   "zh": "啊……∴……！？",
+   "en": "Ah......therefore......!?"
+  },
+  {
+   "id": "7.51",
+   "zh": "升級吧！",
+   "en": "Upgrade!"
+  },
+  {
+   "id": "7.52",
+   "zh": "不捨得吧！",
+   "en": "I can't bear to!"
+  },
+  {
+   "id": "7.53",
+   "zh": "賣了它好嗎？",
+   "en": "Shall I sell it?"
+  },
+  {
+   "id": "7.54",
+   "zh": "呀……！",
+   "en": "Ah......!"
+  },
+  {
+   "id": "7.55",
+   "zh": "呀……到月結了！",
+   "en": "Ah...... month end!"
+  },
+  {
+   "id": "7.56",
+   "zh": "啊……又過一個月了！",
+   "en": "Ah...... another month gone!"
+  },
+  {
+   "id": "7.57",
+   "zh": "我也說過這是難不倒我的呢！哈哈哈……",
+   "en": "I did say it couldn't beat me! Hahaha......"
+  },
+  {
+   "id": "7.58",
+   "zh": "哈哈……又少一個！",
+   "en": "Haha...... one fewer!"
+  },
+  {
+   "id": "7.59",
+   "zh": "你真有眼光！",
+   "en": "You have good taste!"
+  },
+  {
+   "id": "7.60",
+   "zh": "拾到好東西呢！",
+   "en": "Found something good!"
+  },
+  {
+   "id": "7.61",
+   "zh": "勝利了！勝利了！",
+   "en": "Victory! Victory!"
+  },
+  {
+   "id": "7.62",
+   "zh": "啊！是山泥傾瀉嗎？",
+   "en": "Ah! Is it a landslide?"
+  },
+  {
+   "id": "7.63",
+   "zh": "機器人小姐很惡呢！",
+   "en": "Robot Girl is so fierce!"
+  },
+  {
+   "id": "7.64",
+   "zh": "顛倒筆！顛倒筆！交租變收租！",
+   "en": "Reverse Pen! Reverse Pen! Paying rent becomes collecting rent!"
+  },
+  {
+   "id": "7.65",
+   "zh": "多謝你的豆沙包了！",
+   "en": "Thanks for the dorayaki!"
+  },
+  {
+   "id": "7.66",
+   "zh": "哈哈！你看不見我呢！",
+   "en": "Haha! You can't see me!"
+  },
+  {
+   "id": "7.67",
+   "zh": "小蜜蜂！小蜜蜂！",
+   "en": "Little bee! Little bee!"
+  },
+  {
+   "id": "7.68",
+   "zh": "我是一隻大蝸牛！",
+   "en": "I'm a big snail!"
+  },
+  {
+   "id": "7.69",
+   "zh": "靈魂守衛真是天下無敵！",
+   "en": "The Soul Guardian is invincible!"
+  },
+  {
+   "id": "7.70",
+   "zh": "啊！我？你？什麼？什麼？？？",
+   "en": "Ah! Me? You? What? What???"
+  },
+  {
+   "id": "7.71",
+   "zh": "哈哈！你看不見我呢！",
+   "en": "Haha! You can't see me!"
+  },
+  {
+   "id": "7.72",
+   "zh": "不能罰我了！哈哈！",
+   "en": "You can't fine me! Haha!"
+  },
+  {
+   "id": "7.73",
+   "zh": "惡運變了豆沙包呢！",
+   "en": "Bad luck turned into dorayaki!"
+  },
+  {
+   "id": "7.74",
+   "zh": "噢！不夠豆沙包買道具呢！",
+   "en": "Oh! Not enough dorayaki for tools!"
+  },
+  {
+   "id": "7.75",
+   "zh": "zzz…zzz…",
+   "en": "zzz...zzz..."
+  },
+  {
+   "id": "7.76",
+   "zh": "豆沙包不夠呢！",
+   "en": "Not enough dorayaki!"
+  },
+  {
+   "id": "7.77",
+   "zh": "啊！找不到目標！",
+   "en": "Ah! No target found!"
+  },
+  {
+   "id": "7.78",
+   "zh": "真好運！不用交租！",
+   "en": "What luck! No rent!"
+  },
+  {
+   "id": "7.79",
+   "zh": "這裡沒有存檔！",
+   "en": "There is no save file here!"
+  },
+  {
+   "id": "7.80",
+   "zh": "已經存檔了！",
+   "en": "Saved!"
+  },
+  {
+   "id": "7.81",
+   "zh": "存檔發生錯誤啊！",
+   "en": "An error occurred while saving!"
+  },
+  {
+   "id": "7.82",
+   "zh": "用不到這件道具啊！",
+   "en": "Can't use this tool!"
+  },
+  {
+   "id": "7.83",
+   "zh": "啊！遲來一步了！",
+   "en": "Ah! One step too late!"
+  },
+  {
+   "id": "7.84",
+   "zh": "檔案已存在，要覆蓋嗎？",
+   "en": "The file already exists. Overwrite it?"
+  },
+  {
+   "id": "7.85",
+   "zh": "您確定嗎？",
+   "en": "Are you sure?"
+  },
+  {
+   "id": "7.86",
+   "zh": "您是否要印出証書呢？",
+   "en": "Do you want to print the certificate?"
+  },
+  {
+   "id": "7.87",
+   "zh": "印出的証書是否正確呢？",
+   "en": "Did the certificate print correctly?"
+  },
+  {
+   "id": "7.88",
+   "zh": "是否要再印呢？",
+   "en": "Print again?"
+  },
+  {
+   "id": "7.89",
+   "zh": "真好運呢！又多一件道具了！",
+   "en": "What luck! One more tool!"
+  },
+  {
+   "id": "7.90",
+   "zh": "嘩！可以行兩次！",
+   "en": "Wow! I can move twice!"
+  },
+  {
+   "id": "7.91",
+   "zh": "哈哈！多行一次！",
+   "en": "Haha! One extra move!"
+  },
+  {
+   "id": "7.92",
+   "zh": "發達了！",
+   "en": "I'm rich!"
+  },
+  {
+   "id": "7.93",
+   "zh": "發達了！",
+   "en": "I'm rich!"
+  },
+  {
+   "id": "7.94",
+   "zh": "又多一片土地！多謝！",
+   "en": "One more piece of land! Thanks!"
+  },
+  {
+   "id": "7.95",
+   "zh": "好啊！升級了！",
+   "en": "Great! Upgraded!"
+  },
+  {
+   "id": "7.96",
+   "zh": "Ho！ Good Luck！",
+   "en": "Ho! Good luck!"
+  },
+  {
+   "id": "7.97",
+   "zh": "好啊！不用交租！",
+   "en": "Great! No rent!"
+  },
+  {
+   "id": "7.98",
+   "zh": "哈哈！不能罰我了！",
+   "en": "Haha! You can't fine me!"
+  },
+  {
+   "id": "7.99",
+   "zh": "啊！可以安心了！",
+   "en": "Ah! I can relax now!"
+  },
+  {
+   "id": "7.100",
+   "zh": "好啊！多一點豆沙包！",
+   "en": "Great! A few more dorayaki!"
+  },
+  {
+   "id": "7.101",
+   "zh": "--",
+   "en": "--"
+  },
+  {
+   "id": "7.102",
+   "zh": "啊……早晨！",
+   "en": "Ah...... morning!"
+  },
+  {
+   "id": "7.103",
+   "zh": "--",
+   "en": "--"
+  },
+  {
+   "id": "7.104",
+   "zh": "啊！真好運呢！",
+   "en": "Ah! What luck!"
+  },
+  {
+   "id": "7.105",
+   "zh": "是時候多買一點道具了！",
+   "en": "Time to buy a few more tools!"
+  },
+  {
+   "id": "7.106",
+   "zh": "什麼……！？不能使用道具！",
+   "en": "What......!? I can't use tools!"
+  },
+  {
+   "id": "7.107",
+   "zh": "啊！我不能移動？",
+   "en": "Ah! I can't move?"
+  },
+  {
+   "id": "7.108",
+   "zh": "什麼……！？不能收租！",
+   "en": "What......!? I can't collect rent!"
+  },
+  {
+   "id": "7.109",
+   "zh": "噢！我的豆沙包啊！",
+   "en": "Oh! My dorayaki!"
+  },
+  {
+   "id": "7.110",
+   "zh": "啊！為什麼是我呢！",
+   "en": "Ah! Why me!"
+  },
+  {
+   "id": "7.111",
+   "zh": "噢！我的土地啊！",
+   "en": "Oh! My land!"
+  },
+  {
+   "id": "7.112",
+   "zh": "什麼……！？不能升級！",
+   "en": "What......!? I can't upgrade!"
+  },
+  {
+   "id": "7.113",
+   "zh": "為什麼！？為什麼！？不能升級！",
+   "en": "Why!? Why!? I can't upgrade!"
+  },
+  {
+   "id": "7.114",
+   "zh": "噢！不能買道具！？開門呢！開門呢！",
+   "en": "Oh! Can't buy tools!? Open up! Open up!"
+  },
+  {
+   "id": "7.115",
+   "zh": "我要買東西呢！",
+   "en": "I want to buy something!"
+  },
+  {
+   "id": "7.116",
+   "zh": "什麼……！？不能玩小遊戲！",
+   "en": "What......!? No mini-games!"
+  },
+  {
+   "id": "7.117",
+   "zh": "噢！開門呢！開門呢！",
+   "en": "Oh! Open up! Open up!"
+  },
+  {
+   "id": "7.118",
+   "zh": "zzz……",
+   "en": "zzz......"
+  },
+  {
+   "id": "7.119",
+   "zh": "啊……",
+   "en": "Ah......"
+  },
+  {
+   "id": "7.120",
+   "zh": "啊！真倒運呢！",
+   "en": "Ah! Such bad luck!"
+  },
+  {
+   "id": "7.121",
+   "zh": "啊！真倒運呢！",
+   "en": "Ah! Such bad luck!"
+  },
+  {
+   "id": "7.122",
+   "zh": "少少豆沙包，我是不會放在心上的！",
+   "en": "A few dorayaki — I won't lose sleep over it!"
+  },
+  {
+   "id": "7.123",
+   "zh": "幹嘛拿走我的豆沙包啊！",
+   "en": "Why take my dorayaki!"
+  },
+  {
+   "id": "7.124",
+   "zh": "還我的道具來啊！",
+   "en": "Give my tool back!"
+  },
+  {
+   "id": "7.125",
+   "zh": "--",
+   "en": "--"
+  },
+  {
+   "id": "7.126",
+   "zh": "--",
+   "en": "--"
+  },
+  {
+   "id": "7.127",
+   "zh": "哼！小意思！",
+   "en": "Hmph! No big deal!"
+  },
+  {
+   "id": "7.128",
+   "zh": "啊……",
+   "en": "Ah......"
+  },
+  {
+   "id": "7.129",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "7.130",
+   "zh": "啊！真是行倒運！",
+   "en": "Ah! What bad luck!"
+  },
+  {
+   "id": "7.131",
+   "zh": "--",
+   "en": "--"
+  },
+  {
+   "id": "7.132",
+   "zh": "--",
+   "en": "--"
+  },
+  {
+   "id": "7.133",
+   "zh": "得到了",
+   "en": "Got "
+  },
+  {
+   "id": "7.134",
+   "zh": "失去了",
+   "en": "Lost "
+  },
+  {
+   "id": "7.135",
+   "zh": "！",
+   "en": "!"
+  }
+ ],
+ "gian": [
+  {
+   "id": "8.0",
+   "zh": "喂！過來玩！",
+   "en": "Hey! Come and play!"
+  },
+  {
+   "id": "8.1",
+   "zh": "哈哈！好開心呀！真想高歌一曲！",
+   "en": "Haha! I'm so happy I could sing!"
+  },
+  {
+   "id": "8.2",
+   "zh": "嘩哈哈哈哈！",
+   "en": "Wahahahaha!"
+  },
+  {
+   "id": "8.3",
+   "zh": "哈！今天一切都很順利啊！",
+   "en": "Ha! Everything is going smoothly today!"
+  },
+  {
+   "id": "8.4",
+   "zh": "哈！人人期望可達到，我的快樂比天高……",
+   "en": "Ha! Everyone's wishes come true, my happiness is higher than the sky......"
+  },
+  {
+   "id": "8.5",
+   "zh": "啊！可惡呀！",
+   "en": "Ah! Damn it!"
+  },
+  {
+   "id": "8.6",
+   "zh": "激氣呀！",
+   "en": "So annoying!"
+  },
+  {
+   "id": "8.7",
+   "zh": "啊！好煩呀！",
+   "en": "Ah! What a pain!"
+  },
+  {
+   "id": "8.8",
+   "zh": "真想找人出氣呀！",
+   "en": "I need to take it out on someone!"
+  },
+  {
+   "id": "8.9",
+   "zh": "喂！為甚麼搶我的豆沙包呀！",
+   "en": "Hey! Why grab my dorayaki!"
+  },
+  {
+   "id": "8.10",
+   "zh": "啊！我的豆沙包呀！",
+   "en": "Ah! My dorayaki!"
+  },
+  {
+   "id": "8.11",
+   "zh": "呀！激氣呀！激氣呀！",
+   "en": "Argh! So annoying! So annoying!"
+  },
+  {
+   "id": "8.12",
+   "zh": "啊！好累呀！",
+   "en": "Ah! I'm so tired!"
+  },
+  {
+   "id": "8.13",
+   "zh": "嘩！好多道具買呀！",
+   "en": "Wow! So many tools to buy!"
+  },
+  {
+   "id": "8.14",
+   "zh": "要快點試一試！",
+   "en": "I have to try them right away!"
+  },
+  {
+   "id": "8.15",
+   "zh": "都是借別人的比較好！",
+   "en": "Borrowing from others is better!"
+  },
+  {
+   "id": "8.16",
+   "zh": "喂！一齊來玩！讓我表演一下身手吧！",
+   "en": "Hey! Come play! Let me show off my skills!"
+  },
+  {
+   "id": "8.17",
+   "zh": "嘩哈哈哈！你們休想跟我鬥！",
+   "en": "Wahahaha! Don't even think of beating me!"
+  },
+  {
+   "id": "8.18",
+   "zh": "可惡呀！這回不計！我要最來一次！",
+   "en": "Damn! This one doesn't count! I want another go!"
+  },
+  {
+   "id": "8.19",
+   "zh": "--",
+   "en": "--"
+  },
+  {
+   "id": "8.20",
+   "zh": "--",
+   "en": "--"
+  },
+  {
+   "id": "8.21",
+   "zh": "喂！借一些豆沙包給我吧！",
+   "en": "Hey! Lend me some dorayaki!"
+  },
+  {
+   "id": "8.22",
+   "zh": "喂！你知該怎樣做吧！",
+   "en": "Hey! You know what to do!"
+  },
+  {
+   "id": "8.23",
+   "zh": "哈哈！多謝啦！",
+   "en": "Haha! Thanks!"
+  },
+  {
+   "id": "8.24",
+   "zh": "哈！我先走啦！",
+   "en": "Ha! I'm off first!"
+  },
+  {
+   "id": "8.25",
+   "zh": "嘩！不要呀！",
+   "en": "Wow! No!"
+  },
+  {
+   "id": "8.26",
+   "zh": "--",
+   "en": "--"
+  },
+  {
+   "id": "8.27",
+   "zh": "啊！這裡無建築物！",
+   "en": "Ah! No building here!"
+  },
+  {
+   "id": "8.28",
+   "zh": "這裡沒有空地呢！",
+   "en": "There's no empty land here!"
+  },
+  {
+   "id": "8.29",
+   "zh": "有道具跟著！所以用不到啊！",
+   "en": "A tool is following me, so it can't be used!"
+  },
+  {
+   "id": "8.30",
+   "zh": "這並不是普通建築物啊！",
+   "en": "This isn't an ordinary building!"
+  },
+  {
+   "id": "8.31",
+   "zh": "哈！這裡的地是我的。",
+   "en": "Ha! This land is mine."
+  },
+  {
+   "id": "8.32",
+   "zh": "啊！不能用在他們身上！",
+   "en": "Ah! Can't use it on them!"
+  },
+  {
+   "id": "8.33",
+   "zh": "激氣！今個月用了不能再用！",
+   "en": "So annoying! Used this month, can't use it again!"
+  },
+  {
+   "id": "8.34",
+   "zh": "喂！沒有人可用呢！",
+   "en": "Hey! Nobody to use it on!"
+  },
+  {
+   "id": "8.35",
+   "zh": "啊！已經有了！",
+   "en": "Ah! Already have it!"
+  },
+  {
+   "id": "8.36",
+   "zh": "啊！太少建築物了！",
+   "en": "Ah! Too few buildings!"
+  },
+  {
+   "id": "8.37",
+   "zh": "喂！你們快讓位給我！",
+   "en": "Hey! Make room for me!"
+  },
+  {
+   "id": "8.38",
+   "zh": "啊！沒有人睡覺呢！",
+   "en": "Ah! Nobody is sleeping!"
+  },
+  {
+   "id": "8.39",
+   "zh": "這個不能用！",
+   "en": "This can't be used!"
+  },
+  {
+   "id": "8.40",
+   "zh": "還是找其他人吧！",
+   "en": "Better find someone else!"
+  },
+  {
+   "id": "8.41",
+   "zh": "啊！激死了！有了建築物便不能用這道具呀！",
+   "en": "Ah! Infuriating! Can't use this tool once there's a building!"
+  },
+  {
+   "id": "8.42",
+   "zh": "這個地方不是我的！",
+   "en": "This place isn't mine!"
+  },
+  {
+   "id": "8.43",
+   "zh": "可惡！沒有建築物呢！",
+   "en": "Damn! No building!"
+  },
+  {
+   "id": "8.44",
+   "zh": "買下這地方好不好呢？",
+   "en": "Shall I buy this place?"
+  },
+  {
+   "id": "8.45",
+   "zh": "啊！能夠買地了！",
+   "en": "Ah! I can buy land!"
+  },
+  {
+   "id": "8.46",
+   "zh": "哈！哈！又可買地了！",
+   "en": "Ha! Ha! Land to buy again!"
+  },
+  {
+   "id": "8.47",
+   "zh": "喂！我要這裡！",
+   "en": "Hey! I want this spot!"
+  },
+  {
+   "id": "8.48",
+   "zh": "不買！我不買呀！",
+   "en": "No! I'm not buying!"
+  },
+  {
+   "id": "8.49",
+   "zh": "啊呵呵呵！升級還是賣地好呢？",
+   "en": "Ahahaha! Upgrade or sell?"
+  },
+  {
+   "id": "8.50",
+   "zh": "哈哈哈！終於可以回到這裡升級了！",
+   "en": "Hahaha! Finally back here to upgrade!"
+  },
+  {
+   "id": "8.51",
+   "zh": "哈哈哈！升級了！",
+   "en": "Hahaha! Upgraded!"
+  },
+  {
+   "id": "8.52",
+   "zh": "我不要這裡啦！",
+   "en": "I don't want this place!"
+  },
+  {
+   "id": "8.53",
+   "zh": "啊！賣了它好不好呢？",
+   "en": "Ah! Shall I sell it?"
+  },
+  {
+   "id": "8.54",
+   "zh": "噢呀！",
+   "en": "Oh no!"
+  },
+  {
+   "id": "8.55",
+   "zh": "啊！終於到月結了！",
+   "en": "Ah! Finally month end!"
+  },
+  {
+   "id": "8.56",
+   "zh": "又是大顯身手的時間！",
+   "en": "Time to show off again!"
+  },
+  {
+   "id": "8.57",
+   "zh": "哈哈！你們休想和我鬥！",
+   "en": "Haha! Don't even think of fighting me!"
+  },
+  {
+   "id": "8.58",
+   "zh": "哈！沒用的人快消失吧！",
+   "en": "Ha! Useless people, disappear!"
+  },
+  {
+   "id": "8.59",
+   "zh": "哈！是時候大顯身手了！",
+   "en": "Ha! Time to show my skills!"
+  },
+  {
+   "id": "8.60",
+   "zh": "誰掉了東西？哈！不過現在是我的了！",
+   "en": "Who dropped this? Ha! It's mine now!"
+  },
+  {
+   "id": "8.61",
+   "zh": "哈哈哈！我始終是最終的勝利者！",
+   "en": "Hahaha! I'm always the final winner!"
+  },
+  {
+   "id": "8.62",
+   "zh": "喂！有無人呀！啊！關門了呢！",
+   "en": "Hey! Anybody there? Ah! It's closed!"
+  },
+  {
+   "id": "8.63",
+   "zh": "啊！機械人小姐發惡了！",
+   "en": "Ah! Robot Girl is angry!"
+  },
+  {
+   "id": "8.64",
+   "zh": "哈！真好！交租變收租！",
+   "en": "Ha! Great! Paying rent becomes collecting rent!"
+  },
+  {
+   "id": "8.65",
+   "zh": "哈哈！給我吧！",
+   "en": "Haha! Hand it over!"
+  },
+  {
+   "id": "8.66",
+   "zh": "哈！你是看不見我的！",
+   "en": "Ha! You can't see me!"
+  },
+  {
+   "id": "8.67",
+   "zh": "誰人斗擔拿我的豆沙包！",
+   "en": "Who dares take my dorayaki!"
+  },
+  {
+   "id": "8.68",
+   "zh": "這些東西對我沒用的！",
+   "en": "These things are useless against me!"
+  },
+  {
+   "id": "8.69",
+   "zh": "看！我是天下無敵的！",
+   "en": "Look! I'm invincible!"
+  },
+  {
+   "id": "8.70",
+   "zh": "啊！我好像忘記了什麼！？",
+   "en": "Ah! I think I forgot something!?"
+  },
+  {
+   "id": "8.71",
+   "zh": "你是看不到我的！哈哈哈！",
+   "en": "You can't see me! Hahaha!"
+  },
+  {
+   "id": "8.72",
+   "zh": "哈哈！找回我的豆沙包了！",
+   "en": "Haha! Got my dorayaki back!"
+  },
+  {
+   "id": "8.73",
+   "zh": "哈哈哈！惡運變了好運呢！",
+   "en": "Hahaha! Bad luck turned into good luck!"
+  },
+  {
+   "id": "8.74",
+   "zh": "啊！這麼貴！不能買了！",
+   "en": "Ah! So expensive! Can't buy it!"
+  },
+  {
+   "id": "8.75",
+   "zh": "zzz…zzz…",
+   "en": "zzz...zzz..."
+  },
+  {
+   "id": "8.76",
+   "zh": "嘩！真貴呢！",
+   "en": "Wow! So expensive!"
+  },
+  {
+   "id": "8.77",
+   "zh": "啊！算了！今天放過他們吧！",
+   "en": "Ah! Forget it! I'll let them off today!"
+  },
+  {
+   "id": "8.78",
+   "zh": "哈！不用交租了！",
+   "en": "Ha! No rent!"
+  },
+  {
+   "id": "8.79",
+   "zh": "這裡沒有存檔！",
+   "en": "There is no save file here!"
+  },
+  {
+   "id": "8.80",
+   "zh": "已經存檔了！",
+   "en": "Saved!"
+  },
+  {
+   "id": "8.81",
+   "zh": "存檔發生錯誤啊！",
+   "en": "An error occurred while saving!"
+  },
+  {
+   "id": "8.82",
+   "zh": "啊！激氣！不能使用！",
+   "en": "Ah! So annoying! Can't use it!"
+  },
+  {
+   "id": "8.83",
+   "zh": "可惡呀！竟然沒人放下豆沙包！",
+   "en": "Damn! Nobody left any dorayaki!"
+  },
+  {
+   "id": "8.84",
+   "zh": "檔案已存在，要覆蓋嗎？",
+   "en": "The file already exists. Overwrite it?"
+  },
+  {
+   "id": "8.85",
+   "zh": "您確定嗎？",
+   "en": "Are you sure?"
+  },
+  {
+   "id": "8.86",
+   "zh": "您是否要印出証書呢？",
+   "en": "Do you want to print the certificate?"
+  },
+  {
+   "id": "8.87",
+   "zh": "印出的証書是否正確呢？",
+   "en": "Did the certificate print correctly?"
+  },
+  {
+   "id": "8.88",
+   "zh": "是否要再印呢？",
+   "en": "Print again?"
+  },
+  {
+   "id": "8.89",
+   "zh": "這是我的了！",
+   "en": "This is mine now!"
+  },
+  {
+   "id": "8.90",
+   "zh": "行兩次！哈哈！你們有難了！",
+   "en": "Two moves! Haha! You're in trouble!"
+  },
+  {
+   "id": "8.91",
+   "zh": "我的身手快了呢！",
+   "en": "I'm getting faster!"
+  },
+  {
+   "id": "8.92",
+   "zh": "你們快給我雙倍豆沙包吧！",
+   "en": "Hurry up and give me double dorayaki!"
+  },
+  {
+   "id": "8.93",
+   "zh": "你們的豆沙包是我的了！",
+   "en": "Your dorayaki are mine!"
+  },
+  {
+   "id": "8.94",
+   "zh": "為何只給一塊地啊！",
+   "en": "Why only one piece of land!"
+  },
+  {
+   "id": "8.95",
+   "zh": "升多一些吧！",
+   "en": "Upgrade a few more!"
+  },
+  {
+   "id": "8.96",
+   "zh": "我一向都是這樣好運的！",
+   "en": "I've always been this lucky!"
+  },
+  {
+   "id": "8.97",
+   "zh": "誰敢拿我的豆沙包！",
+   "en": "Who dares take my dorayaki!"
+  },
+  {
+   "id": "8.98",
+   "zh": "我當然不用交租了！",
+   "en": "Of course I don't pay rent!"
+  },
+  {
+   "id": "8.99",
+   "zh": "誰敢攻擊我！",
+   "en": "Who dares attack me!"
+  },
+  {
+   "id": "8.100",
+   "zh": "豆沙包是我的啦！",
+   "en": "The dorayaki are mine!"
+  },
+  {
+   "id": "8.101",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "8.102",
+   "zh": "啊……睡著了嗎？",
+   "en": "Ah...... did I fall asleep?"
+  },
+  {
+   "id": "8.103",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "8.104",
+   "zh": "這些是我應得的豆沙包！",
+   "en": "These dorayaki are what I deserve!"
+  },
+  {
+   "id": "8.105",
+   "zh": "你們不可買道具！全是我的！",
+   "en": "None of you may buy tools! They're all mine!"
+  },
+  {
+   "id": "8.106",
+   "zh": "禁止我用道具！",
+   "en": "Banning me from tools!"
+  },
+  {
+   "id": "8.107",
+   "zh": "過胖了嗎？",
+   "en": "Have I got too fat?"
+  },
+  {
+   "id": "8.108",
+   "zh": "你們不給我豆沙包！",
+   "en": "You won't give me dorayaki!"
+  },
+  {
+   "id": "8.109",
+   "zh": "可惡！豆沙包應是我的！",
+   "en": "Damn! The dorayaki should be mine!"
+  },
+  {
+   "id": "8.110",
+   "zh": "我有豆沙包！為什麼不讓我買！",
+   "en": "I have dorayaki! Why won't you let me buy!"
+  },
+  {
+   "id": "8.111",
+   "zh": "可惡！我才不會買呢！",
+   "en": "Damn! I wasn't going to buy anyway!"
+  },
+  {
+   "id": "8.112",
+   "zh": "真可惡！有豆沙包也不能升級！",
+   "en": "Damn it! I have dorayaki but can't upgrade!"
+  },
+  {
+   "id": "8.113",
+   "zh": "為什麼我不能升級呀！",
+   "en": "Why can't I upgrade!"
+  },
+  {
+   "id": "8.114",
+   "zh": "有豆沙包也不賣給我！",
+   "en": "I have dorayaki and you still won't sell to me!"
+  },
+  {
+   "id": "8.115",
+   "zh": "我有豆沙包啊！為甚麼不賣給我！",
+   "en": "I have dorayaki! Why won't you sell to me!"
+  },
+  {
+   "id": "8.116",
+   "zh": "你們竟敢不讓我一起玩！",
+   "en": "You dare leave me out of the game!"
+  },
+  {
+   "id": "8.117",
+   "zh": "我才不玩呢！",
+   "en": "I don't want to play anyway!"
+  },
+  {
+   "id": "8.118",
+   "zh": "呼…………呼…",
+   "en": "Snore............ snore..."
+  },
+  {
+   "id": "8.119",
+   "zh": "呀！我不要縮小啊！",
+   "en": "Argh! I don't want to shrink!"
+  },
+  {
+   "id": "8.120",
+   "zh": "可惡！真倒霉！",
+   "en": "Damn! Bad luck!"
+  },
+  {
+   "id": "8.121",
+   "zh": "我不怕倒運的！",
+   "en": "I'm not afraid of bad luck!"
+  },
+  {
+   "id": "8.122",
+   "zh": "罰得太多了吧！",
+   "en": "That's too big a fine!"
+  },
+  {
+   "id": "8.123",
+   "zh": "嘩！我的豆沙包不見了！",
+   "en": "Wow! My dorayaki are gone!"
+  },
+  {
+   "id": "8.124",
+   "zh": "咦？誰拿了我的道具？",
+   "en": "Huh? Who took my tool?"
+  },
+  {
+   "id": "8.125",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "8.126",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "8.127",
+   "zh": "呀！",
+   "en": "Argh!"
+  },
+  {
+   "id": "8.128",
+   "zh": "啊啊啊……",
+   "en": "Aaah......"
+  },
+  {
+   "id": "8.129",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "8.130",
+   "zh": "啊！不是吧！",
+   "en": "Ah! No way!"
+  },
+  {
+   "id": "8.131",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "8.132",
+   "zh": "---",
+   "en": "---"
+  },
+  {
+   "id": "8.133",
+   "zh": "得到了",
+   "en": "Got "
+  },
+  {
+   "id": "8.134",
+   "zh": "失去了",
+   "en": "Lost "
+  },
+  {
+   "id": "8.135",
+   "zh": "！",
+   "en": "!"
+  }
+ ]
+}
