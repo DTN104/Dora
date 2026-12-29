@@ -106,10 +106,11 @@
   table.rank { border-collapse:separate; border-spacing:0; width:100%; } table.rank td { padding:6px 12px; border-bottom:2px solid var(--panel-2); } table.rank tr:first-child td { font-weight:800; }
 
   /* mini-game frame */
-  #mgwrap { position:absolute; inset:0; background:rgba(10,14,24,.88); display:flex; align-items:center; justify-content:center; z-index:20; }
+  #mgwrap { position:fixed; inset:0; background:rgba(10,14,24,.88); display:flex; align-items:center; justify-content:center; z-index:20; }
   #mgbox { display:flex; flex-direction:column; align-items:center; gap:10px; max-width:100%; }
-  #mgc { width:min(960px,96vw); height:auto; aspect-ratio:4/3; image-rendering:pixelated; background:#000; border:4px solid var(--line); border-radius:var(--r-sm); box-shadow:0 6px 0 var(--line); touch-action:none; }
+  #mgc { width:min(960px,96vw,calc((100vh - 108px) * 4 / 3)); height:auto; aspect-ratio:4/3; image-rendering:pixelated; background:#000; border:4px solid var(--line); border-radius:var(--r-sm); box-shadow:0 6px 0 var(--line); touch-action:none; }
   #mghint { color:#fff; background:rgba(255,248,231,.12); border-radius:var(--r-sm); padding:6px 12px; font:600 13px/1.4 var(--font-body); max-width:min(960px,96vw); text-align:center; } #mghint b { font-family:var(--font-display); color:var(--yellow); } #mghint span { color:#aab; font-size:12px; }
+  @media (max-height:520px) { #mgbox { gap:4px; } #mgc { width:min(960px,96vw,calc((100vh - 70px) * 4 / 3)); border-width:2px; box-shadow:none; } #mghint { font-size:10px; line-height:1.25; padding:2px 8px; max-width:96vw; } #mghint span { font-size:10px; } }
 </style>
 </head>
 <body>
@@ -138,8 +139,8 @@
   </div>
   <div id="overlay"><div class="modal" id="modal"></div></div>
 </div>
-<script src="js/minigames.js?v=0.10.21"></script>
-<script src="js/game.js?v=0.10.21"></script>
+<script src="js/minigames.js?v=0.10.22"></script>
+<script src="js/game.js?v=0.10.22"></script>
 <script>
 // scale the fixed 960×640 stage to the window (keeps aspect, centred); F11 / the link toggles browser fullscreen
 function fitWrap() { const w = document.getElementById("wrap"); const s = Math.min(window.innerWidth / 960, window.innerHeight / 640); w.style.transform = `scale(${s})`; w.style.left = Math.max(0, (window.innerWidth - 960 * s) / 2) + "px"; w.style.top = Math.max(0, (window.innerHeight - 640 * s) / 2) + "px"; window.__stageScale = s; }

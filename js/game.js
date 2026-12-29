@@ -6,7 +6,7 @@
    Rules marked [ASSUMPTION] are not reverse-engineered yet (v0.9.6: none left; "remake addition" marks things the alpha does not have).
    js/minigames.js holds the 8 mini-games; data/*.json and assets/ are exported by ../tools. */
 'use strict';
-const VERSION = '0.10.21';   // shown on the title screen; bump together with index.html's ?v= tags
+const VERSION = '0.10.22';   // shown on the title screen; bump together with index.html's ?v= tags
 
 // ---------------------------------------------------------------- rules (exe addresses in comments)
 const RULES = {
@@ -790,7 +790,8 @@ async function moveOnce(p) {
     p.steps++;
     // while passing: shop (type 5) and mine (type 6) next to the road are entered right away (state 7)
     const tun = G.objects.find(o => o.kind === 'tunnel' && o.x === nx && o.y === ny);
-    if (tun) { p.shrunk = !p.shrunk; p.tunnelShrunk = p.shrunk; say(p, p.shrunk ? (line(p, 119) || 'Shrunk by the tunnel!') : 'Back to normal size!'); setAnim(p, ST.walk); p.anim.walking = true; p.anim.from = [nx, ny]; p.anim.to = [nx, ny]; p.anim.t0 = performance.now(); await sleep(400); }
+    if (tun) { p.shrunk = !p.shrunk; p.tunnelShrunk = p.shrunk ? nx + ',' + ny : false;   // remembers which tunnel did it: the shrink ends when that tunnel is gone (dayEnd)
+      say(p, p.shrunk ? (line(p, 119) || 'Shrunk by the tunnel!') : 'Back to normal size!'); setAnim(p, ST.walk); p.anim.walking = true; p.anim.from = [nx, ny]; p.anim.to = [nx, ny]; p.anim.t0 = performance.now(); await sleep(400); }
     const beside = B.beside[nx + ',' + ny];
     if (!p.robotTurn) {
       if (beside && beside.kind === 'shop' && !p.shopVisited) { p.shopVisited = true; if (has(p, A.SHOP)) await shop(p); else { say(p, 'Cannot buy tools right now.'); await sleep(500); } }
@@ -1478,8 +1479,13 @@ async function dayEnd() {
   if (G.shopDiscountDays) G.shopDiscountDays--;
   if (G.crazyDays) G.crazyDays--;
   G.objects = G.objects.filter(o => { if (o.days !== undefined) o.days--; return o.days === undefined || o.days > 0; });
+  // a tunnel's shrink lasts as long as the tunnel: once it has expired its victims grow back (outside the Unlucky Zone / Shrink Flashlight)
+  for (const p of alive()) if (p.tunnelShrunk && !G.objects.some(o => o.kind === 'tunnel' && o.x + ',' + o.y === p.tunnelShrunk)) {
+    p.tunnelShrunk = false;
+    if (p.shrunk && !G.board.inUnlucky(p.x, p.y) && !hasStatus(p, 'shrink')) { p.shrunk = false; setAnim(p, p.sleeping ? ST.sleep : idleState(p)); }
+  }
   if (G.mineClosedDays) G.mineClosedDays--;
-  const prevMonth = G.date.getMonth();
+  const prevMonth = G.date.getMonth(); const ended = new Date(G.date);
   G.date = new Date(G.date); G.date.setDate(G.date.getDate() + 1); G.dayIndex++;
   if (G.cheatMoney || G.cheatTools) { const h = G.players.find(q => !q.ai && !q.out) || G.players[0]; if (G.cheatMoney) h.money += 1000; if (G.cheatTools) for (const i of Object.keys(TOOLS)) h.tools[i] = (h.tools[i] || 0) + 1; G.cheatMoney = G.cheatTools = false; }
   await debtCheck();
@@ -1487,11 +1493,11 @@ async function dayEnd() {
     G.inflation += (rnd(20) + 40) / 100;
     boardMusic();
     say(null, `A new month! Prices rise: inflation is now ×${G.inflation.toFixed(2)}.`); await sleep(900);
-    await settle(alive());
+    await settle(alive(), ended);
   }
   snapshot(); updateHUD();
 }
-async function settle(players) { // FUN_004832a8 month-end income
+async function settle(players, when = G.date) {   // when: a day of the month being settled (dayEnd passes the month that just ended) // FUN_004832a8 month-end income
   const rows = [];
   for (const p of players) {
     const income = F(lotsOf(p).reduce((s, l) => s + basePrice(l) * RULES.incomeFactor[l.level], 0));
@@ -1500,7 +1506,7 @@ async function settle(players) { // FUN_004832a8 month-end income
   }
   music(9);
   const ranked = G.players.map((p, i) => ({ p, i, worth: worth(p) })).sort((a, b) => b.worth - a.worth);
-  await modal(`<h2>Month end — ${G.date.toLocaleString('en', { month: 'long' })}</h2><table class="rank"><tr><th>Player</th><th>Land income</th><th>Walking bonus</th><th>Mine</th><th>Net worth</th></tr>` +
+  await modal(`<h2>Month end — ${when.toLocaleString('en', { month: 'long' })}</h2><table class="rank"><tr><th>Player</th><th>Land income</th><th>Walking bonus</th><th>Mine</th><th>Net worth</th></tr>` +
     rows.map(r => `<tr><td style="color:${COLOR_HEX[COLORS[r.p.color]]}">${name(r.p)}</td><td>+${r.income}</td><td>+${r.walk}</td><td>${F(r.p.deposit + r.p.accrued)}</td><td>${worth(r.p)}</td></tr>`).join('') + `</table><p>Ranking: ${ranked.map((r, k) => `${k + 1}. ${name(r.p)}`).join(' · ')}</p>`, [{ label: 'Continue' }]);
   for (const r of rows) { say(r.p, line(r.p, 55)); await sleep(400); }
   boardMusic(); updateHUD();

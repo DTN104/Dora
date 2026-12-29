@@ -174,10 +174,13 @@ const MG = (() => {
     aiInput(p) {
       const R = this.ref, slot = this.P[p.i].slot, hard = this.P[p.i].hard, react = Math.max(hard ? 0 : 1, ([3, 5, 1, 4, 3, 2, 3][slot] || 3) - (hard ? 2 : 0)), acc = Math.min(5, ([4, 5, 1, 2, 3, 4, 4][slot] || 4) + (hard ? 1 : 0));
       const w = R.st === 2 ? react * 2 + 8 : R.st === 3 ? react * 2 + 6 : R.st === 5 ? react * 2 : 0;
-      const hit = w === 0 || rnd(w) === 0, err = rnd((6 - acc) * (R.real ? 20 : 60)) === 0;
-      if (!hit && !err) return {};
-      const diff = R.pose ^ p.pose; let btn = diff === 0 ? 0 : (diff & 1) ? 4 : 8;
-      if (err) btn = btn === 4 ? 8 : 4;   // exe: the error roll flips the button (its double "if" ends up on button 4, read as the intent)
+      const hit = w === 0 || rnd(w) === 0;
+      if (!hit) return {};
+      const diff = R.pose ^ p.pose; if (diff === 0) return {};   // already matching: nothing to do
+      let btn = (diff & 1) ? 4 : 8;
+      // remake: the error is rolled once per move the AI makes (wrong flag), not on every tick — rolled per tick it put every computer player
+      // in a wrong pose most of the time and they were all out after the first few referee moves
+      if (rnd((6 - acc) * (R.real ? 20 : 60)) === 0) btn = btn === 4 ? 8 : 4;   // exe: the error roll flips the button (its double "if" ends up on button 4, read as the intent)
       return btn === 4 ? { ad: true } : btn === 8 ? { bd: true } : {};
     }
     wrong(p) { p.st = 4; p.an.set(50 + p.i, false); p.mark = new Anim('1', 54 + p.i, false); }
@@ -356,7 +359,7 @@ const MG = (() => {
       }
       if (this.timer <= 0) { this.done = true; for (const p of this.pl) if (p) this.prize[p.i] = Math.floor(p.n * 20 * G.inflation); }
     }
-    aiInput(p) { if (++p.think < (SK(this.P[p.i]) + 2) * 6 + rnd(20)) return {}; p.think = 0; const wrong = rnd(SK(this.P[p.i]) + 4) === 0; const c = wrong ? 1 - p.target : p.target; return c === 0 ? { ad: true } : { bd: true }; }
+    aiInput(p) { if (++p.think < (SK(this.P[p.i]) + 2) * 6 + rnd(20)) return {}; p.think = 0; const wrong = rnd(SK(this.P[p.i]) + 4) === 0; const right = p.rows[1].indexOf(p.rows[2][p.target]); const c = wrong ? 1 - right : right; return c === 0 ? { ad: true } : { bd: true }; }
     draw(ctx) {
       pcx(ctx, '6', 0, 0, 0);
       for (const p of this.pl) if (p) {
@@ -384,7 +387,7 @@ const MG = (() => {
         if (!p) continue; const k = this.P[p.i].ai ? this.aiInput(p) : inp[p.i];
         if (p.st === 8) {   // on the trampoline: press on frames 10–11 for the full +40 power (FUN_0042c560)
           p.tramp.tick();
-          if (k.ad && !p.pressed) { const f = p.tramp.f; let add = f < 10 ? f * 2 + 10 : f < 12 ? 0x28 : 0x1e - f * 2; add = Math.max(0, add); p.power += add; p.pressed = true; p.pop = { t: 30, s: add >= 40 ? 'PERFECT!' : add >= 26 ? 'GOOD' : add > 0 ? 'early' : 'late' }; }
+          if (k.ad && !p.pressed) { const f = p.tramp.f; let add = f < 10 ? f * 2 + 10 : f < 12 ? 0x28 : 0x1e - f * 2; add = Math.max(0, add); p.power += add; p.pressed = true; p.pop = { t: 30, s: add >= 40 ? 'PERFECT!' : f >= 12 ? 'late' : add >= 26 ? 'GOOD' : 'early' }; }
           if (p.tramp.f >= p.tramp.nf - 1) { p.st = 1; p.v = p.power; p.tramp.f = 0; p.pressed = false; p.fly.f = 0; p.fly.done = false; snd(14); }
         } else if (p.st === 1) { p.h += Math.min(p.v, 0x30); p.v--; p.fly.tick(); if (p.v < 1) { p.st = 4; p.v = 1; } }
         else if (p.st === 4) { p.h -= Math.min(p.v, 0x30); p.v++; if (p.h < 0) { p.h = 0; p.st = 8; p.power = p.power < 15 ? 5 : p.power - 10; } }

@@ -1,9 +1,10 @@
-# Doraemon Monopoly — English Remake (prototype v0.10.21)
+# Doraemon Monopoly — English Remake (prototype v0.10.22)
 
 A browser rewrite, in English, of **《叮噹大富翁》 (Doraemon Monopoly)**, the 1998 Windows CD game by
 Gameone Systems Ltd. (Hong Kong), alpha build "v2.4a / Alpha 3.0" made for Soft-World (智冠).
 All graphics, map layout and text come from the original disc, extracted with the tools in `../tools`;
 the rules come from decompiling `Doraemon.exe` (REA + Ghidra), see `docs/doraemon-monopoly-analysis.md`.
+v0.10.22 — playtest fixes: a **Shrinking Tunnel**'s shrink now ends when that tunnel expires (its victims stayed tiny for the rest of the game); the month-end table is titled with the month that ended, not the new one; the **Gadget Ladder** computer players pick the box that holds the marked gadget (they chose by the arrow's side — a coin flip); the **Flag** computer players roll their mistake once per move instead of every tick (they were all out within a few referee moves); the **Trampoline** calls a late press "late" (it said "early"); the mini-game screen fits short / phone-landscape windows.
 v0.10.21 adds two remake-only gadgets (ids 42–43, own icons in `assets/tools/`, own price / text in `TOOLS`): **Choice Dice** (180) — on your next move you pick the number of steps (1–6; AI scores each count by where it could land) — and **Return Rope** (140) — after your next move, whatever happened where you landed (hole included), you are pulled back to the square where it was tied. Both are in the shop and in the AI's shopping / use lists; Yellow Doraemon and GO2ALLTOOLS include them.
 v0.10.20: Yellow Doraemon is always in the character lists (no cheat / unlock needed).
 v0.10.19: the Sage gets a face in the speech bubble (`assets/portraits/sage.png`, cut from his events.dat sprite — the rank-S badge was shown before) and is drawn 1.7× in his scene (the alpha's 59×88 figure looked tiny next to the players). Falling into a hole no longer shrinks the player on the spot: as in the exe (FUN_0043c073 sets flag 0x400 only after fall → appear → sad → idle) he keeps his size until his next move, because an animation keeps the size table it started with.
