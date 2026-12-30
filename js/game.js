@@ -6,7 +6,7 @@
    Rules marked [ASSUMPTION] are not reverse-engineered yet (v0.9.6: none left; "remake addition" marks things the alpha does not have).
    js/minigames.js holds the 8 mini-games; data/*.json and assets/ are exported by ../tools. */
 'use strict';
-const VERSION = '0.12.2';   // shown on the title screen; bump together with index.html's ?v= tags
+const VERSION = '0.12.3';   // shown on the title screen; bump together with index.html's ?v= tags
 
 // ---------------------------------------------------------------- rules (exe addresses in comments)
 const RULES = {
@@ -341,6 +341,12 @@ class Board {
       this.beside[x + ',' + y] = { lot: this.lotAt[nx + ',' + ny] || null, kind: this.special[nx + ',' + ny] || null }; break;
     }
     this.roadList = [...this.road].map(k => k.split(',').map(Number));
+    // Squares a player may be dropped on: the road network of the start squares plus the Unlucky Zone. The maps also mark lone squares as
+    // road that connect to nothing (maps 1, 3, 6, 7) and the hidden sky road — landing there by teleport was a dead end for the rest of the game.
+    const flood = (sx, sy) => { const seen = new Set(); const st = [[sx, sy]]; while (st.length) { const [x, y] = st.pop(); const k = x + ',' + y; if (seen.has(k) || !this.road.has(k)) continue; seen.add(k); for (const [dx, dy] of DIRS) st.push([x + dx, y + dy]); } return seen; };
+    const a0 = map.aux; this.mainRoad = flood(a0[1], a0[2]);
+    this.dropCells = new Set([...this.mainRoad, ...flood(a0[17], a0[18])]);
+    this.mainList = this.roadList.filter(([x, y]) => this.mainRoad.has(x + ',' + y)); this.dropList = this.roadList.filter(([x, y]) => this.dropCells.has(x + ',' + y));
     // map "aux" block (entry 2 of map0000.dat, copied to map object +0xE4): start points, point 3 (Unlucky Zone entry), rect 3 (Unlucky Zone)
     const a = map.aux;
     this.starts = [0, 1, 2, 3].map(i => ({ dir: a[13 + i] & 3, x: a[i * 3 + 1], y: a[i * 3 + 2] }));   // aux[0] is the map number; aux[13..16] = facing of each start (FUN_0047f402, map +0x118)
@@ -357,7 +363,7 @@ class Board {
   // is at least √20 squares away, and is NOT in the column band or the row band of rect 1 or rect 3 (the exe tests x-range OR y-range, not the rectangle)
   warpTargets(px, py) {
     const r0 = this.rects[0], band = (r, x, y) => (x >= r.x1 && x <= r.x2) || (y >= r.y1 && y <= r.y2);
-    return this.roadList.filter(([x, y]) => (x - px) ** 2 + (y - py) ** 2 >= 20 && x + y > r0.x1 + r0.y1 && x + y < r0.x2 + r0.y2 && x - y > r0.x1 - r0.y1 && x - y < r0.x2 - r0.y2
+    return this.mainList.filter(([x, y]) => (x - px) ** 2 + (y - py) ** 2 >= 20 && x + y > r0.x1 + r0.y1 && x + y < r0.x2 + r0.y2 && x - y > r0.x1 - r0.y1 && x - y < r0.x2 - r0.y2
       && !band(this.rects[1], x, y) && !band(this.rects[3], x, y) && !this.special[x + ',' + y] && !G.objects.some(o => o.x === x && o.y === y));
   }
   isRoad(x, y) { return this.road.has(x + ',' + y); }
@@ -787,7 +793,7 @@ function tickEffects(p) {
   for (const e of p.effects) e.days--;
   const ended = p.effects.filter(e => e.days <= 0);
   p.effects = p.effects.filter(e => e.days > 0);
-  for (const e of ended) if (e.status === 'sleep') { p.sleeping = 0; setAnim(p, idleState(p)); }
+  if (ended.some(e => e.status === 'sleep') && !p.effects.some(e => e.status === 'sleep')) { p.sleeping = 0; setAnim(p, idleState(p)); }   // a second, longer sleep keeps them asleep
 }
 
 // Choice Dice: a human picks 1..max; the AI scores each count by where it could land (free lot / own lot / jackpot good, enemy lot / fine / hole bad)
@@ -1042,7 +1048,7 @@ async function skyTrip(p) {
 async function skyExit(p) {
   const B = G.board; say(p, L('End of the sky road. Back down to earth!', 'Hết đường trên trời. Trở về mặt đất!')); await sleep(600);
   await playScreenFx(0x12, async () => {
-    let cands = B.warpTargets(p.x, p.y); if (!cands.length) cands = B.roadList.filter(([x, y]) => !B.inUnlucky(x, y));
+    let cands = B.warpTargets(p.x, p.y); if (!cands.length) cands = B.mainList.filter(([x, y]) => !B.inUnlucky(x, y));
     const [x, y] = cands[rnd(cands.length)]; p.x = x; p.y = y; p.run = 1; p.sky = false;
     const ex = [0, 1, 2, 3].filter(d => B.isRoad(x + DIRS[d][0], y + DIRS[d][1])); p.dir = ex.length ? ex[rnd(ex.length)] : 0;   // FUN_004466f8: a facing the square can be left in
     setAnim(p, idleState(p)); focusOn(x, y);
@@ -1061,7 +1067,7 @@ async function playScreenFx(id, atMarker) {
   await sleep(Math.max(0, (e.nf - mf) * FX.msPerFrame)); FX.screen = FX.screen.filter(f => f !== fx);
 }
 async function warp(p) { // FUN_0043b478: random plain road square outside the Unlucky Zone bands (see Board.warpTargets)
-  let cands = G.board.warpTargets(p.x, p.y); if (!cands.length) cands = G.board.roadList.filter(([x, y]) => (x - p.x) ** 2 + (y - p.y) ** 2 >= 20 && !G.board.inUnlucky(x, y));
+  let cands = G.board.warpTargets(p.x, p.y); if (!cands.length) cands = G.board.mainList.filter(([x, y]) => (x - p.x) ** 2 + (y - p.y) ** 2 >= 20 && !G.board.inUnlucky(x, y));
   const [x, y] = cands[rnd(cands.length)]; say(p, line(p, 54) || L('Whoa!', 'Oái!')); sfx('teleport'); await setAnim(p, ST.vanish, true);
   p.x = x; p.y = y; p.run = 1; focusOn(x, y); await setAnim(p, ST.appear, true); setAnim(p, idleState(p)); await processSquare(p, x, y);
 }
@@ -1070,7 +1076,7 @@ async function trap(p) { // FUN_0043c073: fall into the hole → Unlucky Zone en
   p.x = e.x; p.y = e.y; p.dir = e.dir; p.run = 1; focusOn(e.x, e.y); await setAnim(p, ST.appear, true); await setAnim(p, ST.sad, true); setAnim(p, idleState(p));
   p.shrunk = true;   // exe order: fall → teleport → appear → sad → idle, and only then flag 0x400 — the player keeps his size until his next move
 }
-async function sendToUnlucky(p) { const e = G.board.unluckyEntry; sfx('teleport'); await setAnim(p, ST.vanish, true); p.x = e.x; p.y = e.y; p.dir = e.dir; p.run = 1; p.shrunk = true; await setAnim(p, ST.appear, true); setAnim(p, idleState(p)); }
+async function sendToUnlucky(p) { const e = G.board.unluckyEntry; sfx('teleport'); await setAnim(p, ST.vanish, true); p.x = e.x; p.y = e.y; p.dir = e.dir; p.run = 1; p.sky = false; p.shrunk = true; await setAnim(p, ST.appear, true); setAnim(p, idleState(p)); }
 
 // ----- mine (type 6, exe state 0x11): deposit dorayaki; it earns mineRate/365 per day (FUN_00438332)
 async function mine(p) {
@@ -1274,6 +1280,10 @@ async function pickLot(p, filter, prompt) {
 // building!"), owned by the player (0x2b "This land isn't mine!") and still at level 0 (0x2a "There's already a building here!").
 function canUseTool(p, id) {
   const t = TOOLS[id]; if (!t) return L('Unknown gadget.', 'Bảo bối không xác định.');
+  if ((CHAR_INFO[p.char].noTools || []).includes(id)) return L('I cannot use this one.', 'Tớ không dùng được bảo bối này.');   // Gian: 10 / 19 / 27 (the computer got around the tool window's filter)
+  if (t.instant === 'restore') { const l = besideLot(p); if (!l || (l.level === 0 && !l.obj)) return L('Nothing to restore here.', 'Ở đây không có gì để phục hồi.'); }
+  if (t.instant === 'timecloth') { const l = besideLot(p); if (!l || l.owner === null) return L('No building beside me.', 'Bên cạnh không có công trình nào.'); }
+  if (t.instant === 'relocate') { const mine = lotsOf(p); if (!mine.length) return L('You own no land.', 'Bạn chưa có lô đất nào.'); if (!G.board.lots.some(l => l.owner !== null && l !== mine[0])) return L('There is no second building to swap with.', 'Không có công trình thứ hai để đổi chỗ.'); }
   if (t.place === 'cannon' || t.place === 'missile') {
     const l = besideLot(p);
     if (!l) return line(p, 43) || L("Looks like there's no building!", 'Hình như ở đây không có công trình nào!');
@@ -1293,8 +1303,8 @@ async function applyTool(p, id) {
   if (id === 12) { const good = rnd(1000) >= 251; p._lucky = good; await playFx(good ? 0x3e : 0x3d, p.x, p.y, { maxMs: 2000 }); }
   if (t.instant === 'teleport') {
     say(p, `${t.name}! ${p.ai ? '' : L('Click any road square.', 'Bấm vào một ô đường bất kỳ.')}`);
-    const k = p.ai ? (isHard(p) ? hardTeleportCell(p) : G.board.roadList[rnd(G.board.roadList.length)].join(',')) : await pickCell([...G.board.road]);
-    const [x, y] = k.split(',').map(Number); if (id === 13) await playFx(0x44, p.x, p.y, { maxMs: 1000 }); sfx('teleport'); await setAnim(p, ST.vanish, true); p.x = x; p.y = y; p.run = 1; focusOn(x, y); if (id === 13) await playFx(0x45, x, y, { maxMs: 600 }); await setAnim(p, ST.appear, true); setAnim(p, idleState(p)); await processSquare(p, x, y);
+    const k = p.ai ? (isHard(p) ? hardTeleportCell(p) : G.board.dropList[rnd(G.board.dropList.length)].join(',')) : await pickCell([...G.board.dropCells]);
+    const [x, y] = k.split(',').map(Number); if (id === 13) await playFx(0x44, p.x, p.y, { maxMs: 1000 }); sfx('teleport'); await setAnim(p, ST.vanish, true); p.x = x; p.y = y; p.run = 1; focusOn(x, y); if (id === 13) await playFx(0x45, x, y, { maxMs: 600 }); await setAnim(p, ST.appear, true); setAnim(p, idleState(p)); p.sky = false; G.lotsThisMove = new Set(); await processSquare(p, x, y);   // a fresh "move": the lot beside the landing square was skipped when the previous mover had just handled it
   } else if (t.instant === 'monthend') { say(p, S('tools', 5).split('\\N')[0] + L('! Collecting my month-end income now...', '! Nhận thu nhập cuối tháng ngay bây giờ...')); await sleep(500); await settle([p]); }   // FUN_00492dcf sets flag 0x10 → FUN_00474525 jumps to state 300 (month-end screen) for this player only (FUN_00475a8d)
   else if (t.instant === 'luckygun') { const good = p._lucky; delete p._lucky; addEffect(p, good ? { name: 'lucky', or: A.COLLECT2 | A.NOBAD, days: t.days } : { name: 'unlucky', or: A.PAY2 | A.NOGOOD, days: t.days }); say(p, L(`${t.name}: ${good ? 'LUCKY! Rent ×2 and the next bad event is blocked' : 'Bad luck... pay ×2 and no good events'} for ${t.days} days.`, `${t.name}: ${good ? 'MAY MẮN! Tiền thuê ×2 và chặn được điều xui kế tiếp' : 'Xui rồi... trả ×2 và không gặp điều may'} trong ${t.days} ngày.`)); sfx(good ? 'good' : 'bad'); }
   else if (t.instant === 'choicedice') { addEffect(p, { name: 'Choice Dice', status: 'choicedice', days: t.days }); say(p, L(`${t.name}: next move I choose the number myself!`, `${t.name}: lượt đi tới tớ tự chọn số bước!`)); }
@@ -1323,7 +1333,7 @@ async function applyTool(p, id) {
     const ti = p.ai ? Math.max(0, cands.indexOf(p.aiTarget)) : await ask(p, L(`${t.name}: choose a target.`, `${t.name}: chọn mục tiêu.`), cands.map(q => ({ label: name(q) })));
     let q = cands[ti];
     const voo = q.effects.find(e => e.status === 'voodoo');   // Voodoo Camera: the attack lands on whoever was photographed
-    if (voo && t.target !== 'friend' && t.target !== 'swappos') { const v = G.players[voo.who]; if (v && !v.out && v !== p) { say(q, L(`Voodoo Camera! The attack goes to ${name(v)} instead!`, `Máy ảnh yểm bùa! Đòn tấn công chuyển sang ${name(v)}!`)); await sleep(700); q = v; } q.effects = q.effects.filter(e => e !== voo); }
+    if (voo && t.target !== 'friend' && t.target !== 'swappos') { const v = G.players[voo.who]; const holder = q; if (v && !v.out && v !== p) { say(q, L(`Voodoo Camera! The attack goes to ${name(v)} instead!`, `Máy ảnh yểm bùa! Đòn tấn công chuyển sang ${name(v)}!`)); await sleep(700); q = v; } holder.effects = holder.effects.filter(e => e !== voo); }   // one use: taken off the one who held it
     // the gadget's animation plays over the TARGET (the exe shows these as centre-screen cut-scenes: Cold Phone 0x23, Air Gun 0x59 hit / 0x58 miss,
     // Sleepiness Gun 0x51 sleep / 0x50 wake, Situation Swap 0x21 on both); the camera moves to the target first
     const hitRoll = t.hit !== undefined ? (CHAR_INFO[p.char].airGunAlwaysHits || Math.random() < t.hit) : true; p._hit = hitRoll;
@@ -1335,13 +1345,13 @@ async function applyTool(p, id) {
       if (!hitRoll) { say(p, L(`${t.name}... missed!`, `${t.name}... trượt rồi!`)); await sleep(600); return; }
       if (t.target === 'sleepswap') { const z = G.players.find(r => !r.out && r.sleeping && r !== q); if (z) { z.sleeping = 0; z.effects = z.effects.filter(e => e.status !== 'sleep'); setAnim(z, idleState(z)); say(z, L(`${t.name} sucks the sleep out of ${name(z)}...`, `${t.name} hút cơn buồn ngủ ra khỏi ${name(z)}...`)); await sleep(600); } }
       q.sleeping = 1; addEffect(q, { name: 'sleeping', status: 'sleep', days: t.days }); setAnim(q, ST.sleep); say(q, line(q, 118) || 'zzz'); }
-    else if (t.target === 'voodoo') { addEffect(p, { name: 'voodoo', status: 'voodoo', who: G.players.indexOf(q), days: 99 }); say(p, L(`${t.name}: photographed ${name(q)}. The next attack on me hits them.`, `${t.name}: đã chụp ${name(q)}. Đòn tấn công kế tiếp vào tớ sẽ trúng người đó.`)); }
+    else if (t.target === 'voodoo') { addEffect(p, { name: 'voodoo', status: 'voodoo', who: G.players.indexOf(q), days: t.days }); say(p, L(`${t.name}: photographed ${name(q)}. The next attack on me hits them.`, `${t.name}: đã chụp ${name(q)}. Đòn tấn công kế tiếp vào tớ sẽ trúng người đó.`)); }
     else if (t.target === 'raccoon') { addEffect(q, { name: 'raccoon suit', status: 'raccoon', who: me, days: t.days }); say(q, L(`${name(q)} sees ${name(p)} everywhere and pays rent to them!`, `${name(q)} nhìn đâu cũng thấy ${name(p)} nên trả tiền thuê cho người đó!`)); }
     else if (t.target === 'diamond') { addEffect(p, { name: 'diamond → ' + name(q), status: 'diamond', who: G.players.indexOf(q), days: t.days }); say(p, L(`${t.name} given to ${name(q)}: my bad events go to them.`, `Đã tặng ${t.name} cho ${name(q)}: điều xui của tớ chuyển sang người đó.`)); }
     else if (t.target === 'amnesia') { addEffect(q, { name: 'amnesia', abil: ~A.COLLECT, days: t.days }); say(q, L(`${name(q)} forgets to collect rent...`, `${name(q)} quên thu tiền thuê...`)); }
     else if (t.target === 'friend') { addEffect(p, { name: 'friend: ' + name(q), status: 'friend', who: G.players.indexOf(q), days: t.days }); say(p, L(`${name(q)} is my friend now and cannot attack me.`, `${name(q)} giờ là bạn của tớ và không thể tấn công tớ.`)); }
     else if (t.target === 'grudge') { addEffect(q, { name: 'grudge ghost', status: 'grudge', or: A.NOGOOD | A.PAY2, days: t.days }); say(q, L(`A grudge ghost follows ${name(q)}: only bad luck ahead...`, `Một hồn ma oán hận bám theo ${name(q)}: phía trước chỉ toàn xui xẻo...`)); }
-    else if (t.target === 'swappos') { [p.x, q.x] = [q.x, p.x]; [p.y, q.y] = [q.y, p.y]; [p.dir, q.dir] = [q.dir, p.dir]; p.run = q.run = 1; setAnim(p, idleState(p)); setAnim(q, idleState(q)); focusOn(p.x, p.y); sfx('teleport'); say(p, L(`${t.name}: swapped places with ${name(q)}!`, `${t.name}: đã đổi chỗ với ${name(q)}!`)); }
+    else if (t.target === 'swappos') { [p.x, q.x] = [q.x, p.x]; [p.y, q.y] = [q.y, p.y]; [p.dir, q.dir] = [q.dir, p.dir]; [p.sky, q.sky] = [!!q.sky, !!p.sky];   /* "on the sky road" goes with the place */ p.run = q.run = 1; setAnim(p, idleState(p)); setAnim(q, idleState(q)); focusOn(p.x, p.y); sfx('teleport'); say(p, L(`${t.name}: swapped places with ${name(q)}!`, `${t.name}: đã đổi chỗ với ${name(q)}!`)); }
     else if (t.target === 'swapall') {
       for (const k of ['money', 'deposit', 'accrued', 'tools']) [p[k], q[k]] = [q[k], p[k]];
       const qi = G.players.indexOf(q); for (const l of G.board.lots) { if (l.owner === me) l.owner = qi; else if (l.owner === qi) l.owner = me; }
@@ -1410,7 +1420,7 @@ async function aiTools(p) {
         else if (r[0] === 'canPlaceAhead' && !(G.board.isRoad(ax, ay) && !G.objects.some(o => o.x === ax && o.y === ay))) ok = false;
         else if (r[0] === 'targetRaccoon') { const t = alive().find(q => q !== p && q.effects.some(e => e.status === 'raccoon')); if (t) { target = t; score = 10; } }
         else if (r[0] === 'targetSel') { const sel = w[r[1]]; const pool = sel === 1 ? richOthers.slice(0, 2) : sel === 2 ? richOthers.slice(-2) : richOthers; if (pool.length) { target = pool[0]; score = 10; } }
-        else if (r[0] === 'lotAheadLevel' && aheadLot && aheadLot.owner !== null && aheadLot.owner !== me && aheadLot.level > 0) { const k = r[1][aheadLot.level]; if (k !== undefined) score = w[k] - 10; }
+        else if (r[0] === 'lotAheadLevel') { const hl = besideLot(p); if (hl && hl.owner !== null && hl.owner !== me && hl.level > 0) { const k = r[1][hl.level]; if (k !== undefined) score = w[k] - 10; } }   // the lot the gadget will really hit (it used to score the lot one square ahead and then hit its own building)
       }
       if (!ok || score <= 0 || canUseTool(p, id)) continue;
       p.tools[id]--; p.aiw[id] = (p.aiw[id] || 0) - 16; say(p, L(`Uses ${TOOLS[id].name}!`, `Dùng ${TOOLS[id].name}!`)); await sleep(500);
@@ -1479,14 +1489,14 @@ function hardShopOrder(p) {   // what to buy, by need: pressure from enemy lots 
 }
 function hardTeleportCell(p) {   // Go-Anywhere Cannon / Anywhere Door: a square beside the best affordable free lot, else beside a jackpot
   const me = G.players.indexOf(p); let best = null, bs = -1;
-  for (const [x, y] of G.board.roadList) {
+  for (const [x, y] of G.board.mainList) {
     const b = G.board.beside[x + ',' + y]; if (!b) continue; let sc = 0;
     if (b.lot && b.lot.owner === null && basePrice(b.lot) < p.money - reserveCash(p) * 0.5) sc = expectedIncome(p, b.lot, 0) / basePrice(b.lot) + myNeighbours(p, b.lot).length;
     else if (b.kind === 'jackpot') sc = 0.5; else if (b.kind === 'rentpot' && G.rentPot > 0) sc = 0.4; else if (b.kind === 'finepot' && G.finePot > 0) sc = 0.4;
     if (b.lot && b.lot.owner !== null && b.lot.owner !== me) sc -= 1; if (G.board.inUnlucky(x, y)) sc -= 5;
     if (sc > bs) { bs = sc; best = [x, y]; }
   }
-  return (best || G.board.roadList[rnd(G.board.roadList.length)]).join(',');
+  return (best || G.board.mainList[rnd(G.board.mainList.length)]).join(',');
 }
 async function hardTools(p) {   // pick the single most useful gadget this turn, or none
   const me = G.players.indexOf(p); const { aggr } = persona(p); const rich = richest(p); if (!rich) return false;
@@ -1636,7 +1646,8 @@ async function importSaveFile() {
   } catch (e) { return L('Could not read that file: ', 'Không đọc được file đó: ') + e.message; }
 }
 function applySnapshot(d) {
-  d.players.forEach((q, i) => { Object.assign(G.players[i], q); G.players[i].anim = null; });
+  d.players.forEach((q, i) => { for (const k of ['sky', 'tunnelShrunk', 'debtDays', 'robotTurn', 'trail']) delete G.players[i][k];   // flags the snapshot may not carry must not survive the trip back
+    Object.assign(G.players[i], q); G.players[i].anim = null; });
   d.lots.forEach(([o, lv, inv, obj], i) => Object.assign(G.board.lots[i], { owner: o, level: lv, invested: inv, obj: obj || null }));
   G.objects = d.objects || []; G.crazyDays = d.crazyDays || 0;
   G.date = new Date(d.date); G.dayIndex = d.dayIndex; G.inflation = d.inflation; G.mineRate = d.mineRate; G.jackpot = d.jackpot; G.finePot = d.finePot; G.rentPot = d.rentPot; G.shopDiscountDays = d.shopDiscountDays; G.mineClosedDays = d.mineClosedDays;
