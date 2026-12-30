@@ -1,9 +1,10 @@
-# Doraemon Monopoly — English Remake (prototype v0.10.22)
+# Doraemon Monopoly — English Remake (prototype v0.11.0)
 
 A browser rewrite, in English, of **《叮噹大富翁》 (Doraemon Monopoly)**, the 1998 Windows CD game by
 Gameone Systems Ltd. (Hong Kong), alpha build "v2.4a / Alpha 3.0" made for Soft-World (智冠).
 All graphics, map layout and text come from the original disc, extracted with the tools in `../tools`;
 the rules come from decompiling `Doraemon.exe` (REA + Ghidra), see `docs/doraemon-monopoly-analysis.md`.
+v0.11.0 adds **online play** (remake addition, `js/net.js`): title screen → *Play online* → one player **hosts a room** and gets a 5-character code (and an invitation link `?room=CODE`), up to three others **join** with it, each on their own computer. The host's browser runs the whole game exactly as a local one; the guests only show what the host sends (state + speech, animations, effects, sounds, in order) and answer when it is their player's turn — the turn menu, buy / upgrade, the tool window, the shop, targets and square picks all open on that player's screen. Rows can be mixed freely: this computer (hot-seat), online player, computer. A guest who leaves is replaced by the computer; if the host leaves the game ends. No saving / loading online. **Mini-games**: every computer plays its own copy from the same seed — you control your character, the others are computer stand-ins on your screen — then the real scores are collected and shown on everyone's result screen. Connections are peer-to-peer WebRTC through PeerJS (`js/vendor/peerjs.min.js`, MIT); the public PeerJS server is used only to introduce the browsers, so the game still needs no server of its own. `?net=local` swaps the transport for a BroadcastChannel (several tabs of one browser — for testing), `?netdebug=1` prints the PeerJS log. Also restored: CD tracks 04 / 06 / 11 (the victory / defeat jingles were silent) and the complete `assets/hd2` set.
 v0.10.22 — playtest fixes: a **Shrinking Tunnel**'s shrink now ends when that tunnel expires (its victims stayed tiny for the rest of the game); the month-end table is titled with the month that ended, not the new one; the **Gadget Ladder** computer players pick the box that holds the marked gadget (they chose by the arrow's side — a coin flip); the **Flag** computer players roll their mistake once per move instead of every tick (they were all out within a few referee moves); the **Trampoline** calls a late press "late" (it said "early"); the mini-game screen fits short / phone-landscape windows.
 v0.10.21 adds two remake-only gadgets (ids 42–43, own icons in `assets/tools/`, own price / text in `TOOLS`): **Choice Dice** (180) — on your next move you pick the number of steps (1–6; AI scores each count by where it could land) — and **Return Rope** (140) — after your next move, whatever happened where you landed (hole included), you are pulled back to the square where it was tied. Both are in the shop and in the AI's shopping / use lists; Yellow Doraemon and GO2ALLTOOLS include them.
 v0.10.20: Yellow Doraemon is always in the character lists (no cheat / unlock needed).
@@ -106,6 +107,8 @@ index.html            page + styles (bump the ?v= tags with VERSION in js/game.j
 run.command / run.bat start a local server and open the game
 js/game.js            whole board game (board, render, rules, AI, UI)
 js/minigames.js       the 8 mini-games + lobby (canvas 640×480, 30 ticks/s)
+js/net.js             online play: rooms, host → guest state / event mirroring, remote prompts, per-computer mini-games
+js/vendor/peerjs.min.js  PeerJS 1.5.4 (MIT), loaded only when an online room is opened or joined
 data/mapN.json        (N = 0..7) grid cells {t: ground tile, e: element, f: flags, p: price, s: special kind}, road list, lots,
                       specials, aux block (starts, Unlucky Zone), shop tables (buy prices [1..42], sell-back [43..84])
 data/chars.json       character frame files + original hotspot (ox, oy)

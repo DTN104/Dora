@@ -26,7 +26,10 @@ const MG = (() => {
   const SK = P => P.hard ? Math.max(0, SKILL[P.slot] - 2) : SKILL[P.slot];   // Hard AI (remake option): two skill steps better, never below the best table value   // per character (exe tables in every MGame player ctor: Doraemon 3, Nobita 5, Dorami 1, Shizuka 4, Gian 3, Suneo 2, Yellow 3; lower = better)
   const PORTRAIT = 153;                   // MiniGame.SPR 153..159 = the 7 characters in slot order
   const IM = {}; let META = null;
-  const rnd = (n) => Math.floor(Math.random() * n);
+  // online play: every computer starts a mini-game from the same seed (opts.seed) — otherwise Math.random
+  let RNG = Math.random;
+  const seeded = s => () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };   // mulberry32
+  const rnd = (n) => Math.floor(RNG() * n);
   function load(src) { return (typeof loadImage === 'function' ? loadImage(src) : new Promise((res, rej) => { const im = new Image(); im.onload = () => { im.sw = im.width; im.sh = im.height; res(im); }; im.onerror = rej; im.src = src; })).catch(() => null); }
   async function preload(g) {
     if (!META) META = await fetch('data/mg.json', { cache: 'no-cache' }).then(r => r.json());
@@ -442,7 +445,8 @@ const MG = (() => {
   async function run(gameId, players, opts = {}) {
     if (running) { console.warn('a mini-game is already running'); return null; }
     running = true;
-    try { return await run2(gameId, players, opts); } finally { running = false; }
+    RNG = opts.seed != null ? seeded(opts.seed >>> 0) : Math.random;
+    try { return await run2(gameId, players, opts); } finally { running = false; RNG = Math.random; }
   }
   async function run2(gameId, players, opts) {
     await preload(gameId);
@@ -472,13 +476,18 @@ const MG = (() => {
       t++;
       if (phase === 'ready') { ready.tick(); if (ready.done) phase = 'play'; }
       else if (phase === 'play') { const inp = P.map((p, i) => (p && !p.ai) ? humanInput(hidx[i]) : {}); g.tick(inp); if (g.done) { phase = 'finish'; finish.f = 0; } }
-      else if (phase === 'finish') { finish.tick(); if (finish.done) { phase = 'result'; ranking = P.map((p, i) => p && { i, p, total: g.prize[i] + g.bonus[i] }).filter(Boolean).sort((a, b) => b.total - a.total); resultT = 0; } }
+      else if (phase === 'finish') { finish.tick(); if (finish.done) {
+        const showResult = () => { ranking = P.map((p, i) => p && { i, p, total: g.prize[i] + g.bonus[i] }).filter(Boolean).sort((a, b) => b.total - a.total); resultT = 0; phase = 'result'; };
+        // online play (opts.final): everyone played on their own computer — wait for the real scores of the others before the result screen
+        if (opts.final) { phase = 'wait'; Promise.resolve(opts.final(g.prize.map(v => Math.floor(v)), g.bonus.map(v => v || 0))).then(r => { if (r && r.prize && r.bonus) { g.prize = r.prize.slice(); g.bonus = r.bonus.slice(); } }, () => {}).then(showResult); }
+        else showResult(); } }
       else if (phase === 'result') { result.tick(); resultT++; if (resultT > 90 && (anyEdge() || opts.auto)) { edges = [{}, {}, {}, {}]; resolveDone(); } }
     }
     function render() {
       g.draw(ctx); drawPanel(ctx, P, g, t);
       if (phase === 'ready') ready.draw(ctx, 0, 0);
       if (phase === 'finish') finish.draw(ctx, 0, 0);
+      if (phase === 'wait') { ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, 0, 640, 480); text(ctx, 'Waiting for the other players...', 320, 240, 22, '#fff', 'center'); }
       if (phase === 'result') {
         ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, 0, 640, 480); result.draw(ctx, 0, 0);
         // row sprite layout (635×62): portrait box x 15–60, "Score:" label x 88–175, "Bonus:" label x 350–430

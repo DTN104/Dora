@@ -6,7 +6,7 @@
    Rules marked [ASSUMPTION] are not reverse-engineered yet (v0.9.6: none left; "remake addition" marks things the alpha does not have).
    js/minigames.js holds the 8 mini-games; data/*.json and assets/ are exported by ../tools. */
 'use strict';
-const VERSION = '0.10.22';   // shown on the title screen; bump together with index.html's ?v= tags
+const VERSION = '0.11.0';   // shown on the title screen; bump together with index.html's ?v= tags
 
 // ---------------------------------------------------------------- rules (exe addresses in comments)
 const RULES = {
@@ -629,7 +629,7 @@ function updateHUD() {
   const h = $('hud'); h.innerHTML = '';
   G.players.forEach((p, i) => {
     const d = document.createElement('div'); d.className = 'pcard' + (G.turn === i ? ' active' : '') + (p.out ? ' out' : ''); d.style.setProperty('--pc', COLOR_HEX[COLORS[p.color]]);
-    d.innerHTML = `<img class="av" src="${AP()}portraits/${p.char}_${COLORS[p.color]}.png" alt=""><div style="min-width:0"><div class="name"><span class="dot"></span>${name(p)}${p.ai ? '<span class="tag">AI</span>' : ''}</div>
+    d.innerHTML = `<img class="av" src="${AP()}portraits/${p.char}_${COLORS[p.color]}.png" alt=""><div style="min-width:0"><div class="name"><span class="dot"></span>${name(p)}${p.ai ? '<span class="tag">AI</span>' : ''}${typeof NET !== 'undefined' ? NET.tag(i) : ''}</div>
       <div class="stats"><span class="money">${ICON('dorayaki')} ${F(p.money)}</span><span>${ICON('mine')} <b>${F(p.deposit + p.accrued)}</b></span><span>${ICON('house')} <b>${lotsOf(p).length}</b></span><span>${ICON('tools')} <b>${toolCount(p)}</b></span></div><div class="status">${statusText(p)}</div></div>`;
     h.appendChild(d);
   });
@@ -639,7 +639,7 @@ function updateHUD() {
 }
 
 // ---------------------------------------------------------------- game flow
-async function setup() {
+async function setup(preset) {   // preset: the picks made in the online lobby (js/net.js) — skips the local setup window
   const names = Object.keys(CHAR_INFO);   // Yellow Doraemon always selectable (player's choice, v0.10.20); the unlock / GO2HIDDENCHAR logic is kept but no longer gates him
   const defaults = ['doraemon', ...names.filter(n => n !== 'doraemon').sort(() => Math.random() - 0.5).slice(0, 3)];
   const html = `<h2>Doraemon Monopoly — players <small>v${VERSION}</small></h2><p>Four players, as in the original: set each one to Human (hot-seat on this keyboard) or Computer and pick a character. Currency: dorayaki.</p>
@@ -650,7 +650,7 @@ async function setup() {
       <select id="ptype${i}"><option value="h" ${i === 0 ? 'selected' : ''}>Human</option><option value="c" ${i ? 'selected' : ''}>Computer</option></select>
       <select id="pchar${i}">${names.map(n => `<option value="${n}" ${n === defaults[i] ? 'selected' : ''}>${CHAR_INFO[n].name}</option>`).join('')}</select>
       <select id="plevel${i}" title="Computer skill"><option value="normal">Normal (original AI)</option><option value="hard">Hard</option></select></div>`).join('') + `</div>`;
-  const picks = await new Promise(res => {
+  const picks = preset || await new Promise(res => {
     modal(html, [{ label: 'Start', cls: 'gold' }]).then(() => {
       const chars = [0, 1, 2, 3].map(i => $('pchar' + i).value); const ai = [0, 1, 2, 3].map(i => $('ptype' + i).value === 'c'); const level = [0, 1, 2, 3].map(i => $('plevel' + i).value);
       // duplicate characters: later rows get a free one (the original has no duplicate characters)
@@ -666,7 +666,8 @@ async function setup() {
   G.players = picks.chars.map((c, i) => {
     const st = G.board.starts[i];
     return { char: c, color: i, ai: picks.ai[i], aiLevel: picks.ai[i] ? picks.level[i] : undefined, x: st.x, y: st.y, dir: st.dir, run: 1, anim: null, money: CHAR_INFO[c].startMoney || RULES.startMoney, deposit: 0, accrued: 0, steps: 0,
-      tools: startingTools(c), effects: [], shrunk: false, sleeping: 0, out: false, shopVisited: false, luckyGun: 0, aiw: DATA.ai.chars[c].tools.slice() };
+      tools: startingTools(c), effects: [], shrunk: false, sleeping: 0, out: false, shopVisited: false, luckyGun: 0, aiw: DATA.ai.chars[c].tools.slice(),
+      net: (picks.owners && picks.owners[i]) || null };   // net: id of the online guest who plays this slot (null = this computer)
   });
   const now = new Date(); G.date = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   G.endDate = new Date(G.date); G.endDate.setMonth(G.endDate.getMonth() + RULES.months);
@@ -1152,18 +1153,25 @@ async function shop(p) {
     if (bought.length) { say(p, line(p, 13) + ` (bought ${bought.join(', ')})`); sfx('shopBuy'); } else say(p, line(p, 14));
     await sleep(600); return;
   }
+  await shopUI(p);
+  say(p, line(p, 14) || 'Shopping done!'); boardMusic();
+}
+// the human shop window; buys and sells on `p` directly and returns what was done ([{buy: id} | {sell: id}]) — online, the window runs on
+// the shopper's own computer and the host replays that list
+async function shopUI(p) {
+  const ops = [];
   music(8); sfx('shop');
   const render = () => `<h2>Tool Shop${G.shopDiscountDays ? ' <span class="chip warn">40% off</span>' : ''}</h2><p class="chips"><span class="chip">${ICON('dorayaki')} ${F(p.money)}</span><span class="chip">${ICON('tools')} ${Object.keys(p.tools).filter(t => p.tools[t] > 0).map(t => `${TOOLS[t].name} ×${p.tools[t]}`).join(', ') || 'nothing'}</span></p><div class="shoplist">` +
     shopItems(p).map(id => `<div class="tool"><img class="ticon big" src="${TICON(id, p.tools[id] > 0)}" alt=""><div class="d"><b>${TOOLS[id].name}</b> <span class="price">${shopPrice(id)} dorayaki · sells back ${sellBack(id)}</span><br>${S('tools', id).split('\\N').slice(2).join(' ').replace(/\s+/g, ' ')}</div><button data-i="${id}" ${p.money < shopPrice(id) ? 'disabled' : ''}>Buy</button>${p.tools[id] ? `<button class="alt" data-s="${id}">Sell</button>` : ''}</div>`).join('') + '</div>';
   await new Promise(res => {
     const bind = () => {
-      $('modal').querySelectorAll('button[data-i]').forEach(b => b.onclick = () => { const id = +b.dataset.i; if (p.money >= shopPrice(id)) { p.money -= shopPrice(id); p.tools[id] = (p.tools[id] || 0) + 1; sfx('shopBuy'); redraw(); } });
-      $('modal').querySelectorAll('button[data-s]').forEach(b => b.onclick = () => { const id = +b.dataset.s; if (p.tools[id] > 0) { p.tools[id]--; p.money += sellBack(id); sfx('shopSell'); redraw(); } });
+      $('modal').querySelectorAll('button[data-i]').forEach(b => b.onclick = () => { const id = +b.dataset.i; if (p.money >= shopPrice(id)) { p.money -= shopPrice(id); p.tools[id] = (p.tools[id] || 0) + 1; ops.push({ buy: id }); sfx('shopBuy'); redraw(); } });
+      $('modal').querySelectorAll('button[data-s]').forEach(b => b.onclick = () => { const id = +b.dataset.s; if (p.tools[id] > 0) { p.tools[id]--; p.money += sellBack(id); ops.push({ sell: id }); sfx('shopSell'); redraw(); } });
     };
     const redraw = () => { modal(render(), [{ label: 'Leave shop', cls: 'alt' }]).then(res); bind(); updateHUD(); };
     redraw();
   });
-  say(p, line(p, 14) || 'Shopping done!'); boardMusic();
+  return ops;
 }
 
 // ----- tools
@@ -1171,6 +1179,12 @@ async function useToolMenu(p) {
   if (!has(p, A.TOOLS)) { say(p, 'You cannot use tools right now.'); await sleep(600); return; }
   const ids = Object.keys(p.tools).filter(t => p.tools[t] > 0).map(Number).filter(id => !(CHAR_INFO[p.char].noTools || []).includes(id));   // FUN_0040b809: Gian cannot use 10/19/27
   if (!ids.length) { say(p, 'You have no tools. Visit a SHOP square.'); await sleep(600); return; }
+  const sel = await chooseTool(p, ids); if (sel === null || !(p.tools[sel] > 0)) return false;
+  const why = canUseTool(p, sel); if (why) { sfx('deny'); say(p, why); await sleep(1000); return false; }   // refused: gadget kept, turn continues
+  p.tools[sel]--; await applyTool(p, sel); return true;
+}
+// the tool window itself: resolves to the chosen gadget id, or null (Back). Online, it runs on the computer of the player whose turn it is.
+async function chooseTool(p, ids) {
   // the original tool window (bitmaps.dat 20 = tool_panel.png, 431×480): 128×128 picture (sprite2 30+id) top-left, description below it,
   // 2×5 slots of 40×40 icons (sprite2 94+id, 628+id when selected) with the count, arrows to page through
   let page = 0, sel = ids[0]; const PER = 10;
@@ -1191,9 +1205,7 @@ async function useToolMenu(p) {
     $('tprev').onclick = $('tprev2').onclick = () => { page = (page + npages - 1) % npages; draw(); }; $('tnext').onclick = $('tnext2').onclick = () => { page = (page + 1) % npages; draw(); };
     draw();
   });
-  if (r !== 0) return false;
-  const why = canUseTool(p, sel); if (why) { sfx('deny'); say(p, why); await sleep(1000); return false; }   // refused: gadget kept, turn continues
-  p.tools[sel]--; await applyTool(p, sel); return true;
+  return r === 0 ? sel : null;
 }
 function attackTargets(p) { // opponents an attack tool may hit: attackable, not a Friendship-Ring friend of the attacker
   return alive().filter(q => q !== p && has(q, A.ATTACKABLE) && q.char !== CHAR_INFO[p.char].cannotAttack && !q.effects.some(e => e.status === 'friend' && e.who === G.players.indexOf(p)));
@@ -1672,10 +1684,12 @@ canvas.addEventListener('wheel', e => { e.preventDefault(); cam.zoom = Math.min(
   loop();
   let pending = null; try { pending = sessionStorage.getItem('dora.load'); sessionStorage.removeItem('dora.load'); } catch (e) {}
   if (pending) { try { await resumeGame(JSON.parse(pending)); return; } catch (e) { console.error(e); } }
+  if (typeof NET !== 'undefined' && NET.autoJoin) { const c = NET.autoJoin; NET.autoJoin = null; if (await NET.lobby(c)) return; }   // opened from an invitation link (?room=CODE)
   while (true) {
     const anySave = [0, 1, 2, 3, 4, 5].some(i => readSlot(i));
     const r = await modal(`<div class="title"><img src="${AP()}ui/title.png" alt="Doraemon Monopoly title screen"><h2>Doraemon Monopoly <small>English remake · prototype v${VERSION}</small></h2><p>Rebuilt from the 1998 Gameone disc data; rules decompiled from the original exe. Roll, walk (the road picks your direction, as in the original), buy land next to the road, upgrade statues, hide dorayaki in the Mine, dodge the Punishment Circles and the Trap holes, meet the Sage, shop for gadgets.</p></div>`,
-      anySave ? [{ label: 'New game', cls: 'gold' }, { label: 'Load game', cls: 'alt' }, { label: 'Import save file', cls: 'alt' }] : [{ label: 'Start', cls: 'gold' }, { label: 'Import save file', cls: 'alt' }]);
+      anySave ? [{ label: 'New game', cls: 'gold' }, { label: 'Load game', cls: 'alt' }, { label: 'Import save file', cls: 'alt' }, { label: 'Play online' }] : [{ label: 'Start', cls: 'gold' }, { label: 'Import save file', cls: 'alt' }, { label: 'Play online' }]);
+    if (r === (anySave ? 3 : 2)) { if (typeof NET !== 'undefined' && await NET.lobby()) return; continue; }   // online play (js/net.js): the lobby starts the game itself
     if ((anySave && r === 2) || (!anySave && r === 1)) { const msg = await importSaveFile(); if (msg) { await modal(`<p>${msg}</p>`, [{ label: 'OK', cls: 'gold' }]); } continue; }
     if (r === 1) {   // title-screen load window (exe FUN_00419xxx: six slots save000–005)
       const slot = await new Promise(res => {
