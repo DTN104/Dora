@@ -6,7 +6,7 @@
    Rules marked [ASSUMPTION] are not reverse-engineered yet (v0.9.6: none left; "remake addition" marks things the alpha does not have).
    js/minigames.js holds the 8 mini-games; data/*.json and assets/ are exported by ../tools. */
 'use strict';
-const VERSION = '0.12.1';   // shown on the title screen; bump together with index.html's ?v= tags
+const VERSION = '0.12.2';   // shown on the title screen; bump together with index.html's ?v= tags
 
 // ---------------------------------------------------------------- rules (exe addresses in comments)
 const RULES = {
@@ -210,7 +210,7 @@ function need(p) {   // a job the game waits for: counted, shown as a percentage
   LOAD.n++; const tick = () => { LOAD.d++; if (LOAD.text) $('say').textContent = `${LOAD.text} ${Math.round(100 * LOAD.d / LOAD.n)}%`; if (LOAD.d >= LOAD.n) LOAD.text = ''; };
   return p.then(v => { tick(); return v; }, e => { tick(); throw e; });
 }
-const BG = { q: [], run: 0, max: 10 };   // background queue: a few at a time, so sprites asked for right now (gadget effects) are not held up
+const BG = { q: [], run: 0, max: 40 };   // background queue: bounded, so sprites asked for right now (gadget effects) are not held up (10 at a time took minutes on the live site)
 function bgLoad(thunks) { for (const t of thunks) BG.q.push(t); bgPump(); }
 function bgPump() { while (BG.run < BG.max && BG.q.length) { BG.run++; Promise.resolve().then(BG.q.shift()).catch(() => {}).then(() => { BG.run--; bgPump(); }); } }
 // sprites of anime.dat / Tools.dat / events.dat by id; a file that does not exist is remembered as false (drawn as nothing)
