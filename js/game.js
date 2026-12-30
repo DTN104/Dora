@@ -6,7 +6,7 @@
    Rules marked [ASSUMPTION] are not reverse-engineered yet (v0.9.6: none left; "remake addition" marks things the alpha does not have).
    js/minigames.js holds the 8 mini-games; data/*.json and assets/ are exported by ../tools. */
 'use strict';
-const VERSION = '0.12.3';   // shown on the title screen; bump together with index.html's ?v= tags
+const VERSION = '0.12.4';   // shown on the title screen; bump together with index.html's ?v= tags
 
 // ---------------------------------------------------------------- rules (exe addresses in comments)
 const RULES = {
@@ -161,8 +161,16 @@ const canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
 const VW = 960, VH = 640; let DPR = 1;
 const QS = new URLSearchParams(location.search);
 const HD = { on: !QS.has('sd'), n: 2, ok: null };   // ?sd=1 → original-resolution assets; ?dpr=1 → 1× backing store (both for performance checks)
-const stageScale = () => Math.min(window.innerWidth / 960, window.innerHeight / 640);   // #wrap is CSS-scaled to the window (index.html fitWrap)
-function fitCanvas() { DPR = Math.min(QS.has('dpr') ? +QS.get('dpr') || 1 : 2, (window.devicePixelRatio || 1) * stageScale());  /* capped: HD assets are 2×, a 4× backing store would be slow */ canvas.width = Math.round(VW * DPR); canvas.height = Math.round(VH * DPR); canvas.style.width = VW + 'px'; canvas.style.height = VH + 'px'; }
+const stageScale = () => Math.min(window.innerWidth / VW, window.innerHeight / VH);   // same CSS scale as fitWrap in index.html
+const dprLimit = Number(QS.get('dpr'));   // optional performance override
+function fitCanvas() {
+  const displayScale = (window.devicePixelRatio || 1) * stageScale();
+  DPR = dprLimit > 0 ? Math.min(dprLimit, displayScale) : displayScale;
+  const width = Math.round(VW * DPR), height = Math.round(VH * DPR);
+  if (canvas.width !== width) canvas.width = width;
+  if (canvas.height !== height) canvas.height = height;
+  canvas.style.width = VW + 'px'; canvas.style.height = VH + 'px';
+}
 fitCanvas(); window.addEventListener('resize', fitCanvas);
 const AP = () => HD.ok ? `assets/hd${HD.n}/` : 'assets/';   // asset prefix for <img> tags (portraits, title)
 const IMG = {}, DATA = {};
@@ -422,8 +430,7 @@ function groundTile(x, y) {
     const n = DATA.map.grid[y + dy] && DATA.map.grid[y + dy][x + dx]; if (n && n.t >= 0 && n.t < T) { best = n.t; break; } }
   TILE_FIX[k] = best; return best;
 }
-// ---- ground cache: the static tiles are pre-rendered in chunks of GC.N×GC.N cells at the current device scale (DPR×zoom), so a frame
-// draws ~10 chunk images instead of ~800 scaled tiles. Rebuilt when the map, zoom or HD state changes; chunks are rendered lazily.
+// Cache ground chunks at the tiles' native resolution. Apply zoom and display scaling only when drawing to the board.
 const GC = { N: 6, key: '', chunks: new Map(), scale: 1 };
 function groundChunk(cx, cy) {
   const key = cx + ',' + cy; let ch = GC.chunks.get(key); if (ch) { GC.chunks.delete(key); GC.chunks.set(key, ch); return ch; }   // re-insert = most recently used
@@ -440,8 +447,8 @@ function groundChunk(cx, cy) {
   return ch;
 }
 function drawGround(z) {
-  const B = G.board; const S = Math.min(2.5, Math.round(DPR * 4) / 4);   // device px per logical px, quantised so panning never rebuilds
-  const key = `${G.mapId}|${S}|${!!HD.ok}|${B.w}`; if (GC.key !== key) { GC.key = key; GC.scale = S; GC.chunks.clear(); }
+  const B = G.board, S = HD.ok ? HD.n : 1;
+  const key = `${G.mapId}|${S}`; if (GC.key !== key) { GC.key = key; GC.scale = S; GC.chunks.clear(); }
   const nx = Math.ceil(B.w / GC.N), ny = Math.ceil(B.h / GC.N);
   const vx0 = cam.x - VW / 2 / z, vx1 = cam.x + VW / 2 / z, vy0 = cam.y - VH / 2 / z, vy1 = cam.y + VH / 2 / z;   // viewport in world units
   { let budget = 1; const tx0 = cam.tx - VW / 2 / z - 120, tx1 = cam.tx + VW / 2 / z + 120, ty0 = cam.ty - VH / 2 / z - 120, ty1 = cam.ty + VH / 2 / z + 120;   // where the camera is heading
