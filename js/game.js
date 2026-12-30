@@ -515,7 +515,7 @@ function draw() {
   // no labels on the board (as in the original): a square's disc says what it is; hovering a lot shows its price / owner in a small tag
   if (G.hoverCell) {
     const [hx, hy] = G.hoverCell; const l = B.lotAt[hx + ',' + hy];
-    const txt = l ? (l.owner === null ? `${basePrice(l)} dorayaki` : `${name(G.players[l.owner])} · L${l.level} · rent ${rentOf(l)}`) : labelOf(B.special[hx + ',' + hy]) || '';
+    const txt = l ? (l.owner === null ? L(`${basePrice(l)} dorayaki`, `${basePrice(l)} bánh rán`) : `${name(G.players[l.owner])} · ${L('L', 'cấp ')}${l.level} · ${L('rent', 'thuê')} ${rentOf(l)}`) : labelOf(B.special[hx + ',' + hy]) || '';
     if (txt) { const [sx, sy] = toScreen(hx, hy); ctx.font = `bold ${12 * z}px Nunito, sans-serif`; ctx.textAlign = 'center'; const w = ctx.measureText(txt).width + 12 * z;
       ctx.fillStyle = 'rgba(20,24,30,.8)'; ctx.beginPath(); ctx.roundRect(sx - w / 2, sy + 22 * z, w, 17 * z, 5 * z); ctx.fill(); ctx.fillStyle = l && l.owner !== null ? COLOR_HEX[COLORS[G.players[l.owner].color]] : '#fff'; ctx.fillText(txt, sx, sy + 34.5 * z); }
   }
@@ -980,14 +980,14 @@ async function punish(p) {
 async function jackpot(p) {
   let amt = G.jackpot; if (p.sky || hasStatus(p, 'lucky')) amt *= 3;   // flag 0x800 (set only by the sky trip) triples jackpot / pots
   G.jackpot += RULES.jackpotStep; if (G.jackpot > RULES.jackpotCap) G.jackpot = RULES.jackpotStart;
-  p.money += amt; say(p, `${S('system', 20)} (+${amt} dorayaki)`); sfx('good'); await emote(p, ST.happy);
+  p.money += amt; say(p, L(`${S('system', 20)} (+${amt} dorayaki)`, `${S('system', 20)} (+${amt} bánh rán)`)); sfx('good'); await emote(p, ST.happy);
 }
 async function emote(p, state) { if (p.sleeping) { await sleep(600); return; } await setAnim(p, state, true); setAnim(p, idleState(p)); }
 async function collectPot(p, which) {
   const pot = which === 'fine' ? G.finePot : G.rentPot;
   if (pot <= 0) { say(p, line(p, 83) || L('Nothing here.', 'Ở đây không có gì.')); await sleep(500); return; }
   const amt = (p.sky || hasStatus(p, 'lucky')) ? pot * 3 : pot; if (which === 'fine') G.finePot = 0; else G.rentPot = 0;
-  p.money += amt; say(p, `${S('system', 24)} (+${amt} dorayaki)`); sfx('good'); await sleep(700);
+  p.money += amt; say(p, L(`${S('system', 24)} (+${amt} dorayaki)`, `${S('system', 24)} (+${amt} bánh rán)`)); sfx('good'); await sleep(700);
 }
 // ----- the hidden sky road (exe states 0x16 FUN_004462ba / 0x17 FUN_004466f8, checked from state 9 FUN_00440a13)
 // Entry: a player standing inside rect 1 (the shrine on maps 6/7) while shrunk, who is the poorest player alive (nobody has a lower worth),
