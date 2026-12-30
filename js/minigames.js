@@ -11,16 +11,16 @@
 // ---------------------------------------------------------------------------------------------
 const MG = (() => {
   const TPS = 30;
-  const NAMES = ['Dorayaki Catch', 'Flag Up, Flag Down', '220 m Dash', 'Sprint to the Camera', 'Birthday Cake Dash', 'Janken Machine', 'Gadget Ladder', 'Trampoline to Space'];
+  const NAMES = [L('Dorayaki Catch', 'Hứng bánh rán'), L('Flag Up, Flag Down', 'Cờ lên, cờ xuống'), L('220 m Dash', 'Chạy 220 m'), L('Sprint to the Camera', 'Chạy về phía máy quay'), L('Birthday Cake Dash', 'Chạy đua bánh sinh nhật'), L('Janken Machine', 'Máy oẳn tù tì'), L('Gadget Ladder', 'Thang bảo bối'), L('Trampoline to Space', 'Bạt nhún lên vũ trụ')];
   const HOWTO = [
-    'Catch the falling dorayaki in your sack: ◀ / ▶ to run left and right. Watch out for the bottles — they knock you out for a moment. 22 🥞 per dorayaki.',
-    'Copy the referee: ◀ flips your RED flag, ▶ flips your BLUE flag. Match the referee\'s flags after every real move — he feints too! One mistake and you are out. 20 🥞 per correct move.',
-    'Run 220 m: press ◀ and ▶ alternately as fast as you can. 6 🥞 per 4 steps, +100/200/300 🥞 for 3rd/2nd/1st place, plus a time bonus.',
-    'Sprint toward the camera: mash ◀ and ▶ alternately. The light flashes on every good step. 7 🥞 per 4 steps.',
-    '220 m with birthday cakes: tap ▶ repeatedly to run, ◀ to jump. Cakes give +20 time bonus, presents trip you up. 6 🥞 per 4 steps, +100/200/300 🥞 for the podium.',
-    'Beat the machine at rock-paper-scissors: ▶ changes your hand, ◀ plays it. You must WIN (a draw counts as a loss). 25 🥞 per win.',
-    'Climb the gadget ladder: the red arrows point at a gadget two rows up. Of the two boxes right above you, press ◀ (left box) or ▶ (right box) for the one holding that same gadget — right = you climb one row, wrong = you slip. 20 🥞 per correct box.',
-    'Bounce as high as you can: press ◀ exactly when the trampoline is fully squashed (PERFECT = +40 power). When a dorayaki lights up next to you, press ▶ to grab it. 10 🥞 per 4 km of your best height, 20 🥞 per dorayaki.',
+    L('Catch the falling dorayaki in your sack: ◀ / ▶ to run left and right. Watch out for the bottles — they knock you out for a moment. 22 🥞 per dorayaki.', 'Hứng bánh rán rơi vào bao: ◀ / ▶ để chạy sang trái, phải. Coi chừng mấy cái chai — trúng là choáng một lúc. 22 🥞 mỗi bánh.'),
+    L('Copy the referee: ◀ flips your RED flag, ▶ flips your BLUE flag. Match the referee\'s flags after every real move — he feints too! One mistake and you are out. 20 🥞 per correct move.', 'Làm theo trọng tài: ◀ lật cờ ĐỎ, ▶ lật cờ XANH. Sau mỗi động tác thật, cờ của bạn phải giống cờ trọng tài — ông ấy còn giả vờ nữa! Sai một lần là bị loại. 20 🥞 mỗi lần đúng.'),
+    L('Run 220 m: press ◀ and ▶ alternately as fast as you can. 6 🥞 per 4 steps, +100/200/300 🥞 for 3rd/2nd/1st place, plus a time bonus.', 'Chạy 220 m: bấm ◀ và ▶ luân phiên thật nhanh. 6 🥞 mỗi 4 bước, +100/200/300 🥞 cho hạng 3/2/1, cộng thêm thưởng thời gian.'),
+    L('Sprint toward the camera: mash ◀ and ▶ alternately. The light flashes on every good step. 7 🥞 per 4 steps.', 'Chạy nước rút về phía máy quay: bấm ◀ và ▶ luân phiên liên tục. Đèn nháy sáng ở mỗi bước đúng. 7 🥞 mỗi 4 bước.'),
+    L('220 m with birthday cakes: tap ▶ repeatedly to run, ◀ to jump. Cakes give +20 time bonus, presents trip you up. 6 🥞 per 4 steps, +100/200/300 🥞 for the podium.', 'Chạy 220 m với bánh sinh nhật: bấm ▶ liên tục để chạy, ◀ để nhảy. Bánh kem cho +20 thưởng thời gian, hộp quà làm bạn vấp ngã. 6 🥞 mỗi 4 bước, +100/200/300 🥞 cho ba hạng đầu.'),
+    L('Beat the machine at rock-paper-scissors: ▶ changes your hand, ◀ plays it. You must WIN (a draw counts as a loss). 25 🥞 per win.', 'Thắng cái máy oẳn tù tì: ▶ đổi kiểu tay, ◀ ra tay. Phải THẮNG (hòa tính là thua). 25 🥞 mỗi lần thắng.'),
+    L('Climb the gadget ladder: the red arrows point at a gadget two rows up. Of the two boxes right above you, press ◀ (left box) or ▶ (right box) for the one holding that same gadget — right = you climb one row, wrong = you slip. 20 🥞 per correct box.', 'Leo thang bảo bối: mũi tên đỏ chỉ vào một bảo bối ở hai hàng phía trên. Trong hai hộp ngay trên đầu bạn, bấm ◀ (hộp trái) hoặc ▶ (hộp phải) để chọn hộp chứa đúng bảo bối đó — đúng thì leo lên một hàng, sai thì tụt xuống. 20 🥞 mỗi hộp đúng.'),
+    L('Bounce as high as you can: press ◀ exactly when the trampoline is fully squashed (PERFECT = +40 power). When a dorayaki lights up next to you, press ▶ to grab it. 10 🥞 per 4 km of your best height, 20 🥞 per dorayaki.', 'Nhún càng cao càng tốt: bấm ◀ đúng lúc bạt nhún bị ép xuống hết cỡ (PERFECT = +40 lực). Khi có bánh rán sáng lên bên cạnh, bấm ▶ để chộp lấy. 10 🥞 mỗi 4 km độ cao tốt nhất, 20 🥞 mỗi bánh rán.'),
   ];
   const SKILL = [3, 5, 1, 4, 3, 2, 3];
   const SK = P => P.hard ? Math.max(0, SKILL[P.slot] - 2) : SKILL[P.slot];   // Hard AI (remake option): two skill steps better, never below the best table value   // per character (exe tables in every MGame player ctor: Doraemon 3, Nobita 5, Dorami 1, Shizuka 4, Gian 3, Suneo 2, Yellow 3; lower = better)
@@ -191,7 +191,7 @@ const MG = (() => {
     draw(ctx) {
       ctx.drawImage(IM['1/bg0'], 0, 0, 640, 480);
       this.ref.an.draw(ctx, 0xf5, 0x32);
-      for (const p of this.pl) if (p) { if (!p.out) { p.an.draw(ctx, p.x, p.y); if (p.mark && !p.mark.done) p.mark.draw(ctx, p.x, p.y); } else text(ctx, 'OUT', p.x + 75, p.y + 100, 28, '#f55', 'center'); }
+      for (const p of this.pl) if (p) { if (!p.out) { p.an.draw(ctx, p.x, p.y); if (p.mark && !p.mark.done) p.mark.draw(ctx, p.x, p.y); } else text(ctx, L('OUT', 'BỊ LOẠI'), p.x + 75, p.y + 100, 28, '#f55', 'center'); }
     }
   }
   // Games 2 and 4 — the 220 m races (FUN_00422c0b / FUN_0042609c; runner FUN_00423605 / FUN_00426c86; items FUN_00427496)
@@ -425,7 +425,7 @@ const MG = (() => {
   // ---------------- lobby / runner
   // hot-seat: up to 4 humans on one keyboard. Key sets per human (in player order): 1 ◀▶ arrows (+Z/X), 2 A/D, 3 J/L, 4 numpad 4/6 (+ , / .)
   const KEYSETS = [{ ArrowLeft: 'a', ArrowRight: 'b', KeyZ: 'a', KeyX: 'b', Space: 'a' }, { KeyA: 'a', KeyD: 'b' }, { KeyJ: 'a', KeyL: 'b' }, { Numpad4: 'a', Numpad6: 'b', Comma: 'a', Period: 'b' }];
-  const KEYNAMES = ['◀ Left/Z  ▶ Right/X', '◀ A  ▶ D', '◀ J  ▶ L', '◀ Numpad 4 / ,  ▶ Numpad 6 / .'];
+  const KEYNAMES = [L('◀ Left/Z  ▶ Right/X', '◀ Trái/Z  ▶ Phải/X'), '◀ A  ▶ D', '◀ J  ▶ L', '◀ Numpad 4 / ,  ▶ Numpad 6 / .'];
   let keys = [{}, {}, {}, {}], edges = [{}, {}, {}, {}], nHumans = 1;
   function onKey(e) { for (let h = 0; h < KEYSETS.length; h++) { const k = KEYSETS[h][e.code]; if (!k) continue; const hh = nHumans === 1 ? 0 : h; e.preventDefault(); if (e.type === 'keydown') { if (!keys[hh][k]) edges[hh][k] = true; keys[hh][k] = true; } else keys[hh][k] = false; return; } }
   function onPointer(e, down) { const r = e.currentTarget.getBoundingClientRect(); const k = (e.clientX - r.left) < r.width / 2 ? 'a' : 'b'; if (down) { if (!keys[0][k]) edges[0][k] = true; keys[0][k] = true; } else { keys[0].a = keys[0].b = false; } }
@@ -454,7 +454,7 @@ const MG = (() => {
     const g = gameId === 0 ? new Catch(P) : gameId === 1 ? new Flags(P) : gameId === 2 ? new Race(P, false) : gameId === 3 ? new Sprint(P) : gameId === 4 ? new Race(P, true) : gameId === 5 ? new Janken(P) : gameId === 6 ? new Ladder(P) : new Tramp(P);
     const wrap = document.createElement('div'); wrap.id = 'mgwrap';
     const humans = P.map((p, i) => p && !p.ai ? i : -1).filter(i => i >= 0); nHumans = humans.length; const hidx = {}; humans.forEach((i, h) => hidx[i] = h);
-    const keyHint = nHumans <= 1 ? 'Keys: ◀ = Left / Z / A &nbsp; ▶ = Right / X / S &nbsp; (or tap the left / right half of the screen)' : humans.map((i, h) => `<b>${P[i].name}</b>: ${KEYNAMES[h]}`).join(' &nbsp;·&nbsp; ');
+    const keyHint = nHumans <= 1 ? L('Keys: ◀ = Left / Z / A &nbsp; ▶ = Right / X / S &nbsp; (or tap the left / right half of the screen)', 'Phím: ◀ = Trái / Z / A &nbsp; ▶ = Phải / X / S &nbsp; (hoặc chạm nửa trái / nửa phải màn hình)') : humans.map((i, h) => `<b>${P[i].name}</b>: ${KEYNAMES[h]}`).join(' &nbsp;·&nbsp; ');
     wrap.innerHTML = `<div id="mgbox"><canvas id="mgc" width="640" height="480"></canvas><div id="mghint"><b>${gameId}. ${NAMES[gameId]}</b> — ${HOWTO[gameId]}<br><span>${keyHint}</span></div></div>`;
     document.body.appendChild(wrap);
     const cv = wrap.querySelector('#mgc'), ctx = cv.getContext('2d');
@@ -487,13 +487,13 @@ const MG = (() => {
       g.draw(ctx); drawPanel(ctx, P, g, t);
       if (phase === 'ready') ready.draw(ctx, 0, 0);
       if (phase === 'finish') finish.draw(ctx, 0, 0);
-      if (phase === 'wait') { ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, 0, 640, 480); text(ctx, 'Waiting for the other players...', 320, 240, 22, '#fff', 'center'); }
+      if (phase === 'wait') { ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, 0, 640, 480); text(ctx, L('Waiting for the other players...', 'Đang chờ những người chơi khác...'), 320, 240, 22, '#fff', 'center'); }
       if (phase === 'result') {
         ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, 0, 640, 480); result.draw(ctx, 0, 0);
         // row sprite layout (635×62): portrait box x 15–60, "Score:" label x 88–175, "Bonus:" label x 350–430
         ranking.forEach((r, k) => { const y = 160 + k * 70; pcx(ctx, 'L', 271 + r.i, 2, y); const im = IM['L/' + (PORTRAIT + r.p.slot)]; if (im) ctx.drawImage(im, 19, y + 11, 40, 40);
           text(ctx, `${k + 1}. ${r.p.name}`, 90, y + 14, 12, '#fff'); text(ctx, String(g.prize[r.i]), 330, y + 44, 24, '#ffd23f', 'right'); text(ctx, g.bonus[r.i] ? String(g.bonus[r.i]) : '-', 615, y + 44, 24, '#ffd23f', 'right'); });
-        if (resultT > 90) text(ctx, 'press a key to continue', 320, 470, 16, '#ccc', 'center');
+        if (resultT > 90) text(ctx, L('press a key to continue', 'bấm phím bất kỳ để tiếp tục'), 320, 470, 16, '#ccc', 'center');
       }
     }
     function frame(now) { if (!wrap.isConnected) return; acc += Math.min(200, now - lastT); lastT = now; while (acc >= 1000 / TPS) { logic(); acc -= 1000 / TPS; } render(); if (!ranking || resultT <= 90 || wrap.isConnected) requestAnimationFrame(frame); }

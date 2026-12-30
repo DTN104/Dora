@@ -21,7 +21,7 @@ const NET = (() => {
   const ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
   const mkCode = () => Array.from({ length: 5 }, () => ALPHA[Math.floor(Math.random() * ALPHA.length)]).join('');
   const cleanCode = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
-  const cleanName = s => String(s || '').replace(/[^\w \-]/g, '').trim().slice(0, 12) || 'Guest';
+  const cleanName = s => String(s || '').replace(/[^\p{L}\p{N}_ \-]/gu, '').trim().slice(0, 12) || 'Guest';
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const el = id => document.getElementById(id);
   const useLocal = () => new URLSearchParams(location.search).get('net') === 'local';
@@ -51,13 +51,13 @@ const NET = (() => {
         else if (m.k === 'd' && ok) cb.onData(m.d); else if (m.k === 'closed' && ok) cb.onClose(); };
       window.addEventListener('pagehide', () => ch.postMessage({ to: 'host', k: 'bye', from: id }));
       ch.postMessage({ to: 'host', k: 'hello', from: id, name });
-      setTimeout(() => { if (!ok) { ch.close(); rej(new Error('Room not found.')); } }, 2500);
+      setTimeout(() => { if (!ok) { ch.close(); rej(new Error(L('Room not found.', 'Không tìm thấy phòng.'))); } }, 2500);
     });
   }
   const pjOpts = () => ({ debug: new URLSearchParams(location.search).has('netdebug') ? 3 : 0 });   // ?netdebug: PeerJS logs in the console
   function loadPeerJS() {
     if (window.Peer) return Promise.resolve();
-    return new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'js/vendor/peerjs.min.js'; s.onload = () => res(); s.onerror = () => rej(new Error('Could not load the PeerJS library.')); document.head.appendChild(s); });
+    return new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'js/vendor/peerjs.min.js'; s.onload = () => res(); s.onerror = () => rej(new Error(L('Could not load the PeerJS library.', 'Không tải được thư viện PeerJS.'))); document.head.appendChild(s); });
   }
   async function pjHost(code, cb) {
     await loadPeerJS();
@@ -73,7 +73,7 @@ const NET = (() => {
         const gone = () => { if (conns.get(c.peer) === c) { conns.delete(c.peer); cb.onLeave(c.peer); } };
         c.on('close', gone); c.on('error', gone);
       });
-      setTimeout(() => { if (!open) rej(new Error('Timed out reaching the PeerJS server.')); }, 20000);
+      setTimeout(() => { if (!open) rej(new Error(L('Timed out reaching the PeerJS server.', 'Hết thời gian chờ máy chủ PeerJS.'))); }, 20000);
     });
   }
   async function pjClient(code, name, cb) {
@@ -86,8 +86,8 @@ const NET = (() => {
         c.on('data', d => cb.onData(d));
         c.on('close', () => { if (ok) cb.onClose(); });
       });
-      peer.on('error', e => { if (!ok) rej(new Error(e.type === 'peer-unavailable' ? 'Room not found.' : 'Connection failed (' + (e.type || e) + ').')); });
-      setTimeout(() => { if (!ok) { try { peer.destroy(); } catch (e) {} rej(new Error('Timed out.')); } }, 25000);
+      peer.on('error', e => { if (!ok) rej(new Error(e.type === 'peer-unavailable' ? L('Room not found.', 'Không tìm thấy phòng.') : L('Connection failed (', 'Kết nối thất bại (') + (e.type || e) + ').')); });
+      setTimeout(() => { if (!ok) { try { peer.destroy(); } catch (e) {} rej(new Error(L('Timed out.', 'Hết thời gian chờ.'))); } }, 25000);
     });
   }
 
@@ -110,13 +110,13 @@ const NET = (() => {
   const remote = p => (N.mode === 'host' && p && !p.ai && p.net && guests.has(p.net)) ? p.net : null;   // id of the guest who answers for p
   const departed = p => N.mode === 'host' && p && p.net && !guests.has(p.net);                           // an online player who left
   const isLocalHuman = i => { const p = G.players[i]; return N.mode === 'host' ? (!p.ai && !p.net) : i === N.myIndex; };
-  function defaultChoice(options) { const i = options.findIndex(o => /No thanks|Keep|Leave|Continue|Back|Close/.test(o.label)); return i < 0 ? 0 : i; }
+  function defaultChoice(options) { const i = options.findIndex(o => /No thanks|Keep|Leave|Continue|Back|Close|Thôi khỏi|Giữ|Rời|Tiếp tục|Quay lại|Đóng/.test(o.label)); return i < 0 ? 0 : i; }
   function rpc(id, msg, def) {
     if (!guests.has(id)) return Promise.resolve(def);
     const rid = ++seq; sync();
     return new Promise(res => { pending.set(rid, { res, id, def }); T.send(id, { t: 'rpc', rid, ...msg }); });
   }
-  function waiting(p) { setActions([{ label: `Waiting for ${N.names[G.players.indexOf(p)] || name(p)}…`, cls: 'alt', fn: () => {} }]); }
+  function waiting(p) { setActions([{ label: L(`Waiting for ${N.names[G.players.indexOf(p)] || name(p)}…`, `Đang chờ ${N.names[G.players.indexOf(p)] || name(p)}…`), cls: 'alt', fn: () => {} }]); }
 
   function wrap(fn, make) { const orig = window[fn]; if (typeof orig !== 'function') { console.warn('net: no function', fn); return; } window[fn] = make(orig); }
   function install() {
@@ -175,7 +175,7 @@ const NET = (() => {
       const key = ++seq; const ctl = N.inDayEnd ? null : remote(actor()); let rid = 0, viaGuest = null;
       if (ctl) { rid = ++seq; viaGuest = new Promise(res => pending.set(rid, { res, id: ctl, def: 0 })); }
       sync(); T.broadcast({ t: 'modal', key, html, buttons: buttons.map(b => ({ label: String(b.label), cls: b.cls })), ctl, rid });
-      const local = orig(html, ctl ? [{ label: `Waiting for ${N.names[G.turn] || name(actor())}…`, cls: 'alt' }] : buttons);
+      const local = orig(html, ctl ? [{ label: L(`Waiting for ${N.names[G.turn] || name(actor())}…`, `Đang chờ ${N.names[G.turn] || name(actor())}…`), cls: 'alt' }] : buttons);
       return (ctl ? viaGuest.then(v => { el('overlay').classList.remove('show'); return Number.isInteger(v) ? v : 0; }) : local).then(v => { T.broadcast({ t: 'modalclose', key }); return v; });
     });
     wrap('settle', orig => async function (players, when) { N.shared++; try { return await orig(players, when); } finally { N.shared--; } });
@@ -193,8 +193,8 @@ const NET = (() => {
     if (G.mgMask === undefined || G.mgMask === 0xff) G.mgMask = 0;
     let id; do { id = rnd(8); } while (G.mgMask & (1 << id)); G.mgMask |= 1 << id;
     const who = G.players.map(q => (!q.out && !q.sleeping && has(q, A.MINIGAME)) ? { slot: CHAR_INFO[q.char].slot, ai: !!q.ai, hard: isHard(q), name: name(q) } : null);
-    say(p, line(p, 16) || "Let's all play together!"); await sleep(600);
-    setActions([]); say(null, `Mini-game: ${MG.NAMES[id]}`);
+    say(p, line(p, 16) || L("Let's all play together!", 'Mọi người cùng chơi nào!')); await sleep(600);
+    setActions([]); say(null, L(`Mini-game: ${MG.NAMES[id]}`, `Trò chơi nhỏ: ${MG.NAMES[id]}`));
     const seed = Math.floor(Math.random() * 4294967296) >>> 0;
     const expect = new Set(G.players.map((q, i) => who[i] ? remote(q) : null).filter(Boolean));
     const reports = new Map(); let wake = () => {};
@@ -209,8 +209,8 @@ const NET = (() => {
     } });
     mg = null;
     let best = -1, bi = -1;
-    G.players.forEach((q, i) => { if (!who[i]) return; q.money += res.prize[i]; log(`${name(q)} wins ${res.prize[i]} dorayaki in ${res.name}`); if (res.prize[i] > best) { best = res.prize[i]; bi = i; } });
-    if (bi >= 0) { const w = G.players[bi]; say(w, (line(w, 17) || 'Victory!') + ` (+${best} dorayaki in ${res.name})`); if (w === p) sfx('good'); }
+    G.players.forEach((q, i) => { if (!who[i]) return; q.money += res.prize[i]; log(L(`${name(q)} wins ${res.prize[i]} dorayaki in ${res.name}`, `${name(q)} thắng ${res.prize[i]} bánh rán trong ${res.name}`)); if (res.prize[i] > best) { best = res.prize[i]; bi = i; } });
+    if (bi >= 0) { const w = G.players[bi]; say(w, (line(w, 17) || L('Victory!', 'Chiến thắng!')) + L(` (+${best} dorayaki in ${res.name})`, ` (+${best} bánh rán trong ${res.name})`)); if (w === p) sfx('good'); }
     boardMusic(); updateHUD(); await sleep(900);
   }
   let mgFinal = null, mgEarly = null;
@@ -228,10 +228,10 @@ const NET = (() => {
   // ------------------------------------------------------------------ small local windows
   async function miniSystem() {
     while (true) {
-      const r = await modal(`<h2>System</h2><p>Online game — room <b>${esc(N.code)}</b>. Saving and loading are not available online.</p>`,
-        [{ label: 'Sound: ' + (MUSIC.muted ? 'off' : 'on'), cls: 'alt' }, { label: N.mode === 'host' ? 'End the game for everyone' : 'Leave the game', cls: 'red' }, { label: 'Back', cls: 'alt' }]);
+      const r = await modal(L(`<h2>System</h2><p>Online game — room <b>${esc(N.code)}</b>. Saving and loading are not available online.</p>`, `<h2>Hệ thống</h2><p>Ván online — phòng <b>${esc(N.code)}</b>. Không lưu và tải ván được khi chơi online.</p>`),
+        [{ label: L('Sound: ', 'Âm thanh: ') + (MUSIC.muted ? L('off', 'tắt') : L('on', 'bật')), cls: 'alt' }, { label: N.mode === 'host' ? L('End the game for everyone', 'Kết thúc ván với mọi người') : L('Leave the game', 'Rời ván'), cls: 'red' }, { label: L('Back', 'Quay lại'), cls: 'alt' }]);
       if (r === 0) { el('mute').click(); continue; }
-      if (r === 1) { if (await confirmBox('Are you sure?')) { leave(); await new Promise(() => {}); } continue; }
+      if (r === 1) { if (await confirmBox(L('Are you sure?', 'Bạn chắc chứ?'))) { leave(); await new Promise(() => {}); } continue; }
       return 0;
     }
   }
@@ -240,14 +240,14 @@ const NET = (() => {
   N.tag = i => {
     if (!N.mode || !G.players[i]) return '';
     const mine = N.mode === 'client' ? i === N.myIndex : isLocalHuman(i);
-    return (N.names[i] ? `<span class="tag">${esc(N.names[i])}</span>` : '') + (mine ? '<span class="tag">YOU</span>' : '');
+    return (N.names[i] ? `<span class="tag">${esc(N.names[i])}</span>` : '') + (mine ? L('<span class="tag">YOU</span>', '<span class="tag">BẠN</span>') : '');
   };
 
   // ------------------------------------------------------------------ host: lobby
   function hostCallbacks(onChange) {
     return {
       onJoin(id, nm) {
-        if (N.live || guests.size >= 3) { T.send(id, { t: 'err', msg: N.live ? 'That game has already started.' : 'The room is full.' }); return; }
+        if (N.live || guests.size >= 3) { T.send(id, { t: 'err', msg: N.live ? L('That game has already started.', 'Ván đó đã bắt đầu rồi.') : L('The room is full.', 'Phòng đã đầy.') }); return; }
         guests.set(id, { name: cleanName(nm) }); onChange();
       },
       onLeave(id) {
@@ -255,7 +255,7 @@ const NET = (() => {
         for (const [rid, pd] of [...pending]) if (pd.id === id) { pending.delete(rid); pd.res(pd.def); }
         if (!N.live) { onChange(); return; }
         if (mg) mg.check();
-        G.players.forEach((p, i) => { if (p.net === id && !p.out) { p.ai = true; p.aiLevel = 'normal'; N.names[i] = ''; say(null, `${g.name} left the game — the computer plays ${name(p)} from now on.`); } });
+        G.players.forEach((p, i) => { if (p.net === id && !p.out) { p.ai = true; p.aiLevel = 'normal'; N.names[i] = ''; say(null, L(`${g.name} left the game — the computer plays ${name(p)} from now on.`, `${g.name} đã rời ván — từ giờ máy chơi thay ${name(p)}.`)); } });
         updateHUD();
       },
       onData(id, m) {
@@ -266,12 +266,12 @@ const NET = (() => {
     };
   }
   async function hostLobby() {
-    el('say').textContent = 'Opening a room...';
+    el('say').textContent = L('Opening a room...', 'Đang mở phòng...');
     let slots = () => [];
     const refresh = () => {   // guests take the "Online player" rows in the order they joined
       const s = slots(); const ids = [...guests.keys()]; let k = 0; const view = [];
       s.forEach((row, i) => { const gid = row.type === 'o' ? ids[k++] : null; row.guest = gid || null;
-        const span = el('pwho' + i); if (span) span.textContent = row.type === 'o' ? (gid ? guests.get(gid).name : 'waiting for a player…') : '';
+        const span = el('pwho' + i); if (span) span.textContent = row.type === 'o' ? (gid ? guests.get(gid).name : L('waiting for a player…', 'đang chờ người chơi…')) : '';
         view.push({ type: row.type, char: row.char, who: gid ? guests.get(gid).name : '' }); });
       for (const gid of ids) T.send(gid, { t: 'lobby', slots: view, you: s.findIndex(r => r.guest === gid) });
       return s;
@@ -280,20 +280,20 @@ const NET = (() => {
     for (let tries = 0; ; tries++) {
       N.code = mkCode();
       try { T = await (useLocal() ? bcHost(N.code, cb) : pjHost(N.code, cb)); break; }
-      catch (e) { if (e && e.type === 'unavailable-id' && tries < 4) continue; await modal(`<h2>Play online</h2><p>Could not open a room: ${esc((e && (e.message || e.type)) || e)}</p>`, [{ label: 'OK', cls: 'gold' }]); return false; }
+      catch (e) { if (e && e.type === 'unavailable-id' && tries < 4) continue; await modal(L(`<h2>Play online</h2><p>Could not open a room: ${esc((e && (e.message || e.type)) || e)}</p>`, `<h2>Chơi online</h2><p>Không mở được phòng: ${esc((e && (e.message || e.type)) || e)}</p>`), [{ label: 'OK', cls: 'gold' }]); return false; }
     }
     const names = Object.keys(CHAR_INFO); const defaults = ['doraemon', ...names.filter(n => n !== 'doraemon').sort(() => Math.random() - 0.5).slice(0, 3)];
     const link = location.origin + location.pathname + '?room=' + N.code + (useLocal() ? '&net=local' : '');
-    const html = `<h2 style="margin-bottom:4px">Play online — your room</h2>
-      <div class="lobbyinfo"><span class="roomcode" title="Your friends enter this code under Play online → Join a room">${N.code}</span><span>Room code — or send this link:<br><input id="roomlink" readonly size="40" value="${esc(link)}"></span></div>
-      <div class="opts"><label>Board <select id="mapsel">${MAPS.map((m, i) => `<option value="${i}">${i}. ${m}</option>`).join('')}</select></label><label>Length <select id="len"><option value="3">3 months (quick)</option><option value="6">6 months</option><option value="12">1 year (original default)</option></select></label>
-      <label class="chk"><input type="checkbox" id="track" checked> Classic track — mostly walk straight, turn at corners and now and then at forks</label></div><div class="players">` +
+    const html = `<h2 style="margin-bottom:4px">${L('Play online — your room', 'Chơi online — phòng của bạn')}</h2>
+      <div class="lobbyinfo"><span class="roomcode" title="${L('Your friends enter this code under Play online → Join a room', 'Bạn bè nhập mã này ở Chơi online → Vào phòng')}">${N.code}</span><span>${L('Room code — or send this link:', 'Mã phòng — hoặc gửi đường link này:')}<br><input id="roomlink" readonly size="40" value="${esc(link)}"></span></div>
+      <div class="opts"><label>${L('Board', 'Bàn cờ')} <select id="mapsel">${MAPS.map((m, i) => `<option value="${i}">${i}. ${m}</option>`).join('')}</select></label><label>${L('Length', 'Độ dài')} <select id="len"><option value="3">${L('3 months (quick)', '3 tháng (nhanh)')}</option><option value="6">${L('6 months', '6 tháng')}</option><option value="12">${L('1 year (original default)', '1 năm (mặc định bản gốc)')}</option></select></label>
+      <label class="chk"><input type="checkbox" id="track" checked> ${L('Classic track — mostly walk straight, turn at corners and now and then at forks', 'Đường đi cổ điển — chủ yếu đi thẳng, rẽ ở góc và thỉnh thoảng rẽ ở ngã ba')}</label></div><div class="players">` +
       [0, 1, 2, 3].map(i => `<div class="prow" style="--pc:${COLOR_HEX[COLORS[i]]}"><img class="av" id="pav${i}" src="${AP()}portraits/${defaults[i]}_${COLORS[i]}.png" alt=""><b>P${i + 1}</b>
-        <select id="ptype${i}"><option value="h" ${i === 0 ? 'selected' : ''}>This computer</option><option value="o" ${i === 1 ? 'selected' : ''}>Online player</option><option value="c" ${i > 1 ? 'selected' : ''}>Computer</option></select>
+        <select id="ptype${i}"><option value="h" ${i === 0 ? 'selected' : ''}>${L('This computer', 'Máy này')}</option><option value="o" ${i === 1 ? 'selected' : ''}>${L('Online player', 'Người chơi online')}</option><option value="c" ${i > 1 ? 'selected' : ''}>${L('Computer', 'Máy')}</option></select>
         <select id="pchar${i}">${names.map(n => `<option value="${n}" ${n === defaults[i] ? 'selected' : ''}>${CHAR_INFO[n].name}</option>`).join('')}</select>
-        <select id="plevel${i}" title="Computer skill"><option value="normal">Normal (original AI)</option><option value="hard">Hard</option></select><span class="pwho" id="pwho${i}"></span></div>`).join('') +
-      `</div><p class="muted" style="margin:0">An empty "Online player" row is played by the computer. Mini-games: everyone plays on their own screen.</p>`;
-    const clicked = modal(html, [{ label: 'Start', cls: 'gold' }, { label: 'Cancel', cls: 'alt' }]);
+        <select id="plevel${i}" title="${L('Computer skill', 'Trình độ của máy')}"><option value="normal">${L('Normal (original AI)', 'Thường (AI bản gốc)')}</option><option value="hard">${L('Hard', 'Khó')}</option></select><span class="pwho" id="pwho${i}"></span></div>`).join('') +
+      L(`</div><p class="muted" style="margin:0">An empty "Online player" row is played by the computer. Mini-games: everyone plays on their own screen.</p>`, `</div><p class="muted" style="margin:0">Dòng "Người chơi online" còn trống sẽ do máy chơi. Trò chơi nhỏ: mỗi người chơi trên màn hình của mình.</p>`);
+    const clicked = modal(html, [{ label: L('Start', 'Bắt đầu'), cls: 'gold' }, { label: L('Cancel', 'Hủy'), cls: 'alt' }]);
     slots = () => [0, 1, 2, 3].map(i => ({ type: el('ptype' + i).value, char: el('pchar' + i).value, level: el('plevel' + i).value }));
     [0, 1, 2, 3].forEach(i => { const lv = () => { el('plevel' + i).style.visibility = el('ptype' + i).value === 'c' ? 'visible' : 'hidden'; };
       el('pchar' + i).onchange = () => { el('pav' + i).src = `${AP()}portraits/${el('pchar' + i).value}_${COLORS[i]}.png`; refresh(); };
@@ -336,13 +336,13 @@ const NET = (() => {
   }
   async function handle(m) {
     if (!m || typeof m.t !== 'string') return;
-    if (m.t === 'err') { T.close(); T = null; await modal(`<h2>Play online</h2><p>${esc(m.msg)}</p>`, [{ label: 'OK', cls: 'gold' }]); location.href = location.pathname; return; }
-    if (m.t === 'lobby') { const v = el('lobbyview'); if (v) v.innerHTML = '<div class="players">' + m.slots.map((s, i) => `<div class="prow" style="--pc:${COLOR_HEX[COLORS[i]]}"><b>P${i + 1}</b> <span>${esc((CHAR_INFO[s.char] || {}).name || '?')}</span> <span class="pwho">${s.type === 'c' ? 'Computer' : s.type === 'h' ? 'Host' : esc(s.who || 'waiting…')}${i === m.you ? ' — <b>you</b>' : ''}</span></div>`).join('') + '</div>' + (m.you < 0 ? '<p class="muted">The host has not given you a player yet.</p>' : ''); return; }
+    if (m.t === 'err') { T.close(); T = null; await modal(L(`<h2>Play online</h2><p>${esc(m.msg)}</p>`, `<h2>Chơi online</h2><p>${esc(m.msg)}</p>`), [{ label: 'OK', cls: 'gold' }]); location.href = location.pathname; return; }
+    if (m.t === 'lobby') { const v = el('lobbyview'); if (v) v.innerHTML = '<div class="players">' + m.slots.map((s, i) => `<div class="prow" style="--pc:${COLOR_HEX[COLORS[i]]}"><b>P${i + 1}</b> <span>${esc((CHAR_INFO[s.char] || {}).name || '?')}</span> <span class="pwho">${s.type === 'c' ? L('Computer', 'Máy') : s.type === 'h' ? L('Host', 'Chủ phòng') : esc(s.who || L('waiting…', 'đang chờ…'))}${i === m.you ? L(' — <b>you</b>', ' — <b>bạn</b>') : ''}</span></div>`).join('') + '</div>' + (m.you < 0 ? L('<p class="muted">The host has not given you a player yet.</p>', '<p class="muted">Chủ phòng chưa xếp nhân vật cho bạn.</p>') : ''); return; }
     if (m.t === 'start') {
       N.mode = 'client'; N.live = true; N.myIndex = m.you; N.names = (m.names || []).map(n => n ? cleanName(n) : '');
       el('overlay').classList.remove('show'); setActions([]);
       RULES.months = +m.months || 3; G.trackMode = !!m.trackMode; G.cheatSteer = false;
-      el('say').textContent = 'Loading the board and character animations...';
+      el('say').textContent = L('Loading the board and character animations...', 'Đang tải bàn cờ và hoạt ảnh nhân vật...');
       const chars = m.chars.filter(c => CHAR_INFO[c]); if (chars.length !== 4) throw new Error('bad start message');
       await Promise.all([loadMap(+m.mapSel || 0), loadCharAnims(chars)]);
       G.players = chars.map((c, i) => ({ char: c, color: i, ai: false, x: 0, y: 0, dir: 0, run: 1, anim: null, money: 0, deposit: 0, accrued: 0, steps: 0, tools: {}, effects: [], shrunk: false, sleeping: 0, out: false }));
@@ -392,30 +392,30 @@ const NET = (() => {
     ended = true;
     const ranked = G.players.map((p, i) => ({ p, i, worth: worth(p) })).sort((a, b) => b.worth - a.worth);
     music(ranked[0].i === N.myIndex ? 4 : 6, ranked[0].i === N.myIndex);
-    await modal(`<h2>Game over — ${name(ranked[0].p)} wins!</h2><table class="rank">` + ranked.map((r, k) => `<tr><td>${k + 1}</td><td style="color:${COLOR_HEX[COLORS[r.p.color]]}">${name(r.p)}</td><td>${r.worth} dorayaki</td><td>Rank ${'SABCDE'[Math.min(5, k + (k ? 1 : 0))]}</td></tr>`).join('') + `</table>`, [{ label: 'Back to the title' }]);
+    await modal(L(`<h2>Game over — ${name(ranked[0].p)} wins!</h2><table class="rank">`, `<h2>Kết thúc ván — ${name(ranked[0].p)} thắng!</h2><table class="rank">`) + ranked.map((r, k) => `<tr><td>${k + 1}</td><td style="color:${COLOR_HEX[COLORS[r.p.color]]}">${name(r.p)}</td><td>${r.worth} ${L('dorayaki', 'bánh rán')}</td><td>${L('Rank', 'Hạng')} ${'SABCDE'[Math.min(5, k + (k ? 1 : 0))]}</td></tr>`).join('') + `</table>`, [{ label: L('Back to the title', 'Về màn hình chính') }]);
     leave();
   }
   async function joinLobby(prefill) {
     let nick = ''; try { nick = localStorage.getItem('dora.nick') || ''; } catch (e) {}
-    const r = await modal(`<h2>Join a room</h2><div class="lobbyinfo"><label>Room code <input id="jcode" size="8" maxlength="8" value="${esc(prefill || '')}" style="text-transform:uppercase"></label><label>Your name <input id="jname" size="12" maxlength="12" value="${esc(nick)}"></label></div>
-      <p class="muted">Ask the host for the 5-character code shown in their room window.</p>`, [{ label: 'Join', cls: 'gold' }, { label: 'Back', cls: 'alt' }]);
+    const r = await modal(`<h2>${L('Join a room', 'Vào phòng')}</h2><div class="lobbyinfo"><label>${L('Room code', 'Mã phòng')} <input id="jcode" size="8" maxlength="8" value="${esc(prefill || '')}" style="text-transform:uppercase"></label><label>${L('Your name', 'Tên của bạn')} <input id="jname" size="12" maxlength="12" value="${esc(nick)}"></label></div>
+      <p class="muted">${L('Ask the host for the 5-character code shown in their room window.', 'Hỏi chủ phòng mã 5 ký tự hiện trong cửa sổ phòng của họ.')}</p>`, [{ label: L('Join', 'Vào phòng'), cls: 'gold' }, { label: L('Back', 'Quay lại'), cls: 'alt' }]);
     if (r !== 0) return false;
     const code = cleanCode(el('jcode').value), nm = cleanName(el('jname').value); try { localStorage.setItem('dora.nick', nm); } catch (e) {}
     if (!code) return false;
-    N.code = code; el('say').textContent = 'Connecting to room ' + code + '...';
+    N.code = code; el('say').textContent = L('Connecting to room ', 'Đang kết nối tới phòng ') + code + '...';
     const go = new Promise(res => { started = res; });
-    const cb = { onData: m => { queue.push(m); pump(); }, onClose: async () => { if (!T) return; T = null; if (ended) return; await modal('<h2>Play online</h2><p>The host left — the game is over.</p>', [{ label: 'OK', cls: 'gold' }]); location.href = location.pathname; } };
+    const cb = { onData: m => { queue.push(m); pump(); }, onClose: async () => { if (!T) return; T = null; if (ended) return; await modal(L('<h2>Play online</h2><p>The host left — the game is over.</p>', '<h2>Chơi online</h2><p>Chủ phòng đã rời đi — ván chơi kết thúc.</p>'), [{ label: 'OK', cls: 'gold' }]); location.href = location.pathname; } };
     try { T = await (useLocal() ? bcClient(code, nm, cb) : pjClient(code, nm, cb)); }
     catch (e) { await modal(`<h2>Join a room</h2><p>${esc((e && e.message) || e)}</p>`, [{ label: 'OK', cls: 'gold' }]); return false; }
-    const wait = modal(`<h2>Room ${esc(code)}</h2><p>Connected as <b>${esc(nm)}</b>. Waiting for the host to start the game…</p><div id="lobbyview"></div>`, [{ label: 'Leave', cls: 'alt' }]);
+    const wait = modal(L(`<h2>Room ${esc(code)}</h2><p>Connected as <b>${esc(nm)}</b>. Waiting for the host to start the game…</p><div id="lobbyview"></div>`, `<h2>Phòng ${esc(code)}</h2><p>Đã kết nối với tên <b>${esc(nm)}</b>. Đang chờ chủ phòng bắt đầu ván…</p><div id="lobbyview"></div>`), [{ label: L('Leave', 'Rời phòng'), cls: 'alt' }]);
     const what = await Promise.race([go.then(() => 'go'), wait.then(() => 'leave')]);
     if (what === 'leave' && N.mode !== 'client') { const t = T; T = null; if (t) t.close(); return false; }
     return true;
   }
   N.lobby = async function (code) {
     if (code) return joinLobby(code);
-    const r = await modal(`<h2>Play online</h2><p>Each player uses their own computer. One of you <b>hosts a room</b> and sets the game up; the others <b>join</b> with the room code. The host's computer runs the game, so it has to stay open until the end.</p>`,
-      [{ label: 'Host a room', cls: 'gold' }, { label: 'Join a room' }, { label: 'Back', cls: 'alt' }]);
+    const r = await modal(L(`<h2>Play online</h2><p>Each player uses their own computer. One of you <b>hosts a room</b> and sets the game up; the others <b>join</b> with the room code. The host's computer runs the game, so it has to stay open until the end.</p>`, `<h2>Chơi online</h2><p>Mỗi người chơi dùng máy riêng của mình. Một người <b>tạo phòng</b> và thiết lập ván; những người còn lại <b>vào phòng</b> bằng mã phòng. Máy của chủ phòng chạy cả ván chơi nên phải mở đến hết ván.</p>`),
+      [{ label: L('Host a room', 'Tạo phòng'), cls: 'gold' }, { label: L('Join a room', 'Vào phòng') }, { label: L('Back', 'Quay lại'), cls: 'alt' }]);
     if (r === 2) return false;
     return r === 0 ? hostLobby() : joinLobby('');
   };

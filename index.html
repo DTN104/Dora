@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Doraemon Monopoly — English Remake (prototype v0.9.1)</title>
+<title>Doraemon Monopoly — English Remake</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -26,6 +26,7 @@
   #hud { position:absolute; left:0; top:0; width:960px; display:flex; gap:8px; padding:10px 8px 6px; pointer-events:none; }
   .pcard { flex:1; min-width:0; background:var(--panel); border:3px solid var(--line); border-radius:var(--r-md); box-shadow:var(--shadow); padding:6px 8px 6px 6px; display:flex; align-items:center; gap:8px; font-size:12px; position:relative; transition:transform .15s ease, box-shadow .15s ease; }
   .pcard.active { transform:translateY(-2px); box-shadow:0 6px 0 var(--line), 0 0 0 3px var(--yellow); }
+  html[lang=vi] .pcard.active::after { content:"LƯỢT"; }
   .pcard.active::after { content:"TURN"; position:absolute; right:-4px; top:-7px; background:var(--yellow); color:var(--ink); border:2px solid var(--line); border-radius:999px; font:800 10px/1 var(--font-display); padding:3px 7px; letter-spacing:.5px; }
   .pcard.out { opacity:.45; filter:grayscale(1); }
   .pcard .av { width:44px; height:44px; border-radius:50%; border:3px solid var(--pc); background:#fff; object-fit:cover; flex:none; }
@@ -101,7 +102,7 @@
   .mbar { margin-top:16px; display:flex; gap:8px; justify-content:flex-end; }
   .modal .opts { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin:0 0 14px; font-size:13px; } .modal .opts label { display:inline-flex; align-items:center; gap:6px; } .modal .opts .chk { font-size:12px; color:var(--ink-2); }
   .modal .chips { display:flex; gap:6px; flex-wrap:wrap; } .shoplist { max-height:400px; overflow:auto; padding-right:4px; } .tool .price { font-size:12px; color:var(--brown); font-weight:800; margin-left:4px; }
-  .modal .title { text-align:center; max-width:560px; } .modal .title img { width:480px; display:block; margin:0 auto 12px; } .modal .title h2 small { display:block; margin-top:2px; }
+  .modal .title { text-align:center; max-width:560px; } .modal .title img { width:400px; display:block; margin:0 auto 12px; } .modal .title h2 small { display:block; margin-top:2px; }
   .slots { display:flex; flex-direction:column; gap:6px; margin-bottom:10px; } .slot { display:flex; align-items:center; gap:8px; background:#fff; border:2px solid var(--line); border-radius:var(--r-md); padding:6px 10px; } .slot .d { flex:1; font-size:13px; } .slot button { min-height:36px; padding:4px 14px; font-size:14px; } .muted { color:var(--ink-2); font-size:12px; }
   table.rank { border-collapse:separate; border-spacing:0; width:100%; } table.rank td { padding:6px 12px; border-bottom:2px solid var(--panel-2); } table.rank tr:first-child td { font-weight:800; }
 
@@ -131,18 +132,19 @@
 <div id="wrap">
   <canvas id="c" width="960" height="640"></canvas>
   <div id="hud"></div>
-  <div id="calendar">Day 1 · Month 1</div>
-  <div id="hint">Drag to pan · wheel to zoom · the road picks your direction (as in the original) · <a href="#" id="mute"><svg class="ic" id="muteic"><use href="#i-sound"/></svg> sound</a> · <a href="#" id="fs"><svg class="ic"><use href="#i-fs"/></svg> fullscreen</a></div>
+  <div id="calendar"></div>
+  <div id="hint"><span data-vi="Kéo để di chuyển · lăn chuột để phóng to · đường tự chọn hướng đi (như bản gốc) · ">Drag to pan · wheel to zoom · the road picks your direction (as in the original) · </span><a href="#" id="mute"><svg class="ic" id="muteic"><use href="#i-sound"/></svg> <span data-vi="âm thanh">sound</span></a> · <a href="#" id="fs"><svg class="ic"><use href="#i-fs"/></svg> <span data-vi="toàn màn hình">fullscreen</span></a></div>
   <div id="bottom">
     <div id="portrait"><img id="pimg" alt=""></div>
-    <div id="speech"><div class="who" id="who"></div><div id="say">Welcome to Doraemon's wonderful world!</div></div>
+    <div id="speech"><div class="who" id="who"></div><div id="say" data-vi="Chào mừng đến với thế giới kỳ diệu của Doraemon!">Welcome to Doraemon's wonderful world!</div></div>
     <div id="actions"></div>
   </div>
   <div id="overlay"><div class="modal" id="modal"></div></div>
 </div>
-<script src="js/minigames.js?v=0.11.0"></script>
-<script src="js/game.js?v=0.11.0"></script>
-<script src="js/net.js?v=0.11.0"></script>
+<script src="js/i18n.js?v=0.12.0"></script>
+<script src="js/minigames.js?v=0.12.0"></script>
+<script src="js/game.js?v=0.12.0"></script>
+<script src="js/net.js?v=0.12.0"></script>
 <script>
 // scale the fixed 960×640 stage to the window (keeps aspect, centred); F11 / the link toggles browser fullscreen
 function fitWrap() { const w = document.getElementById("wrap"); const s = Math.min(window.innerWidth / 960, window.innerHeight / 640); w.style.transform = `scale(${s})`; w.style.left = Math.max(0, (window.innerWidth - 960 * s) / 2) + "px"; w.style.top = Math.max(0, (window.innerHeight - 640 * s) / 2) + "px"; window.__stageScale = s; }

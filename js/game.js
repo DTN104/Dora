@@ -6,7 +6,7 @@
    Rules marked [ASSUMPTION] are not reverse-engineered yet (v0.9.6: none left; "remake addition" marks things the alpha does not have).
    js/minigames.js holds the 8 mini-games; data/*.json and assets/ are exported by ../tools. */
 'use strict';
-const VERSION = '0.11.0';   // shown on the title screen; bump together with index.html's ?v= tags
+const VERSION = '0.12.0';   // shown on the title screen; bump together with index.html's ?v= tags
 
 // ---------------------------------------------------------------- rules (exe addresses in comments)
 const RULES = {
@@ -67,11 +67,11 @@ window.addEventListener('keydown', e => {
   if (e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey || /input|select|textarea/i.test(e.target.tagName)) return;
   cheatBuf = (cheatBuf + e.key.toUpperCase()).slice(-16);
   const i = CHEATS.findIndex(c => cheatBuf.endsWith(c)); if (i < 0) return; cheatBuf = ''; sfx('cheat');
-  if (i === 4) { try { localStorage.setItem('dora.cheat.hidden', '1'); } catch (e) {} const sel = document.getElementById('pchar0'); if (sel && !sel.querySelector('option[value=yellowdora]')) for (let k = 0; k < 4; k++) { const o = document.createElement('option'); o.value = 'yellowdora'; o.textContent = CHAR_INFO.yellowdora.name; document.getElementById('pchar' + k).appendChild(o); } say(null, 'GO2HIDDENCHAR — Yellow Doraemon unlocked!'); }
-  else if (i === 2) { G.cheatSteer = true; const c = document.getElementById('cheat'); if (c) c.checked = true; say(null, 'GO2DOCTOR2 — steer by clicking.'); }
-  else if (i === 1 && G && G.players.length) { G.cheatMoney = true; say(null, 'GO2MOREMONEY — +1000 dorayaki at the next new day.'); }   // exe FUN_00474525: bit 2 → +1000 to the current player, once
-  else if (i === 3 && G && G.players.length) { G.cheatTools = true; say(null, 'GO2ALLTOOLS — one of every gadget at the next new day.'); }   // bit 3 → +1 of all 42 tools, once
-  else if (i === 0) say(null, 'GO2DINGDONG — the title jingle stays quiet.');   // bit 0 only mutes the random title sound (FUN_00443b97 case 3)
+  if (i === 4) { try { localStorage.setItem('dora.cheat.hidden', '1'); } catch (e) {} const sel = document.getElementById('pchar0'); if (sel && !sel.querySelector('option[value=yellowdora]')) for (let k = 0; k < 4; k++) { const o = document.createElement('option'); o.value = 'yellowdora'; o.textContent = CHAR_INFO.yellowdora.name; document.getElementById('pchar' + k).appendChild(o); } say(null, L('GO2HIDDENCHAR — Yellow Doraemon unlocked!', 'GO2HIDDENCHAR — đã mở khóa Doraemon Vàng!')); }
+  else if (i === 2) { G.cheatSteer = true; const c = document.getElementById('cheat'); if (c) c.checked = true; say(null, L('GO2DOCTOR2 — steer by clicking.', 'GO2DOCTOR2 — bấm chuột để chọn đường đi.')); }
+  else if (i === 1 && G && G.players.length) { G.cheatMoney = true; say(null, L('GO2MOREMONEY — +1000 dorayaki at the next new day.', 'GO2MOREMONEY — +1000 bánh rán vào đầu ngày kế tiếp.')); }   // exe FUN_00474525: bit 2 → +1000 to the current player, once
+  else if (i === 3 && G && G.players.length) { G.cheatTools = true; say(null, L('GO2ALLTOOLS — one of every gadget at the next new day.', 'GO2ALLTOOLS — mỗi bảo bối một cái vào đầu ngày kế tiếp.')); }   // bit 3 → +1 of all 42 tools, once
+  else if (i === 0) say(null, L('GO2DINGDONG — the title jingle stays quiet.', 'GO2DINGDONG — tắt nhạc hiệu ở màn hình tiêu đề.'));   // bit 0 only mutes the random title sound (FUN_00443b97 case 3)
 });
 const COLORS = ['blue', 'green', 'red', 'yellow'];
 const COLOR_HEX = { blue: '#3b6cff', green: '#2ecc40', red: '#ff4d4d', yellow: '#ffd23f' };
@@ -131,6 +131,28 @@ const KIND = { 4: 'minigame', 5: 'shop', 6: 'mine', 7: 'rollagain', 8: 'warp', 9
 const DIRS = [[0, -1], [0, 1], [-1, 0], [1, 0]];     // exe direction codes 0: y-1, 1: y+1, 2: x-1, 3: x+1
 const OPP = [1, 0, 3, 2];
 const DIRNAME = ['NE', 'SW', 'NW', 'SE'];
+// Vietnamese names (js/i18n.js): the tables above keep the English, the Vietnamese replaces it once at start-up
+if (LANG === 'vi') {
+  const VI_TOOLS = ['Tia phục hồi', 'Cô người máy', 'Khăn trùm thời gian', 'Huy hiệu Nam Bắc cực', 'Điện thoại giấy truyền cảm', 'Máy đổi ngày', 'Đường hầm thu nhỏ', 'Máy ảnh yểm bùa', 'Lính đồ chơi', 'Bút đảo ngược',
+    'Viên nang tình bạn', 'Mũ đá cuội', 'Súng may rủi', 'Đại bác thần tốc', 'Robot tí hon', 'Bộ đồ chồn', 'Đồng hồ cuồng loạn', 'Kim cương xui xẻo', 'Thuốc nhỏ mắt tàng hình', 'Viên thuốc đáng yêu', 'Ong tiết kiệm', 'Bản đồ dời nhà',
+    'Nhà ốc sên', 'Thần hộ mệnh', 'Thuốc phân thân', 'Gậy lãng quên', 'Súng buồn ngủ', 'Nhẫn tình bạn', 'Bùa may mắn', 'Ngôi sao điểm mù', 'Khăn thần kỳ', 'Bình xịt tìm đồ thất lạc', 'Dao chia đôi', 'Súng hoán đổi hoàn cảnh',
+    'Máy đo vận rủi', 'Băng đô oán hận', 'Súng hơi', 'Cánh cửa thần kỳ', 'Chong chóng tre', 'Đèn pin thu nhỏ', 'Pháo bất bại', 'Tên lửa tự chế', 'Xúc xắc tùy chọn', 'Dây quay về'];
+  VI_TOOLS.forEach((n, i) => { TOOLS[i].en = TOOLS[i].name; TOOLS[i].name = n; });
+  TOOLS[42].text = 'Xúc xắc tùy chọn\\N\\NỞ lượt đi kế tiếp, bạn tự chọn số bước (1 đến 6) thay vì đổ xúc xắc.\\N\\NThời hạn:\\NLượt đi kế tiếp';
+  TOOLS[43].text = 'Dây quay về\\N\\NBuộc dây ở đây: sau lượt đi kế tiếp (dù ở ô bạn dừng có chuyện gì xảy ra — kể cả rơi xuống hố) sợi dây sẽ kéo bạn về lại ô này.\\N\\NThời hạn:\\NLượt đi kế tiếp';
+  CHAR_INFO.yellowdora.name = 'Doraemon Vàng';
+}
+// effect names are stored in English (saves, online state) and shown through this table
+const VI_EFFECT = { 'moves ×2': 'đi ×2', 'rent ×2': 'thuê ×2', luck: 'may mắn', 'skips rent': 'miễn tiền thuê', protected: 'được bảo vệ', 'no tools': 'cấm bảo bối', 'skips turns': 'mất lượt', 'no rent income': 'không thu thuê',
+  'no buying': 'cấm mua đất', 'no upgrading': 'cấm nâng cấp', 'no shopping': 'cấm mua sắm', 'no Sage': 'không gặp Tiên nhân', sleeping: 'đang ngủ', shrunk: 'bị thu nhỏ', 'bad luck': 'xui xẻo', 'pays rent ×2': 'trả thuê ×2',
+  lucky: 'may mắn', unlucky: 'xui xẻo', 'Choice Dice': 'Xúc xắc tùy chọn', 'Return Rope': 'Dây quay về', voodoo: 'yểm bùa', 'raccoon suit': 'bộ đồ chồn', amnesia: 'lãng quên', 'grudge ghost': 'ma oán hận' };
+function effectName(n) {
+  if (LANG !== 'vi' || !n) return n;
+  if (VI_EFFECT[n]) return VI_EFFECT[n];
+  if (n.startsWith('diamond → ')) return 'kim cương → ' + n.slice(10);
+  if (n.startsWith('friend: ')) return 'bạn: ' + n.slice(8);
+  const t = Object.values(TOOLS).find(t => t.en === n); return t ? t.name : n;
+}
 
 // ---------------------------------------------------------------- globals
 const canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
@@ -159,7 +181,7 @@ function loadImage(src) {
   return raw(src, 1);
 }
 async function loadAll() {
-  const [chars, str, anim, ai, tfx, efx] = await Promise.all(['data/chars.json', 'data/strings_en.json', 'data/anim.json', 'data/ai.json', 'data/toolanim.json', 'data/eventanim.json'].map(u => fetch(u, { cache: 'no-cache' }).then(r => r.json())));
+  const [chars, str, anim, ai, tfx, efx] = await Promise.all(['data/chars.json', `data/strings_${LANG}.json`, 'data/anim.json', 'data/ai.json', 'data/toolanim.json', 'data/eventanim.json'].map(u => fetch(u, { cache: 'no-cache' }).then(r => r.json())));
   DATA.tfx = tfx; DATA.efx = efx;
   DATA.chars = chars; DATA.str = str; DATA.anim = anim; DATA.ai = ai;
   const jobs = [];
@@ -177,7 +199,8 @@ async function loadAll() {
 }
 const PORTRAIT = {};
 // the 8 boards (map0000–0007.dat); names are ours, the alpha build has none
-const MAPS = ['Dinosaur Age', 'Snow Land', 'Jungle Camp', 'Wild West', 'Nobita\'s Town', 'Future City', 'Four Seasons', 'Sky Castle Land'];
+const MAPS_EN = ['Dinosaur Age', 'Snow Land', 'Jungle Camp', 'Wild West', 'Nobita\'s Town', 'Future City', 'Four Seasons', 'Sky Castle Land'];
+const MAPS = LANG === 'vi' ? ['Thời khủng long', 'Xứ tuyết', 'Trại rừng xanh', 'Miền Tây hoang dã', 'Thị trấn của Nobita', 'Thành phố tương lai', 'Bốn mùa', 'Vùng lâu đài trên mây'] : MAPS_EN;
 async function loadMap(n) {
   const map = await fetch(`data/map${n}.json`, { cache: 'no-cache' }).then(r => r.json()); DATA.map = map; G.mapId = n;
   const jobs = [];
@@ -503,7 +526,8 @@ function draw() {
     for (const it of fx.e.frames[f]) { const im = IMG['spr' + it.s]; if (!im) continue; blendMode(it.l); ctx.drawImage(im, (it.x + 40) * sc, oy + it.y * sc, im.sw * sc, im.sh * sc); blendMode(0); }
   }
 }
-function labelOf(kind) { return { shop: 'SHOP', mine: 'MINE', minigame: 'GAME', rollagain: 'AGAIN', warp: 'WARP', fine: 'FINE', finepot: 'POT', rentpot: 'RENT POT', jackpot: 'JACKPOT', sage: 'SAGE', trap: 'TRAP' }[kind] || ''; }
+function labelOf(kind) { return (LANG === 'vi' ? { shop: 'CỬA HÀNG', mine: 'MỎ', minigame: 'TRÒ CHƠI', rollagain: 'ĐI TIẾP', warp: 'CỔNG', fine: 'PHẠT', finepot: 'HŨ PHẠT', rentpot: 'HŨ THUÊ', jackpot: 'ĐỘC ĐẮC', sage: 'TIÊN NHÂN', trap: 'BẪY' }
+    : { shop: 'SHOP', mine: 'MINE', minigame: 'GAME', rollagain: 'AGAIN', warp: 'WARP', fine: 'FINE', finepot: 'POT', rentpot: 'RENT POT', jackpot: 'JACKPOT', sage: 'SAGE', trap: 'TRAP' })[kind] || ''; }
 // building.dat: 4 colour blocks of 57 sprites (FUN_0047f5a2(board, colour*0x39 + …)): 0 = owned plate, 1–4 level-1 plate, 5–8 small ball,
 // 9–12 ball, 13–40 = statue of the OWNER'S CHARACTER (13 + char*4: Doraemon, Nobita, Dorami, Shizuka, Suneo, Gian, Yellow Doraemon), 41–56 unused;
 // the +0..3 is the lot's orientation towards the road (FUN_0047edd1), not an animation. Formula from FUN_0044a3?? @44263 / FUN_00415b?? @7163.
@@ -563,7 +587,7 @@ function loop() {
     const h = FT.hist.slice().sort((a, b) => a - b); const n = h.length || 1; const avg = h.reduce((a, b) => a + b, 0) / n, p95 = h[Math.floor(n * 0.95)] || 0, mx = h[n - 1] || 0, slow = h.filter(v => v > 33).length;
     const dd = performance.now() - t0; const ua = /Safari/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent) ? 'Safari' : /Chrome/.test(navigator.userAgent) ? 'Chrome' : 'other';
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.fillStyle = 'rgba(0,0,0,.75)'; ctx.fillRect(8, 230, 440, 78); ctx.fillStyle = '#9f9'; ctx.font = '12px monospace'; ctx.textAlign = 'left';
-    [`v${VERSION} ${ua} dpr ${DPR.toFixed(2)} canvas ${canvas.width}x${canvas.height} zoom ${cam.zoom.toFixed(2)} HD ${HD.ok ? 'on' : 'off'}`,
+    [`v${VERSION} ${ua} dpr ${DPR.toFixed(2)} canvas ${canvas.width}x${canvas.height} zoom ${cam.zoom.toFixed(2)} HD ${HD.ok ? L('on', 'bật') : L('off', 'tắt')}`,
      `frame avg ${avg.toFixed(1)} ms  p95 ${p95.toFixed(1)}  max ${mx.toFixed(1)}  >33ms: ${slow}/${n}  (${(1000 / avg).toFixed(0)} fps)`,
      `draw() ${dd.toFixed(1)} ms  items ${PERF.lastItems || 0}  chunks ${GC.chunks.size}  imgs ${Object.keys(IMG).length}`,
      `mem ${performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) + ' MB heap' : 'n/a'}  F2 hides this`].forEach((l, i) => ctx.fillText(l, 14, 248 + i * 17));
@@ -591,7 +615,7 @@ function voiceForText(p, text) {
 }
 function name(p) { return CHAR_INFO[p.char].name; }
 function say(p, text, alt) {
-  $('who').textContent = p ? `${name(p)} (P${G.players.indexOf(p) + 1})` : 'Sage';
+  $('who').textContent = p ? `${name(p)} (P${G.players.indexOf(p) + 1})` : L('Sage', 'Tiên nhân');
   $('say').textContent = text.replace(/\\N/g, ' ');
   const u = p ? `${AP()}portraits/${p.char}_${COLORS[p.color]}${alt ? '_alt' : ''}.png` : `${AP()}portraits/sage.png`;   // the Sage's face: cut from his events.dat sprite (the alpha has no portrait for him)
   const cur = $('pimg'); const im = PORTRAIT[u];
@@ -621,37 +645,37 @@ function pickCell(cells) { // wait for a click on one of the highlighted cells
 }
 function statusText(p) {
   const s = [];
-  if (p.out) s.push('OUT'); if (p.sleeping) s.push('asleep'); if (p.shrunk) s.push('tiny');
-  for (const e of p.effects) s.push(`${e.name}${e.days < 99 ? ' ' + e.days + 'd' : ''}`);
+  if (p.out) s.push(L('OUT', 'BỊ LOẠI')); if (p.sleeping) s.push(L('asleep', 'đang ngủ')); if (p.shrunk) s.push(L('tiny', 'tí hon'));
+  for (const e of p.effects) s.push(`${effectName(e.name)}${e.days < 99 ? ' ' + e.days + L('d', ' ngày') : ''}`);
   return s.join(' · ');
 }
 function updateHUD() {
   const h = $('hud'); h.innerHTML = '';
   G.players.forEach((p, i) => {
     const d = document.createElement('div'); d.className = 'pcard' + (G.turn === i ? ' active' : '') + (p.out ? ' out' : ''); d.style.setProperty('--pc', COLOR_HEX[COLORS[p.color]]);
-    d.innerHTML = `<img class="av" src="${AP()}portraits/${p.char}_${COLORS[p.color]}.png" alt=""><div style="min-width:0"><div class="name"><span class="dot"></span>${name(p)}${p.ai ? '<span class="tag">AI</span>' : ''}${typeof NET !== 'undefined' ? NET.tag(i) : ''}</div>
+    d.innerHTML = `<img class="av" src="${AP()}portraits/${p.char}_${COLORS[p.color]}.png" alt=""><div style="min-width:0"><div class="name"><span class="dot"></span>${name(p)}${p.ai ? L('<span class="tag">AI</span>', '<span class="tag">MÁY</span>') : ''}${typeof NET !== 'undefined' ? NET.tag(i) : ''}</div>
       <div class="stats"><span class="money">${ICON('dorayaki')} ${F(p.money)}</span><span>${ICON('mine')} <b>${F(p.deposit + p.accrued)}</b></span><span>${ICON('house')} <b>${lotsOf(p).length}</b></span><span>${ICON('tools')} <b>${toolCount(p)}</b></span></div><div class="status">${statusText(p)}</div></div>`;
     h.appendChild(d);
   });
   const d = G.date;
-  $('calendar').innerHTML = `<div>${ICON('cal')} <b>${d.toDateString()}</b> · day ${G.dayIndex + 1}</div><div>${MAPS[G.mapId]} · ends ${G.endDate.toLocaleDateString('en', { month: 'short', day: 'numeric' })}</div>
-    <div class="chips"><span class="chip">inflation ×${G.inflation.toFixed(2)}</span><span class="chip">jackpot ${G.jackpot}</span><span class="chip">fine pot ${G.finePot}</span><span class="chip">rent pot ${G.rentPot}</span>${G.shopDiscountDays ? '<span class="chip warn">shop −40%</span>' : ''}${G.mineClosedDays ? '<span class="chip warn">mine closed</span>' : ''}</div>`;
+  $('calendar').innerHTML = `<div>${ICON('cal')} <b>${fmtDate(d)}</b> · ${L('day', 'ngày')} ${G.dayIndex + 1}</div><div>${MAPS[G.mapId]} · ${L('ends', 'kết thúc')} ${fmtDay(G.endDate)}</div>
+    <div class="chips"><span class="chip">${L('inflation', 'lạm phát')} ×${G.inflation.toFixed(2)}</span><span class="chip">${L('jackpot', 'độc đắc')} ${G.jackpot}</span><span class="chip">${L('fine pot', 'hũ phạt')} ${G.finePot}</span><span class="chip">${L('rent pot', 'hũ thuê')} ${G.rentPot}</span>${G.shopDiscountDays ? L('<span class="chip warn">shop −40%</span>', '<span class="chip warn">cửa hàng −40%</span>') : ''}${G.mineClosedDays ? L('<span class="chip warn">mine closed</span>', '<span class="chip warn">mỏ đóng cửa</span>') : ''}</div>`;
 }
 
 // ---------------------------------------------------------------- game flow
 async function setup(preset) {   // preset: the picks made in the online lobby (js/net.js) — skips the local setup window
   const names = Object.keys(CHAR_INFO);   // Yellow Doraemon always selectable (player's choice, v0.10.20); the unlock / GO2HIDDENCHAR logic is kept but no longer gates him
   const defaults = ['doraemon', ...names.filter(n => n !== 'doraemon').sort(() => Math.random() - 0.5).slice(0, 3)];
-  const html = `<h2>Doraemon Monopoly — players <small>v${VERSION}</small></h2><p>Four players, as in the original: set each one to Human (hot-seat on this keyboard) or Computer and pick a character. Currency: dorayaki.</p>
-    <div class="opts"><label>Board <select id="mapsel">${MAPS.map((m, i) => `<option value="${i}">${i}. ${m}</option>`).join('')}</select></label><label>Length <select id="len"><option value="3">3 months (quick)</option><option value="6">6 months</option><option value="12">1 year (original default)</option></select></label>
-    <label class="chk"><input type="checkbox" id="track" checked> Classic track — mostly walk straight, turn at corners and now and then at forks (uncheck: random exit at every square, as the alpha exe)</label>
-    <label class="chk"><input type="checkbox" id="cheat"> GO2DOCTOR2 cheat — steer by clicking a destination</label></div><div class="players">` +
+  const html = `<h2>${L('Doraemon Monopoly — players', 'Doraemon Cờ Tỷ Phú — người chơi')} <small>v${VERSION}</small></h2><p>${L('Four players, as in the original: set each one to Human (hot-seat on this keyboard) or Computer and pick a character. Currency: dorayaki.', 'Bốn người chơi như bản gốc: chọn mỗi ô là Người (chơi chung một bàn phím) hoặc Máy rồi chọn nhân vật. Tiền tệ: bánh rán.')}</p>
+    <div class="opts"><label>${L('Board', 'Bàn cờ')} <select id="mapsel">${MAPS.map((m, i) => `<option value="${i}">${i}. ${m}</option>`).join('')}</select></label><label>${L('Length', 'Độ dài')} <select id="len"><option value="3">${L('3 months (quick)', '3 tháng (nhanh)')}</option><option value="6">${L('6 months', '6 tháng')}</option><option value="12">${L('1 year (original default)', '1 năm (mặc định bản gốc)')}</option></select></label>
+    <label class="chk"><input type="checkbox" id="track" checked> ${L('Classic track — mostly walk straight, turn at corners and now and then at forks (uncheck: random exit at every square, as the alpha exe)', 'Đường đi cổ điển — chủ yếu đi thẳng, rẽ ở góc và thỉnh thoảng rẽ ở ngã ba (bỏ chọn: mỗi ô rẽ ngẫu nhiên như bản alpha)')}</label>
+    <label class="chk"><input type="checkbox" id="cheat"> ${L('GO2DOCTOR2 cheat — steer by clicking a destination', 'Mã GO2DOCTOR2 — bấm chuột để chọn ô đến')}</label></div><div class="players">` +
     [0, 1, 2, 3].map(i => `<div class="prow" style="--pc:${COLOR_HEX[COLORS[i]]}"><img class="av" id="pav${i}" src="${AP()}portraits/${defaults[i]}_${COLORS[i]}.png" alt=""><b>P${i + 1}</b>
-      <select id="ptype${i}"><option value="h" ${i === 0 ? 'selected' : ''}>Human</option><option value="c" ${i ? 'selected' : ''}>Computer</option></select>
+      <select id="ptype${i}"><option value="h" ${i === 0 ? 'selected' : ''}>${L('Human', 'Người')}</option><option value="c" ${i ? 'selected' : ''}>${L('Computer', 'Máy')}</option></select>
       <select id="pchar${i}">${names.map(n => `<option value="${n}" ${n === defaults[i] ? 'selected' : ''}>${CHAR_INFO[n].name}</option>`).join('')}</select>
-      <select id="plevel${i}" title="Computer skill"><option value="normal">Normal (original AI)</option><option value="hard">Hard</option></select></div>`).join('') + `</div>`;
+      <select id="plevel${i}" title="${L('Computer skill', 'Trình độ của máy')}"><option value="normal">${L('Normal (original AI)', 'Thường (AI bản gốc)')}</option><option value="hard">${L('Hard', 'Khó')}</option></select></div>`).join('') + `</div>`;
   const picks = preset || await new Promise(res => {
-    modal(html, [{ label: 'Start', cls: 'gold' }]).then(() => {
+    modal(html, [{ label: L('Start', 'Bắt đầu'), cls: 'gold' }]).then(() => {
       const chars = [0, 1, 2, 3].map(i => $('pchar' + i).value); const ai = [0, 1, 2, 3].map(i => $('ptype' + i).value === 'c'); const level = [0, 1, 2, 3].map(i => $('plevel' + i).value);
       // duplicate characters: later rows get a free one (the original has no duplicate characters)
       for (let i = 1; i < 4; i++) if (chars.indexOf(chars[i]) < i) chars[i] = names.find(n => !chars.includes(n));
@@ -662,7 +686,7 @@ async function setup(preset) {   // preset: the picks made in the online lobby (
       const lv = () => { $('plevel' + i).style.visibility = $('ptype' + i).value === 'c' ? 'visible' : 'hidden'; }; $('ptype' + i).onchange = lv; lv(); });
   });
   G.humans = picks.ai.filter(a => !a).length;
-  $('say').textContent = 'Loading the board and character animations...'; await Promise.all([loadMap(G.mapSel), loadCharAnims(picks.chars)]);
+  $('say').textContent = L('Loading the board and character animations...', 'Đang tải bàn cờ và hoạt ảnh nhân vật...'); await Promise.all([loadMap(G.mapSel), loadCharAnims(picks.chars)]);
   G.players = picks.chars.map((c, i) => {
     const st = G.board.starts[i];
     return { char: c, color: i, ai: picks.ai[i], aiLevel: picks.ai[i] ? picks.level[i] : undefined, x: st.x, y: st.y, dir: st.dir, run: 1, anim: null, money: CHAR_INFO[c].startMoney || RULES.startMoney, deposit: 0, accrued: 0, steps: 0,
@@ -705,18 +729,18 @@ async function playTurn(p) {
   tickEffects(p);
   if (p.sleeping) {
     if (p.anim.state !== ST.sleep) setAnim(p, ST.sleep);
-    if (hasStatus(p, 'robot')) { say(p, 'zzz... (the Mini Robot Helper plays for me: it can only buy and upgrade)'); await sleep(600); p.robotTurn = true; await moveOnce(p); p.robotTurn = false; setAnim(p, ST.sleep); return; }   // [per text]
+    if (hasStatus(p, 'robot')) { say(p, L('zzz... (the Mini Robot Helper plays for me: it can only buy and upgrade)', 'khò khò... (Robot tí hon chơi thay tớ: nó chỉ biết mua đất và nâng cấp)')); await sleep(600); p.robotTurn = true; await moveOnce(p); p.robotTurn = false; setAnim(p, ST.sleep); return; }   // [per text]
     say(p, line(p, 75) || 'zzz...'); await sleep(700); return;
   }
   if (p.anim.state === ST.sleep) setAnim(p, idleState(p));
-  if (!has(p, A.MOVE)) { say(p, `${name(p)} cannot move this turn.`); await sleep(700); return; }
+  if (!has(p, A.MOVE)) { say(p, L(`${name(p)} cannot move this turn.`, `${name(p)} không thể đi lượt này.`)); await sleep(700); return; }
   const moves = has(p, A.TWICE) ? 2 : 1;
   for (let m = 0; m < moves; m++) {
-    if (m === 1) { say(p, line(p, 90) || 'Moving twice!'); await sleep(600); }
+    if (m === 1) { say(p, line(p, 90) || L('Moving twice!', 'Được đi hai lần!')); await sleep(600); }
     if (!p.ai) {
       while (true) {
-        const opts = [{ label: 'Move', icon: 'dice' }, { label: `Tools (${toolCount(p)})`, cls: 'alt', icon: 'tools' }, { label: 'Log', cls: 'alt', icon: 'log' }, { label: 'System', cls: 'alt', icon: 'gear' }];
-        const i = await ask(p, G.humans > 1 ? `${name(p)} — your turn.` : 'Your turn.', opts);
+        const opts = [{ label: L('Move', 'Đi'), icon: 'dice' }, { label: L(`Tools (${toolCount(p)})`, `Bảo bối (${toolCount(p)})`), cls: 'alt', icon: 'tools' }, { label: L('Log', 'Nhật ký'), cls: 'alt', icon: 'log' }, { label: L('System', 'Hệ thống'), cls: 'alt', icon: 'gear' }];
+        const i = await ask(p, G.humans > 1 ? L(`${name(p)} — your turn.`, `${name(p)} — đến lượt bạn.`) : L('Your turn.', 'Đến lượt bạn.'), opts);
         voice(p, `m_${String([11, 12, 15, 13][i]).padStart(3, '0')}`);   // menu voices (FUN_0043c3d0, group 1): 11 Move, 12 Use Tool, 13 System, 14 Map, 15 Statistics
         if (i === 1) { sfx('tools'); const used = await useToolMenu(p); if (p.out) return; if (used) { G.turnsPlayed++; return; } continue; }   // a used gadget ends the turn (no move)
         if (i === 0) sfx('confirm');
@@ -739,7 +763,7 @@ function tickEffects(p) {
 
 // Choice Dice: a human picks 1..max; the AI scores each count by where it could land (free lot / own lot / jackpot good, enemy lot / fine / hole bad)
 async function chooseSteps(p, max) {
-  if (!p.ai) return 1 + await ask(p, 'Choice Dice: how many steps?', Array.from({ length: max }, (_, i) => ({ label: String(i + 1), cls: 'gold' })));
+  if (!p.ai) return 1 + await ask(p, L('Choice Dice: how many steps?', 'Xúc xắc tùy chọn: đi mấy bước?'), Array.from({ length: max }, (_, i) => ({ label: String(i + 1), cls: 'gold' })));
   const B = G.board; const me = G.players.indexOf(p); let best = 1, bestSc = -1e9;
   for (let n = 1; n <= max; n++) {
     const paths = B.paths(p.x, p.y, p.dir, p.run, n, p.shrunk); if (!paths.length) continue;
@@ -751,7 +775,7 @@ async function chooseSteps(p, max) {
     }
     sc /= paths.length; if (sc > bestSc) { bestSc = sc; best = n; }
   }
-  say(p, `Choice Dice: ${best}!`); await sleep(400); return best;
+  say(p, L(`Choice Dice: ${best}!`, `Xúc xắc tùy chọn: ${best}!`)); await sleep(400); return best;
 }
 // dice + walk (exe FUN_0043c8eb state 2, FUN_0043daf5 state 7)
 async function moveOnce(p) {
@@ -762,13 +786,13 @@ async function moveOnce(p) {
   if (cd) { p.effects = p.effects.filter(e => e !== cd); n = await chooseSteps(p, max); }
   let paths = [];
   for (; n > 0; n--) { paths = B.paths(p.x, p.y, p.dir, p.run, n, p.shrunk); if (paths.length) break; }
-  if (n === 0) { p.dir = OPP[p.dir]; setAnim(p, idleState(p)); say(p, 'Dead end! Turning around.'); await sleep(600); return; }
+  if (n === 0) { p.dir = OPP[p.dir]; setAnim(p, idleState(p)); say(p, L('Dead end! Turning around.', 'Đường cụt! Quay đầu lại.')); await sleep(600); return; }
   const ends = [...new Set(paths.map(pt => pt[n - 1][0] + ',' + pt[n - 1][1]))];
   G.highlight = {}; ends.forEach(k => G.highlight[k] = 1);
-  say(p, `Rolled ${n}${p.shrunk ? ' (tiny: dice 1–3)' : ''}!`); await sleep(p.ai ? 400 : 700);
+  say(p, L(`Rolled ${n}${p.shrunk ? ' (tiny: dice 1–3)' : ''}!`, `Đổ được ${n}${p.shrunk ? ' (tí hon: xúc xắc 1–3)' : ''}!`)); await sleep(p.ai ? 400 : 700);
   let path;
   if (G.cheatSteer && !p.ai && ends.length > 1) {
-    say(p, `Rolled ${n} — click a highlighted square (GO2DOCTOR2 cheat).`);
+    say(p, L(`Rolled ${n} — click a highlighted square (GO2DOCTOR2 cheat).`, `Đổ được ${n} — bấm vào một ô được tô sáng (mã GO2DOCTOR2).`));
     const k = await pickCell(ends); path = paths.filter(pt => pt[n - 1][0] + ',' + pt[n - 1][1] === k)[rnd(paths.filter(pt => pt[n - 1][0] + ',' + pt[n - 1][1] === k).length)];
   } else {
     // random direction at every square (exe: controller mask only used with the GO2DOCTOR2 cheat; otherwise rand(4) among allowed exits)
@@ -792,10 +816,10 @@ async function moveOnce(p) {
     // while passing: shop (type 5) and mine (type 6) next to the road are entered right away (state 7)
     const tun = G.objects.find(o => o.kind === 'tunnel' && o.x === nx && o.y === ny);
     if (tun) { p.shrunk = !p.shrunk; p.tunnelShrunk = p.shrunk ? nx + ',' + ny : false;   // remembers which tunnel did it: the shrink ends when that tunnel is gone (dayEnd)
-      say(p, p.shrunk ? (line(p, 119) || 'Shrunk by the tunnel!') : 'Back to normal size!'); setAnim(p, ST.walk); p.anim.walking = true; p.anim.from = [nx, ny]; p.anim.to = [nx, ny]; p.anim.t0 = performance.now(); await sleep(400); }
+      say(p, p.shrunk ? (line(p, 119) || L('Shrunk by the tunnel!', 'Bị đường hầm thu nhỏ rồi!')) : L('Back to normal size!', 'Trở lại kích thước bình thường!')); setAnim(p, ST.walk); p.anim.walking = true; p.anim.from = [nx, ny]; p.anim.to = [nx, ny]; p.anim.t0 = performance.now(); await sleep(400); }
     const beside = B.beside[nx + ',' + ny];
     if (!p.robotTurn) {
-      if (beside && beside.kind === 'shop' && !p.shopVisited) { p.shopVisited = true; if (has(p, A.SHOP)) await shop(p); else { say(p, 'Cannot buy tools right now.'); await sleep(500); } }
+      if (beside && beside.kind === 'shop' && !p.shopVisited) { p.shopVisited = true; if (has(p, A.SHOP)) await shop(p); else { say(p, L('Cannot buy tools right now.', 'Lúc này không mua bảo bối được.')); await sleep(500); } }
       if (beside && beside.kind === 'mine') await mine(p);
     }
     if (p.out) return;
@@ -814,14 +838,14 @@ async function moveOnce(p) {
       const [cx, cy] = p.trail[k]; const b = B.beside[cx + ',' + cy]; if (!b || !b.lot || b.lot.obj) continue;
       if (b.lot.owner !== null && b.lot.owner !== me) continue;
       if (G.lotsThisMove.has(b.lot.id)) continue; G.lotsThisMove.add(b.lot.id);
-      focusOn(cx, cy); say(p, `My clone #${k + 1} stops by a lot!`); await sleep(500);
+      focusOn(cx, cy); say(p, L(`My clone #${k + 1} stops by a lot!`, `Phân thân số ${k + 1} của tớ ghé một lô đất!`)); await sleep(500);
       await handleLot(p, b.lot); if (p.out) return;
     }
     focusOn(p.x, p.y);
   }
   setAnim(p, idleState(p));
   const rope = p.effects.find(e => e.status === 'rope');   // Return Rope (remake gadget 43): back to the square it was tied on, whatever happened
-  if (rope && !p.out && !p.sky) { p.effects = p.effects.filter(e => e !== rope); say(p, 'The Return Rope pulls me back!'); sfx('teleport'); await setAnim(p, ST.vanish, true); p.x = rope.x; p.y = rope.y; p.dir = rope.dir; p.run = 1; if (p.shrunk && !B.inUnlucky(p.x, p.y) && !hasStatus(p, 'shrink') && !p.tunnelShrunk) p.shrunk = false; focusOn(p.x, p.y); await setAnim(p, ST.appear, true); setAnim(p, idleState(p)); }
+  if (rope && !p.out && !p.sky) { p.effects = p.effects.filter(e => e !== rope); say(p, L('The Return Rope pulls me back!', 'Dây quay về kéo tớ trở lại!')); sfx('teleport'); await setAnim(p, ST.vanish, true); p.x = rope.x; p.y = rope.y; p.dir = rope.dir; p.run = 1; if (p.shrunk && !B.inUnlucky(p.x, p.y) && !hasStatus(p, 'shrink') && !p.tunnelShrunk) p.shrunk = false; focusOn(p.x, p.y); await setAnim(p, ST.appear, true); setAnim(p, idleState(p)); }
   // leaving the Unlucky Zone un-shrinks (state 9 enter: outside rect 3 → clear flag 0x400)
   if (!stopped && p.shrunk && !B.inUnlucky(p.x, p.y) && !hasStatus(p, 'shrink') && !p.tunnelShrunk) p.shrunk = false;
   updateHUD();
@@ -835,8 +859,8 @@ async function suneoToll(p) {
     const suneo = p.char === 'suneo' ? p : q.char === 'suneo' ? q : null; if (!suneo) continue;
     const payer = suneo === p ? q : p; const toll = F(20 * G.inflation);
     payer.money -= toll; suneo.money += toll;
-    say(payer, (line(payer, 5 + rnd(4)) || 'Oh!') + ` (−${toll} dorayaki toll to ${name(suneo)})`); await sleep(600);
-    say(suneo, line(suneo, 0) || 'Heh heh!'); await sleep(500); updateHUD();
+    say(payer, (line(payer, 5 + rnd(4)) || L('Oh!', 'Ối!')) + L(` (−${toll} dorayaki toll to ${name(suneo)})`, ` (−${toll} bánh rán phí qua đường cho ${name(suneo)})`)); await sleep(600);
+    say(suneo, line(suneo, 0) || L('Heh heh!', 'He he!')); await sleep(500); updateHUD();
   }
 }
 async function walkStep(p, nx, ny, d) {
@@ -857,13 +881,13 @@ async function processSquare(p, x, y) {
   const B = G.board; const k = x + ',' + y; const kind = B.special[k];
   if (p.robotTurn) { const b = B.beside[k]; if (b && b.lot && (b.lot.owner === null || b.lot.owner === G.players.indexOf(p))) await handleLot(p, b.lot); return; }
   if (kind && !['shop', 'mine', 'deco', 'minigame'].includes(kind)) {
-    if (has(p, A.FLY)) { say(p, 'Flying over it with the Bamboo Copter!'); await sleep(500); }
+    if (has(p, A.FLY)) { say(p, L('Flying over it with the Bamboo Copter!', 'Bay qua bằng Chong chóng tre!')); await sleep(500); }
     else if (kind === 'fine') await punish(p);
-    else if (kind === 'sage') { if (has(p, A.SAGE)) await sageEvent(p); else { say(p, 'The Sage ignores you.'); await sleep(500); } }
+    else if (kind === 'sage') { if (has(p, A.SAGE)) await sageEvent(p); else { say(p, L('The Sage ignores you.', 'Tiên nhân làm lơ bạn.')); await sleep(500); } }
     else if (kind === 'jackpot') await jackpot(p);
     else if (kind === 'finepot') await collectPot(p, 'fine');
     else if (kind === 'rentpot') await collectPot(p, 'rent');
-    else if (kind === 'rollagain') { say(p, line(p, 90) || 'Roll again!'); await sleep(600); await moveOnce(p); return true; }
+    else if (kind === 'rollagain') { say(p, line(p, 90) || L('Roll again!', 'Được đổ thêm lần nữa!')); await sleep(600); await moveOnce(p); return true; }
     else if (kind === 'warp') { await warp(p); return true; }
     else if (kind === 'trap') { await trap(p); return true; }
   }
@@ -872,17 +896,17 @@ async function processSquare(p, x, y) {
   if (beside && beside.lot) {   // 12 lots on map 0 border two road squares: the exe would ask to buy, then to upgrade the same lot in one move — handle each lot once per move [remake addition]
     if (!(G.lotsThisMove instanceof Set && G.lotsThisMove.has(beside.lot.id))) { if (!(G.lotsThisMove instanceof Set)) G.lotsThisMove = new Set(); G.lotsThisMove.add(beside.lot.id); await handleLot(p, beside.lot); }
   }
-  else if (beside && beside.kind === 'minigame') { if (has(p, A.MINIGAME)) { await miniGame(p); return true; } say(p, line(p, 116) || 'No mini-games for you.'); await sleep(500); }   // exe state 0xF case 4 → state 0x14 mini-game
+  else if (beside && beside.kind === 'minigame') { if (has(p, A.MINIGAME)) { await miniGame(p); return true; } say(p, line(p, 116) || L('No mini-games for you.', 'Bạn không được chơi trò chơi nhỏ.')); await sleep(500); }   // exe state 0xF case 4 → state 0x14 mini-game
 }
 
 // placed tools on a lot: Invincible Cannon fires opponents to the Unlucky Zone; Homemade Missile (owner passing) fires a random opponent — both send the
 // victim to map point 3, the Unlucky Zone entry (FUN_004a43be / FUN_004a522a: FUN_004804c4(map,3) then FUN_004385f2 on the target)
 async function triggerObject(p, lot) {
   const o = lot.obj; const me = G.players.indexOf(p);
-  if (o.kind === 'cannon' && lot.owner !== me && !has(p, A.FLY)) { say(p, `${name(G.players[lot.owner])}'s Invincible Cannon fires me to the Unlucky Zone!`); await sendToUnlucky(p); return true; }
+  if (o.kind === 'cannon' && lot.owner !== me && !has(p, A.FLY)) { say(p, L(`${name(G.players[lot.owner])}'s Invincible Cannon fires me to the Unlucky Zone!`, `Pháo bất bại của ${name(G.players[lot.owner])} bắn tớ bay tới Khu xui xẻo!`)); await sendToUnlucky(p); return true; }
   if (o.kind === 'missile' && lot.owner === me) {
-    const c = attackTargets(p); if (!c.length) { say(p, line(p, 77) || 'The missile finds no target!'); await sleep(500); return false; }
-    const q = c[rnd(c.length)]; say(p, `Homemade Missile! ${name(q)} is blasted to the Unlucky Zone!`); lot.obj = null; await sendToUnlucky(q); focusOn(p.x, p.y); return false;
+    const c = attackTargets(p); if (!c.length) { say(p, line(p, 77) || L('The missile finds no target!', 'Tên lửa không tìm thấy mục tiêu!')); await sleep(500); return false; }
+    const q = c[rnd(c.length)]; say(p, L(`Homemade Missile! ${name(q)} is blasted to the Unlucky Zone!`, `Tên lửa tự chế! ${name(q)} bị thổi bay tới Khu xui xẻo!`)); lot.obj = null; await sendToUnlucky(q); focusOn(p.x, p.y); return false;
   }
   return false;
 }
@@ -891,44 +915,44 @@ async function handleLot(p, lot) {
   const me = G.players.indexOf(p);
   if (lot.owner === null) {
     const price = basePrice(lot);
-    if (p.money <= price) { say(p, line(p, 76) || 'Not enough dorayaki...'); sfx('poor'); await sleep(600); return; }   // exe: money must exceed price
-    if (!has(p, A.BUY)) { say(p, 'Cannot buy land right now.'); await sleep(500); return; }
+    if (p.money <= price) { say(p, line(p, 76) || L('Not enough dorayaki...', 'Không đủ bánh rán...')); sfx('poor'); await sleep(600); return; }   // exe: money must exceed price
+    if (!has(p, A.BUY)) { say(p, L('Cannot buy land right now.', 'Lúc này không mua đất được.')); await sleep(500); return; }
     let buy;
     if (p.ai) { buy = isHard(p) ? hardBuy(p, lot) : aiLandScore(p, lot) > 0; say(p, line(p, 44)); await sleep(500); }   // exe FUN_0044b4e8 (AI table, per character) / Hard AI
-    else buy = (await ask(p, `${S('system', 4)}${price}${S('system', 5)}`, [{ label: `Buy (${price} dorayaki)`, cls: 'gold' }, { label: 'No thanks', cls: 'alt' }])) === 0;
+    else buy = (await ask(p, `${S('system', 4)}${price}${S('system', 5)}`, [{ label: L(`Buy (${price} dorayaki)`, `Mua (${price} bánh rán)`), cls: 'gold' }, { label: L('No thanks', 'Thôi khỏi'), cls: 'alt' }])) === 0;
     if (buy) { p.money -= price; lot.owner = me; lot.level = 0; lot.invested = price; say(p, line(p, 47)); sfx('buy'); await emote(p, ST.happy); } else { say(p, line(p, 48)); sfx('confirm'); await sleep(500); }
   } else if (lot.owner === me) {
-    if (!has(p, A.UPGRADE)) { say(p, 'Cannot upgrade right now.'); await sleep(400); return; }
+    if (!has(p, A.UPGRADE)) { say(p, L('Cannot upgrade right now.', 'Lúc này không nâng cấp được.')); await sleep(400); return; }
     const cost = upgradeCost(lot), sell = sellValue(lot);
     const canUp = lot.level < RULES.maxLevel && p.money > cost;   // FUN_0044257a: level>3 or money<=cost → sell-only dialog
     let up;
     if (p.ai) { up = isHard(p) ? hardUpgrade(p, lot, canUp) : aiUpgrade(p, lot, canUp); }   // exe FUN_0044ba36 / Hard AI
-    else if (canUp) up = await ask(p, `${S('system', 6)}${cost}${S('system', 7)}`, [{ label: `Upgrade (${cost} dorayaki)`, cls: 'gold' }, { label: `Sell (${sell} dorayaki)`, cls: 'red' }, { label: 'Keep as is', cls: 'alt' }]);
-    else up = (await ask(p, `${line(p, 53) || 'Keep it or sell it?'} (Max level or not enough dorayaki to upgrade.)`, [{ label: `Sell (${sell} dorayaki)`, cls: 'red' }, { label: 'Keep', cls: 'alt' }])) === 0 ? 1 : 2;
-    if (up === 0) { p.money -= cost; lot.level++; lot.invested += cost; say(p, line(p, 51) || 'Upgraded!'); sfx('upgrade'); }
-    else if (up === 1) { p.money += sell; lot.owner = null; lot.level = 0; lot.invested = 0; lot.obj = null; say(p, `${line(p, 52) || ''} Sold the land for ${sell} dorayaki.`); sfx('sell'); }
+    else if (canUp) up = await ask(p, `${S('system', 6)}${cost}${S('system', 7)}`, [{ label: L(`Upgrade (${cost} dorayaki)`, `Nâng cấp (${cost} bánh rán)`), cls: 'gold' }, { label: L(`Sell (${sell} dorayaki)`, `Bán (${sell} bánh rán)`), cls: 'red' }, { label: L('Keep as is', 'Giữ nguyên'), cls: 'alt' }]);
+    else up = (await ask(p, L(`${line(p, 53) || 'Keep it or sell it?'} (Max level or not enough dorayaki to upgrade.)`, `${line(p, 53) || 'Giữ hay bán?'} (Đã tối đa cấp hoặc không đủ bánh rán để nâng cấp.)`), [{ label: L(`Sell (${sell} dorayaki)`, `Bán (${sell} bánh rán)`), cls: 'red' }, { label: L('Keep', 'Giữ'), cls: 'alt' }])) === 0 ? 1 : 2;
+    if (up === 0) { p.money -= cost; lot.level++; lot.invested += cost; say(p, line(p, 51) || L('Upgraded!', 'Đã nâng cấp!')); sfx('upgrade'); }
+    else if (up === 1) { p.money += sell; lot.owner = null; lot.level = 0; lot.invested = 0; lot.obj = null; say(p, L(`${line(p, 52) || ''} Sold the land for ${sell} dorayaki.`, `${line(p, 52) || ''} Bán đất được ${sell} bánh rán.`)); sfx('sell'); }
     else say(p, line(p, 52));
     await sleep(500);
   } else {
     const owner = G.players[lot.owner]; if (owner.out) { lot.owner = null; return; }
     if (has(p, A.FLY)) return;
-    if (!has(p, A.PAYRENT)) { say(p, hasStatus(p, 'robot') ? (line(p, 63) || S('system', 25)) : 'No rent to pay!'); await sleep(600); return; }
-    if (!has(owner, A.COLLECT)) { say(owner, 'Cannot collect rent right now...'); await sleep(600); return; }
+    if (!has(p, A.PAYRENT)) { say(p, hasStatus(p, 'robot') ? (line(p, 63) || S('system', 25)) : L('No rent to pay!', 'Không phải trả tiền thuê!')); await sleep(600); return; }
+    if (!has(owner, A.COLLECT)) { say(owner, L('Cannot collect rent right now...', 'Lúc này không thu tiền thuê được...')); await sleep(600); return; }
     let rent = rentOf(lot); if (has(owner, A.COLLECT2)) rent *= 2; if (has(p, A.PAY2)) rent *= 2;
     const rac = p.effects.find(e => e.status === 'raccoon'); const payee = rac && !G.players[rac.who].out ? G.players[rac.who] : owner;   // Raccoon-Dog Suit: rent goes to the suit's user (exe FUN_00443bb1 tool 15)
     const rev = p.effects.find(e => e.status === 'reverse');
-    if (rev) { p.effects = p.effects.filter(e => e !== rev); owner.money -= rent; p.money += rent; say(p, `Reverse Pen! ${name(owner)} pays me ${rent}!`); await sleep(700); await checkBankrupt(owner); return; }   // FUN_00443bb1: flag 0x40000, used up
+    if (rev) { p.effects = p.effects.filter(e => e !== rev); owner.money -= rent; p.money += rent; say(p, L(`Reverse Pen! ${name(owner)} pays me ${rent}!`, `Bút đảo ngược! ${name(owner)} phải trả cho tớ ${rent}!`)); await sleep(700); await checkBankrupt(owner); return; }   // FUN_00443bb1: flag 0x40000, used up
     p.money -= rent; payee.money += rent; G.rentPot += rent; sfx('rent');   // DAT_004cda3c accumulates every rent paid (collected on cell type 13)
     const n = cluster(lot).length;
-    say(p, `${line(p, 127) || 'Rent!'} (−${rent} dorayaki to ${name(payee)}${payee !== owner ? ' — Raccoon-Dog Suit!' : ''}${n > 1 ? `, ${n}-lot street bonus` : ''})`); await sleep(600);
-    say(payee, line(payee, 64) || `+${rent} rent!`); await sleep(400);
-    if (hasStatus(p, 'soldiers') && !owner.sleeping && !hasStatus(owner, 'soldiers')) { owner.sleeping = 1; addEffect(owner, { name: 'sleeping', status: 'sleep', days: 5 }); setAnim(owner, ST.sleep); say(owner, 'The Toy Soldiers attack! ' + (line(owner, 118) || 'zzz')); await sleep(600); }   // exe FUN_00494bd0: the landlord gets effect 42 (sleep, 5 days)
+    say(p, L(`${line(p, 127) || 'Rent!'} (−${rent} dorayaki to ${name(payee)}${payee !== owner ? ' — Raccoon-Dog Suit!' : ''}${n > 1 ? `, ${n}-lot street bonus` : ''})`, `${line(p, 127) || 'Tiền thuê!'} (−${rent} bánh rán cho ${name(payee)}${payee !== owner ? ' — Bộ đồ chồn!' : ''}${n > 1 ? `, thưởng dãy ${n} lô` : ''})`)); await sleep(600);
+    say(payee, line(payee, 64) || L(`+${rent} rent!`, `+${rent} tiền thuê!`)); await sleep(400);
+    if (hasStatus(p, 'soldiers') && !owner.sleeping && !hasStatus(owner, 'soldiers')) { owner.sleeping = 1; addEffect(owner, { name: 'sleeping', status: 'sleep', days: 5 }); setAnim(owner, ST.sleep); say(owner, L('The Toy Soldiers attack! ', 'Lính đồ chơi tấn công! ') + (line(owner, 118) || 'zzz')); await sleep(600); }   // exe FUN_00494bd0: the landlord gets effect 42 (sleep, 5 days)
     await checkBankrupt(p);
   }
   updateHUD();
 }
 async function checkBankrupt(p) { // exe: going into debt is allowed; the day-end check (debtCheck) counts the days in the red
-  if (p.money < 0 && !p.debtWarned) { p.debtWarned = true; say(p, `In debt! Get back above zero within ${RULES.debtDays} days or lose everything.`); await sleep(700); }
+  if (p.money < 0 && !p.debtWarned) { p.debtWarned = true; say(p, L(`In debt! Get back above zero within ${RULES.debtDays} days or lose everything.`, `Mắc nợ rồi! Phải về trên số 0 trong ${RULES.debtDays} ngày, nếu không sẽ mất tất cả.`)); await sleep(700); }
   if (p.money >= 0) p.debtWarned = false;
   updateHUD();
 }
@@ -938,10 +962,10 @@ async function debtCheck() {
   for (const p of alive()) {
     if (p.money >= 0) { p.debtDays = 0; continue; }
     p.debtDays = (p.debtDays || 0) + 1;
-    if (p.debtDays < RULES.debtDays) { say(p, `Still in debt (day ${p.debtDays} of ${RULES.debtDays})...`); await sleep(500); continue; }
+    if (p.debtDays < RULES.debtDays) { say(p, L(`Still in debt (day ${p.debtDays} of ${RULES.debtDays})...`, `Vẫn còn nợ (ngày ${p.debtDays}/${RULES.debtDays})...`)); await sleep(500); continue; }
     for (const lot of lotsOf(p)) { lot.owner = null; lot.level = 0; lot.invested = 0; lot.obj = null; }
     p.tools = {}; p.effects = []; p.out = true; setAnim(p, ST.sad);
-    say(p, (line(p, 25) || 'I lost...') + ' (bankrupt: 15 days in debt)'); sfx('bad'); await sleep(900);
+    say(p, (line(p, 25) || 'I lost...') + L(' (bankrupt: 15 days in debt)', ' (phá sản: nợ 15 ngày)')); sfx('bad'); await sleep(900);
     for (const q of alive()) { say(q, line(q, 59) || 'Ha!'); await sleep(400); }
   }
   updateHUD();
@@ -949,9 +973,9 @@ async function debtCheck() {
 
 // ----- special squares (FUN_0044442d)
 async function punish(p) {
-  if (hasStatus(p, 'bee')) { say(p, line(p, 78) || 'The Savings Bee protects my dorayaki!'); await sleep(600); return; }   // tool 20 skips the fine
+  if (hasStatus(p, 'bee')) { say(p, line(p, 78) || L('The Savings Bee protects my dorayaki!', 'Ong tiết kiệm giữ bánh rán giúp tớ!')); await sleep(600); return; }   // tool 20 skips the fine
   const fine = F((RULES.fineBase + rnd(RULES.fineRange)) * G.inflation);
-  p.money -= fine; G.finePot += fine; say(p, `${S('system', 21)} (−${fine} dorayaki into the punishment pot, now ${G.finePot})`); sfx('bad'); await emote(p, ST.sad); await checkBankrupt(p);
+  p.money -= fine; G.finePot += fine; say(p, L(`${S('system', 21)} (−${fine} dorayaki into the punishment pot, now ${G.finePot})`, `${S('system', 21)} (−${fine} bánh rán vào hũ phạt, hiện có ${G.finePot})`)); sfx('bad'); await emote(p, ST.sad); await checkBankrupt(p);
 }
 async function jackpot(p) {
   let amt = G.jackpot; if (p.sky || hasStatus(p, 'lucky')) amt *= 3;   // flag 0x800 (set only by the sky trip) triples jackpot / pots
@@ -961,7 +985,7 @@ async function jackpot(p) {
 async function emote(p, state) { if (p.sleeping) { await sleep(600); return; } await setAnim(p, state, true); setAnim(p, idleState(p)); }
 async function collectPot(p, which) {
   const pot = which === 'fine' ? G.finePot : G.rentPot;
-  if (pot <= 0) { say(p, line(p, 83) || 'Nothing here.'); await sleep(500); return; }
+  if (pot <= 0) { say(p, line(p, 83) || L('Nothing here.', 'Ở đây không có gì.')); await sleep(500); return; }
   const amt = (p.sky || hasStatus(p, 'lucky')) ? pot * 3 : pot; if (which === 'fine') G.finePot = 0; else G.rentPot = 0;
   p.money += amt; say(p, `${S('system', 24)} (+${amt} dorayaki)`); sfx('good'); await sleep(700);
 }
@@ -979,15 +1003,15 @@ async function skyCheck(p, x, y) {
   return false;
 }
 async function skyTrip(p) {
-  const B = G.board; say(p, 'The shrine glows... I am being carried up to the sky!'); await sleep(800);
+  const B = G.board; say(p, L('The shrine glows... I am being carried up to the sky!', 'Ngôi đền phát sáng... Tớ đang được đưa lên trời!')); await sleep(800);
   await playScreenFx(0x12, async () => {
     p.effects = p.effects.filter(e => e.status !== 'shrink');   // the Shrink Flashlight (gadget 0x27) is removed on the way up
     p.x = B.skyEntry.x; p.y = B.skyEntry.y; p.dir = 3; p.run = 1; p.sky = true; setAnim(p, idleState(p)); focusOn(p.x, p.y);
   });
-  say(p, 'The sky road! Every treasure here pays triple — but that is all I can do up here.'); await sleep(900); updateHUD();
+  say(p, L('The sky road! Every treasure here pays triple — but that is all I can do up here.', 'Con đường trên trời! Kho báu ở đây trả gấp ba — nhưng trên này tớ chỉ làm được vậy thôi.')); await sleep(900); updateHUD();
 }
 async function skyExit(p) {
-  const B = G.board; say(p, 'End of the sky road. Back down to earth!'); await sleep(600);
+  const B = G.board; say(p, L('End of the sky road. Back down to earth!', 'Hết đường trên trời. Trở về mặt đất!')); await sleep(600);
   await playScreenFx(0x12, async () => {
     let cands = B.warpTargets(p.x, p.y); if (!cands.length) cands = B.roadList.filter(([x, y]) => !B.inUnlucky(x, y));
     const [x, y] = cands[rnd(cands.length)]; p.x = x; p.y = y; p.run = 1; p.sky = false;
@@ -1009,11 +1033,11 @@ async function playScreenFx(id, atMarker) {
 }
 async function warp(p) { // FUN_0043b478: random plain road square outside the Unlucky Zone bands (see Board.warpTargets)
   let cands = G.board.warpTargets(p.x, p.y); if (!cands.length) cands = G.board.roadList.filter(([x, y]) => (x - p.x) ** 2 + (y - p.y) ** 2 >= 20 && !G.board.inUnlucky(x, y));
-  const [x, y] = cands[rnd(cands.length)]; say(p, line(p, 54) || 'Whoa!'); sfx('teleport'); await setAnim(p, ST.vanish, true);
+  const [x, y] = cands[rnd(cands.length)]; say(p, line(p, 54) || L('Whoa!', 'Oái!')); sfx('teleport'); await setAnim(p, ST.vanish, true);
   p.x = x; p.y = y; p.run = 1; focusOn(x, y); await setAnim(p, ST.appear, true); setAnim(p, idleState(p)); await processSquare(p, x, y);
 }
 async function trap(p) { // FUN_0043c073: fall into the hole → Unlucky Zone entry (map point 3), shrunk (flag 0x400) until you leave the zone
-  const e = G.board.unluckyEntry; say(p, (line(p, 54) || 'Ah......!') + ' Fell into the Unlucky Zone!'); sfx('teleport'); await setAnim(p, ST.fall, true);
+  const e = G.board.unluckyEntry; say(p, (line(p, 54) || L('Ah......!', 'Á......!')) + L(' Fell into the Unlucky Zone!', ' Rơi xuống Khu xui xẻo rồi!')); sfx('teleport'); await setAnim(p, ST.fall, true);
   p.x = e.x; p.y = e.y; p.dir = e.dir; p.run = 1; focusOn(e.x, e.y); await setAnim(p, ST.appear, true); await setAnim(p, ST.sad, true); setAnim(p, idleState(p));
   p.shrunk = true;   // exe order: fall → teleport → appear → sad → idle, and only then flag 0x400 — the player keeps his size until his next move
 }
@@ -1022,19 +1046,19 @@ async function sendToUnlucky(p) { const e = G.board.unluckyEntry; sfx('teleport'
 // ----- mine (type 6, exe state 0x11): deposit dorayaki; it earns mineRate/365 per day (FUN_00438332)
 async function mine(p) {
   { const b = G.board.beside[p.x + ',' + p.y]; const k = Object.keys(G.board.objAt).find(k => { const o = G.board.objAt[k]; return o.kind === 6 && Math.abs(o.x - p.x) + Math.abs(o.y - p.y) === 1; }); if (k) { const [ox, oy] = k.split(',').map(Number); playMapObj(ox, oy); } }   // the ore cart rolls out
-  if (G.mineClosedDays || G.date.getDay() === 0) { say(p, line(p, 63) ? 'The mine is closed' + (G.date.getDay() === 0 ? ' on Sundays.' : '.') : 'The mine is closed.'); await sleep(500); return; }
+  if (G.mineClosedDays || G.date.getDay() === 0) { say(p, line(p, 63) ? L('The mine is closed', 'Mỏ đóng cửa') + (G.date.getDay() === 0 ? L(' on Sundays.', ' vào Chủ nhật.') : '.') : L('The mine is closed.', 'Mỏ đóng cửa.')); await sleep(500); return; }
   if (p.ai) {   // exe FUN_0044bed2: keep at least w[7] cash, put w[8]% (w[9]% after the 15th) of cash+deposit into the mine
     const w = DATA.ai.chars[p.char].w; const total = p.money + p.deposit; let cash = total - F(w[G.date.getDate() > 14 ? 9 : 8] * total / 100);
     if (cash < w[7]) cash = Math.min(total, w[7]);
     if (isHard(p)) cash = Math.min(total, hardCashTarget(p));   // Hard AI: keep the reserve (plus money for land ahead), bank the rest
     const dep = F(total - cash) - F(p.deposit);
-    if (dep > 0 && p.money >= dep) { p.money -= dep; p.deposit += dep; say(p, `Hides ${dep} dorayaki in the mine.`); await sleep(500); }
-    else if (dep < 0) { p.money -= dep; p.deposit += dep; say(p, `Takes ${-dep} dorayaki out of the mine.`); await sleep(500); }
+    if (dep > 0 && p.money >= dep) { p.money -= dep; p.deposit += dep; say(p, L(`Hides ${dep} dorayaki in the mine.`, `Giấu ${dep} bánh rán vào mỏ.`)); await sleep(500); }
+    else if (dep < 0) { p.money -= dep; p.deposit += dep; say(p, L(`Takes ${-dep} dorayaki out of the mine.`, `Lấy ${-dep} bánh rán ra khỏi mỏ.`)); await sleep(500); }
     return;
   }
   music(7);
-  const i = await ask(p, `The Mine. Cash ${F(p.money)}, in the mine ${F(p.deposit)} + ${F(p.accrued)} interest (rate ${Math.round((G.mineRate) * 100)}%/year, paid daily).`,
-    [{ label: 'Put in 200', cls: 'gold' }, { label: 'Put in half', cls: 'gold' }, { label: 'Take all out' }, { label: 'Leave', cls: 'alt' }]);
+  const i = await ask(p, L(`The Mine. Cash ${F(p.money)}, in the mine ${F(p.deposit)} + ${F(p.accrued)} interest (rate ${Math.round((G.mineRate) * 100)}%/year, paid daily).`, `Mỏ. Tiền mặt ${F(p.money)}, trong mỏ ${F(p.deposit)} + ${F(p.accrued)} tiền lãi (lãi suất ${Math.round((G.mineRate) * 100)}%/năm, trả hằng ngày).`),
+    [{ label: L('Put in 200', 'Gửi 200'), cls: 'gold' }, { label: L('Put in half', 'Gửi một nửa'), cls: 'gold' }, { label: L('Take all out', 'Rút hết') }, { label: L('Leave', 'Rời đi'), cls: 'alt' }]);
   if (i === 0 && p.money >= 200) { p.money -= 200; p.deposit += 200; } else if (i === 1) { const h = F(p.money / 2); p.money -= h; p.deposit += h; } else if (i === 2) { p.money += p.deposit + p.accrued; p.deposit = p.accrued = 0; }
   if (i !== 3) sfx('confirm'); boardMusic(); updateHUD();
 }
@@ -1051,10 +1075,10 @@ const SAGE = [ // id, good?, text builder, applicable?, apply   (ids = exe event
   { id: 6, good: 1, ok: p => true, run: async p => { addEffect(p, { name: 'skips rent', abil: ~A.PAYRENT }); say(null, E(8)); } },
   { id: 7, good: 1, ok: p => true, run: async p => { addEffect(p, { name: 'protected', abil: ~A.ATTACKABLE }); say(null, E(9)); } },
   { id: 8, good: 1, all: true, ok: p => true, run: async (p, all) => { const amt = F(RULES.sageGift * G.inflation); for (const q of all ? alive() : [p]) q.money += amt; say(null, all ? `${E(10)}${amt}${E(11)}` : `${E(12)}${amt}${E(13)}`); sfx('good'); } },
-  { id: 9, good: 1, ok: p => true, run: async p => { G.mineRate += (rnd(10) + 1) / 100; say(null, E(14) + ` (now ${Math.round(G.mineRate * 100)}%)`); } },
+  { id: 9, good: 1, ok: p => true, run: async p => { G.mineRate += (rnd(10) + 1) / 100; say(null, E(14) + L(` (now ${Math.round(G.mineRate * 100)}%)`, ` (hiện là ${Math.round(G.mineRate * 100)}%)`)); } },
   { id: 10, good: 1, ok: p => alive().some(q => q.sleeping), run: async p => { for (const q of alive()) { q.sleeping = 0; q.effects = q.effects.filter(e => e.status !== 'sleep'); } say(null, E(15)); } },
   { id: 11, good: 1, ok: p => alive().filter(q => has(q, A.MINIGAME) && !q.sleeping).length >= 2, run: async p => { say(null, E(16)); await sleep(800); await miniGame(p); } },
-  { id: 12, good: 1, ok: p => true, run: async p => { const n = lotsOf(p).filter(l => l.level > 0).length; const amt = F(RULES.sagePerBuilding * G.inflation); p.money += n * amt; say(null, `${E(17)}${amt}${E(18)} (${n} buildings → +${n * amt})`); say(p, line(p, 104), true); } },
+  { id: 12, good: 1, ok: p => true, run: async p => { const n = lotsOf(p).filter(l => l.level > 0).length; const amt = F(RULES.sagePerBuilding * G.inflation); p.money += n * amt; say(null, `${E(17)}${amt}${E(18)} (${n} ${L('buildings', 'công trình')} → +${n * amt})`); say(p, line(p, 104), true); } },
   { id: 13, good: 1, ok: p => true, run: async p => { G.shopDiscountDays = RULES.shopDiscountDays; say(null, E(19)); say(p, line(p, 105), true); } },
   { id: 14, good: 0, val: 500, all: true, ok: p => true, run: async (p, all) => { for (const q of all ? alive() : [p]) addEffect(q, { name: 'no tools', abil: ~A.TOOLS }); say(null, all ? E(20) : E(21)); } },
   { id: 15, good: 0, val: 700, ok: p => true, run: async p => { addEffect(p, { name: 'skips turns', abil: ~A.MOVE }); say(null, E(22)); } },   // FUN_0040e7f5: plain effect, mask ~2 (no MOVE), [6] = 10 days like the others — the "four rounds" in the text is flavour
@@ -1069,8 +1093,8 @@ const SAGE = [ // id, good?, text builder, applicable?, apply   (ids = exe event
   { id: 24, good: 0, val: 1000, all: true, ok: p => true, run: async (p, all) => { for (const q of all ? alive() : [p]) addEffect(q, { name: 'pays rent ×2', or: A.PAY2 }); say(null, all ? E(33) : E(34)); } },
   { id: 25, good: 0, val: 800, all: true, ok: p => true, run: async (p, all) => { const amt = F(RULES.sageFine * G.inflation); for (const q of all ? alive() : [p]) q.money -= amt; say(null, all ? `${E(35)}${amt}${E(36)}` : `${E(37)}${amt}${E(38)}`); say(p, line(p, 123), true); sfx('bad'); } },
   { id: 26, good: 0, val: 500, all: true, ok: p => toolCount(p) > 0, run: async (p, all) => { for (const q of all ? alive() : [p]) { const ids = Object.keys(q.tools).filter(t => q.tools[t] > 0); if (ids.length) { const t = ids[rnd(ids.length)]; q.tools[t]--; } } say(null, all ? E(39) : E(40)); } },
-  { id: 27, good: 0, val: 2000, ok: p => G.board.lots.some(l => l.obj), run: async p => { const ow = [...new Set(G.board.lots.filter(l => l.obj).map(l => l.owner))]; const v = ow[rnd(ow.length)]; G.board.lots.forEach(l => { if (l.owner === v) l.obj = null; }); say(null, E(41) + ` ${name(G.players[v])}'s cannons and missiles are destroyed!`); } },
-  { id: 28, good: 0, val: 200, ok: p => true, run: async p => { G.mineRate = Math.max(0, G.mineRate - (rnd(20) + 1) / 100); say(null, E(42) + ` (now ${Math.round(G.mineRate * 100)}%)`); } },
+  { id: 27, good: 0, val: 2000, ok: p => G.board.lots.some(l => l.obj), run: async p => { const ow = [...new Set(G.board.lots.filter(l => l.obj).map(l => l.owner))]; const v = ow[rnd(ow.length)]; G.board.lots.forEach(l => { if (l.owner === v) l.obj = null; }); say(null, E(41) + L(` ${name(G.players[v])}'s cannons and missiles are destroyed!`, ` Pháo và tên lửa của ${name(G.players[v])} bị phá hủy!`)); } },
+  { id: 28, good: 0, val: 200, ok: p => true, run: async p => { G.mineRate = Math.max(0, G.mineRate - (rnd(20) + 1) / 100); say(null, E(42) + L(` (now ${Math.round(G.mineRate * 100)}%)`, ` (hiện là ${Math.round(G.mineRate * 100)}%)`)); } },
   { id: 29, good: 0, val: 1000, ok: p => lotsOf(p).some(l => l.obj), run: async p => { const n = lotsOf(p).filter(l => l.obj).length; const amt = F(100 * G.inflation); p.money -= n * amt; say(null, `${E(43)}${amt}${E(44)} (${n} → −${n * amt})`); } },
   { id: 30, good: 0, val: 500, all: true, ok: p => true, run: async (p, all) => { for (const q of all ? alive() : [p]) await sendToUnlucky(q); say(null, all ? E(45) : E(46)); focusOn(p.x, p.y); } },
   { id: 31, good: 0, val: 100, ok: p => true, run: async p => { G.mineClosedDays = RULES.mineClosedDays; say(null, E(47)); } },
@@ -1085,7 +1109,7 @@ function alive() { return G.players.filter(q => !q.out); }
 // the Sage casts (4) and the other chests vanish; the chosen chest opens good (7) or bad (6) with the event text; a click closes it (8, 9
 // reversed) and the Sage leaves in a puff (5). Good or bad: NOGOOD → bad, NOBAD → good, otherwise rand(1000) < 667 → BAD (one in three
 // visits is good), then a random event of that class whose precondition holds.
-async function waitPlayer(p, text) { if (text) say(null, text); if (p.ai) await sleep(1100); else await new Promise(res => setActions([{ label: 'Continue', cls: 'gold', fn: () => { setActions([]); res(); } }])); }
+async function waitPlayer(p, text) { if (text) say(null, text); if (p.ai) await sleep(1100); else await new Promise(res => setActions([{ label: L('Continue', 'Tiếp tục'), cls: 'gold', fn: () => { setActions([]); res(); } }])); }
 async function sageEvent(p) {
   // the exe centres the camera on the player (FUN_0047a286) and places the scene's objects in screen space: the Sage anims at (−40,−20) with their
   // own per-frame positions, the chests at (240 − 40i, 160 + 20i), the arrow above the chest — here everything is relative to the player's cell point,
@@ -1107,7 +1131,7 @@ async function sageEvent(p) {
   await waitPlayer(p, S('system', 9));
   let sel;
   if (p.ai) { sel = rnd(3); const arrow = await at(10, { ...chestPos(sel), dy: chestPos(sel).dy - 30, loop: true }); await sleep(800); fxStop(arrow); }
-  else { const arrow = await at(10, { ...chestPos(0), dy: chestPos(0).dy - 30, loop: true }); sel = await ask(null, 'Which chest?', [{ label: 'Right chest' }, { label: 'Middle chest' }, { label: 'Left chest' }]); fxStop(arrow); sfx('confirm'); }
+  else { const arrow = await at(10, { ...chestPos(0), dy: chestPos(0).dy - 30, loop: true }); sel = await ask(null, L('Which chest?', 'Chọn rương nào?'), [{ label: L('Right chest', 'Rương phải') }, { label: L('Middle chest', 'Rương giữa') }, { label: L('Left chest', 'Rương trái') }]); fxStop(arrow); sfx('confirm'); }
   fxStop(idle); const cast = await at(4); await sleep((fxMarker(cast, 0x6f) || 25) * ms);
   for (let i = 0; i < 3; i++) if (i !== sel) { fxStop(chests[i]); const v = await at(9, chestPos(i)); fxWait(v).then(() => fxStop(v)); }   // the others beam back up
   await fxWait(cast); fxStop(cast); idle = await at(3, { loop: true });
@@ -1115,13 +1139,13 @@ async function sageEvent(p) {
   if (!ev) { say(null, S('system', 14)); await sleep(600); }
   else {
     const open = await at(ev.good ? 7 : 6, chestPos(sel)); sfx(ev.good ? 'good' : 'bad');
-    if (!ev.good && has(p, A.NOBAD)) { for (const e of p.effects) if (e.or & A.NOBAD) e.or &= ~A.NOBAD; p.effects = p.effects.filter(e => e.or || e.abil !== undefined || e.status); await waitPlayer(p, 'Your luck blessing absorbs the bad event!'); ev = null; }   // the 0x20000 bit is used up
+    if (!ev.good && has(p, A.NOBAD)) { for (const e of p.effects) if (e.or & A.NOBAD) e.or &= ~A.NOBAD; p.effects = p.effects.filter(e => e.or || e.abil !== undefined || e.status); await waitPlayer(p, L('Your luck blessing absorbs the bad event!', 'Vận may của bạn hóa giải điều xui!')); ev = null; }   // the 0x20000 bit is used up
     else {
       const all = ev.all && rnd(1000) < 501;   // "everyone" variant: rand(1000) < 0x1f5 in the event constructors
       let victim = p;
       if (!ev.good) {
-        const dia = p.effects.find(e => e.status === 'diamond'); if (dia && !G.players[dia.who].out) { victim = G.players[dia.who]; say(null, `The Bad-Luck Diamond passes this to ${name(victim)}!`); await sleep(700); }   // [per text]
-        if (hasStatus(victim, 'meter') && ev.val) { const c = F(ev.val * G.inflation); victim.money += c; say(victim, `Misfortune Meter: +${c} dorayaki compensation.`); await sleep(600); }   // exe: event value [0xe] x inflation (FUN_0043a8bf tool 0x22)
+        const dia = p.effects.find(e => e.status === 'diamond'); if (dia && !G.players[dia.who].out) { victim = G.players[dia.who]; say(null, L(`The Bad-Luck Diamond passes this to ${name(victim)}!`, `Kim cương xui xẻo chuyển điều này sang ${name(victim)}!`)); await sleep(700); }   // [per text]
+        if (hasStatus(victim, 'meter') && ev.val) { const c = F(ev.val * G.inflation); victim.money += c; say(victim, L(`Misfortune Meter: +${c} dorayaki compensation.`, `Máy đo vận rủi: +${c} bánh rán tiền bồi thường.`)); await sleep(600); }   // exe: event value [0xe] x inflation (FUN_0043a8bf tool 0x22)
       }
       await ev.run(victim, all);
       await waitPlayer(p);
@@ -1150,25 +1174,25 @@ async function shop(p) {
       const pr = shopPrice(id); if (pr <= 0 || (p.tools[id] || 0) > 0 || pr > budget) continue;
       budget -= pr; p.money -= pr; p.tools[id] = 1; bought.push(TOOLS[id].name); if (++n >= (isHard(p) ? 3 : w[10])) break;
     }
-    if (bought.length) { say(p, line(p, 13) + ` (bought ${bought.join(', ')})`); sfx('shopBuy'); } else say(p, line(p, 14));
+    if (bought.length) { say(p, line(p, 13) + L(` (bought ${bought.join(', ')})`, ` (đã mua ${bought.join(', ')})`)); sfx('shopBuy'); } else say(p, line(p, 14));
     await sleep(600); return;
   }
   await shopUI(p);
-  say(p, line(p, 14) || 'Shopping done!'); boardMusic();
+  say(p, line(p, 14) || L('Shopping done!', 'Mua sắm xong!')); boardMusic();
 }
 // the human shop window; buys and sells on `p` directly and returns what was done ([{buy: id} | {sell: id}]) — online, the window runs on
 // the shopper's own computer and the host replays that list
 async function shopUI(p) {
   const ops = [];
   music(8); sfx('shop');
-  const render = () => `<h2>Tool Shop${G.shopDiscountDays ? ' <span class="chip warn">40% off</span>' : ''}</h2><p class="chips"><span class="chip">${ICON('dorayaki')} ${F(p.money)}</span><span class="chip">${ICON('tools')} ${Object.keys(p.tools).filter(t => p.tools[t] > 0).map(t => `${TOOLS[t].name} ×${p.tools[t]}`).join(', ') || 'nothing'}</span></p><div class="shoplist">` +
-    shopItems(p).map(id => `<div class="tool"><img class="ticon big" src="${TICON(id, p.tools[id] > 0)}" alt=""><div class="d"><b>${TOOLS[id].name}</b> <span class="price">${shopPrice(id)} dorayaki · sells back ${sellBack(id)}</span><br>${S('tools', id).split('\\N').slice(2).join(' ').replace(/\s+/g, ' ')}</div><button data-i="${id}" ${p.money < shopPrice(id) ? 'disabled' : ''}>Buy</button>${p.tools[id] ? `<button class="alt" data-s="${id}">Sell</button>` : ''}</div>`).join('') + '</div>';
+  const render = () => `<h2>${L('Tool Shop', 'Cửa hàng bảo bối')}${G.shopDiscountDays ? L(' <span class="chip warn">40% off</span>', ' <span class="chip warn">giảm 40%</span>') : ''}</h2><p class="chips"><span class="chip">${ICON('dorayaki')} ${F(p.money)}</span><span class="chip">${ICON('tools')} ${Object.keys(p.tools).filter(t => p.tools[t] > 0).map(t => `${TOOLS[t].name} ×${p.tools[t]}`).join(', ') || L('nothing', 'chưa có gì')}</span></p><div class="shoplist">` +
+    shopItems(p).map(id => `<div class="tool"><img class="ticon big" src="${TICON(id, p.tools[id] > 0)}" alt=""><div class="d"><b>${TOOLS[id].name}</b> <span class="price">${shopPrice(id)} ${L('dorayaki · sells back', 'bánh rán · bán lại')} ${sellBack(id)}</span><br>${S('tools', id).split('\\N').slice(2).join(' ').replace(/\s+/g, ' ')}</div><button data-i="${id}" ${p.money < shopPrice(id) ? 'disabled' : ''}>${L('Buy', 'Mua')}</button>${p.tools[id] ? `<button class="alt" data-s="${id}">${L('Sell', 'Bán')}</button>` : ''}</div>`).join('') + '</div>';
   await new Promise(res => {
     const bind = () => {
       $('modal').querySelectorAll('button[data-i]').forEach(b => b.onclick = () => { const id = +b.dataset.i; if (p.money >= shopPrice(id)) { p.money -= shopPrice(id); p.tools[id] = (p.tools[id] || 0) + 1; ops.push({ buy: id }); sfx('shopBuy'); redraw(); } });
       $('modal').querySelectorAll('button[data-s]').forEach(b => b.onclick = () => { const id = +b.dataset.s; if (p.tools[id] > 0) { p.tools[id]--; p.money += sellBack(id); ops.push({ sell: id }); sfx('shopSell'); redraw(); } });
     };
-    const redraw = () => { modal(render(), [{ label: 'Leave shop', cls: 'alt' }]).then(res); bind(); updateHUD(); };
+    const redraw = () => { modal(render(), [{ label: L('Leave shop', 'Rời cửa hàng'), cls: 'alt' }]).then(res); bind(); updateHUD(); };
     redraw();
   });
   return ops;
@@ -1176,9 +1200,9 @@ async function shopUI(p) {
 
 // ----- tools
 async function useToolMenu(p) {
-  if (!has(p, A.TOOLS)) { say(p, 'You cannot use tools right now.'); await sleep(600); return; }
+  if (!has(p, A.TOOLS)) { say(p, L('You cannot use tools right now.', 'Lúc này bạn không dùng bảo bối được.')); await sleep(600); return; }
   const ids = Object.keys(p.tools).filter(t => p.tools[t] > 0).map(Number).filter(id => !(CHAR_INFO[p.char].noTools || []).includes(id));   // FUN_0040b809: Gian cannot use 10/19/27
-  if (!ids.length) { say(p, 'You have no tools. Visit a SHOP square.'); await sleep(600); return; }
+  if (!ids.length) { say(p, L('You have no tools. Visit a SHOP square.', 'Bạn chưa có bảo bối nào. Hãy ghé ô CỬA HÀNG.')); await sleep(600); return; }
   const sel = await chooseTool(p, ids); if (sel === null || !(p.tools[sel] > 0)) return false;
   const why = canUseTool(p, sel); if (why) { sfx('deny'); say(p, why); await sleep(1000); return false; }   // refused: gadget kept, turn continues
   p.tools[sel]--; await applyTool(p, sel); return true;
@@ -1188,14 +1212,14 @@ async function chooseTool(p, ids) {
   // the original tool window (bitmaps.dat 20 = tool_panel.png, 431×480): 128×128 picture (sprite2 30+id) top-left, description below it,
   // 2×5 slots of 40×40 icons (sprite2 94+id, 628+id when selected) with the count, arrows to page through
   let page = 0, sel = ids[0]; const PER = 10;
-  const desc = id => { const parts = S('tools', id).split('\\N'); const dur = parts.find(x => /^Duration/.test(x)); const durVal = dur ? parts[parts.indexOf(dur) + 1] : null; return `<b>${TOOLS[id].name}</b><br>${parts.slice(1).filter(x => x && x !== durVal && !/^Duration|^Source|^Manga|^Instant|days?$/.test(x)).join(' ')}${dur ? `<br><i>${durVal || ''}</i>` : ''}`; };
+  const desc = id => { const parts = S('tools', id).split('\\N'); const dur = parts.find(x => /^(Duration|Thời hạn)/.test(x)); const durVal = dur ? parts[parts.indexOf(dur) + 1] : null; return `<b>${TOOLS[id].name}</b><br>${parts.slice(1).filter(x => x && x !== durVal && !/^Duration|^Source|^Manga|^Instant|days?$|^Thời hạn|^Nguồn|^Truyện|^Tức thì|\d ngày$/.test(x)).join(' ')}${dur ? `<br><i>${durVal || ''}</i>` : ''}`; };
   const html = `<div class="tpanel" style="background-image:url('${AP()}ui/tool_panel.png')">
     <img class="tbig" id="tbig" src="${AP()}tools/big_${String(sel).padStart(2, '0')}.png" alt="">
     <div class="tdesc" id="tdesc">${desc(sel)}</div>
-    <div class="tarrow l t" id="tprev" title="previous page"></div><div class="tarrow r t" id="tnext" title="next page"></div><div class="tarrow l b" id="tprev2"></div><div class="tarrow r b" id="tnext2"></div>
+    <div class="tarrow l t" id="tprev" title="${L('previous page', 'trang trước')}"></div><div class="tarrow r t" id="tnext" title="${L('next page', 'trang sau')}"></div><div class="tarrow l b" id="tprev2"></div><div class="tarrow r b" id="tnext2"></div>
     <div id="tslots"></div><div class="tpage" id="tpage"></div></div>`;
   const r = await new Promise(res => {
-    modal(html, [{ label: 'Use', cls: 'gold' }, { label: 'Back', cls: 'alt' }]).then(res);
+    modal(html, [{ label: L('Use', 'Dùng'), cls: 'gold' }, { label: L('Back', 'Quay lại'), cls: 'alt' }]).then(res);
     const slots = $('tslots'); const npages = Math.ceil(ids.length / PER);
     const draw = () => {
       slots.innerHTML = ids.slice(page * PER, page * PER + PER).map((id, k) => `<div class="tslot${id === sel ? ' on' : ''}" data-id="${id}" style="left:${208 + (k % 2) * 88}px;top:${95 + Math.floor(k / 2) * 52.5}px"><img src="${TICON(id, id === sel)}" alt=""><span>×${p.tools[id]}</span></div>`).join('');
@@ -1220,15 +1244,15 @@ async function pickLot(p, filter, prompt) {
 // "can use" checks: Homemade Missile / Cannon (FUN_004a4c9b) need a lot beside the player (0x2c "Looks like there's no
 // building!"), owned by the player (0x2b "This land isn't mine!") and still at level 0 (0x2a "There's already a building here!").
 function canUseTool(p, id) {
-  const t = TOOLS[id]; if (!t) return 'Unknown gadget.';
+  const t = TOOLS[id]; if (!t) return L('Unknown gadget.', 'Bảo bối không xác định.');
   if (t.place === 'cannon' || t.place === 'missile') {
     const l = besideLot(p);
-    if (!l) return line(p, 43) || "Looks like there's no building!";
-    if (l.owner !== G.players.indexOf(p)) return line(p, 42) || "This land isn't mine!";
-    if (l.level > 0 || l.obj) return line(p, 41) || "There's already a building here!";
+    if (!l) return line(p, 43) || L("Looks like there's no building!", 'Hình như ở đây không có công trình nào!');
+    if (l.owner !== G.players.indexOf(p)) return line(p, 42) || L("This land isn't mine!", 'Đất này đâu phải của tớ!');
+    if (l.level > 0 || l.obj) return line(p, 41) || L("There's already a building here!", 'Ở đây đã có công trình rồi!');
   }
-  if (t.place === 'tunnel' && G.objects.some(o => o.kind === 'tunnel' && o.x === p.x && o.y === p.y)) return 'There is already a tunnel here!';
-  if (t.target) { const cands = t.target === 'swappos' || t.target === 'friend' ? alive().filter(q => q !== p) : attackTargets(p); if (!cands.length) return 'No valid target!'; }
+  if (t.place === 'tunnel' && G.objects.some(o => o.kind === 'tunnel' && o.x === p.x && o.y === p.y)) return L('There is already a tunnel here!', 'Ở đây đã có đường hầm rồi!');
+  if (t.target) { const cands = t.target === 'swappos' || t.target === 'friend' ? alive().filter(q => q !== p) : attackTargets(p); if (!cands.length) return L('No valid target!', 'Không có mục tiêu hợp lệ!'); }
   return '';
 }
 async function applyTool(p, id) {
@@ -1239,62 +1263,62 @@ async function applyTool(p, id) {
   // result cut-scenes the exe plays at screen centre (FUN_00480db7(obj,10,2,…)): Lucky Gun 0x3e good / 0x3d bad, Go-Anywhere Cannon 0x44 shot + 0x45 blast
   if (id === 12) { const good = rnd(1000) >= 251; p._lucky = good; await playFx(good ? 0x3e : 0x3d, p.x, p.y, { maxMs: 2000 }); }
   if (t.instant === 'teleport') {
-    say(p, `${t.name}! ${p.ai ? '' : 'Click any road square.'}`);
+    say(p, `${t.name}! ${p.ai ? '' : L('Click any road square.', 'Bấm vào một ô đường bất kỳ.')}`);
     const k = p.ai ? (isHard(p) ? hardTeleportCell(p) : G.board.roadList[rnd(G.board.roadList.length)].join(',')) : await pickCell([...G.board.road]);
     const [x, y] = k.split(',').map(Number); if (id === 13) await playFx(0x44, p.x, p.y, { maxMs: 1000 }); sfx('teleport'); await setAnim(p, ST.vanish, true); p.x = x; p.y = y; p.run = 1; focusOn(x, y); if (id === 13) await playFx(0x45, x, y, { maxMs: 600 }); await setAnim(p, ST.appear, true); setAnim(p, idleState(p)); await processSquare(p, x, y);
-  } else if (t.instant === 'monthend') { say(p, S('tools', 5).split('\\N')[0] + '! Collecting my month-end income now...'); await sleep(500); await settle([p]); }   // FUN_00492dcf sets flag 0x10 → FUN_00474525 jumps to state 300 (month-end screen) for this player only (FUN_00475a8d)
-  else if (t.instant === 'luckygun') { const good = p._lucky; delete p._lucky; addEffect(p, good ? { name: 'lucky', or: A.COLLECT2 | A.NOBAD, days: t.days } : { name: 'unlucky', or: A.PAY2 | A.NOGOOD, days: t.days }); say(p, `${t.name}: ${good ? 'LUCKY! Rent ×2 and the next bad event is blocked' : 'Bad luck... pay ×2 and no good events'} for ${t.days} days.`); sfx(good ? 'good' : 'bad'); }
-  else if (t.instant === 'choicedice') { addEffect(p, { name: 'Choice Dice', status: 'choicedice', days: t.days }); say(p, `${t.name}: next move I choose the number myself!`); }
-  else if (t.instant === 'rope') { addEffect(p, { name: 'Return Rope', status: 'rope', days: t.days, x: p.x, y: p.y, dir: p.dir }); say(p, `${t.name} tied here: I will come back to this square after my next move.`); }
-  else if (t.instant === 'crazytimer') { G.crazyDays = 5; say(p, `${t.name}! Everyone needs two rounds to pass one day, for 5 days.`); }
+  } else if (t.instant === 'monthend') { say(p, S('tools', 5).split('\\N')[0] + L('! Collecting my month-end income now...', '! Nhận thu nhập cuối tháng ngay bây giờ...')); await sleep(500); await settle([p]); }   // FUN_00492dcf sets flag 0x10 → FUN_00474525 jumps to state 300 (month-end screen) for this player only (FUN_00475a8d)
+  else if (t.instant === 'luckygun') { const good = p._lucky; delete p._lucky; addEffect(p, good ? { name: 'lucky', or: A.COLLECT2 | A.NOBAD, days: t.days } : { name: 'unlucky', or: A.PAY2 | A.NOGOOD, days: t.days }); say(p, L(`${t.name}: ${good ? 'LUCKY! Rent ×2 and the next bad event is blocked' : 'Bad luck... pay ×2 and no good events'} for ${t.days} days.`, `${t.name}: ${good ? 'MAY MẮN! Tiền thuê ×2 và chặn được điều xui kế tiếp' : 'Xui rồi... trả ×2 và không gặp điều may'} trong ${t.days} ngày.`)); sfx(good ? 'good' : 'bad'); }
+  else if (t.instant === 'choicedice') { addEffect(p, { name: 'Choice Dice', status: 'choicedice', days: t.days }); say(p, L(`${t.name}: next move I choose the number myself!`, `${t.name}: lượt đi tới tớ tự chọn số bước!`)); }
+  else if (t.instant === 'rope') { addEffect(p, { name: 'Return Rope', status: 'rope', days: t.days, x: p.x, y: p.y, dir: p.dir }); say(p, L(`${t.name} tied here: I will come back to this square after my next move.`, `Đã buộc ${t.name} ở đây: sau lượt đi tới tớ sẽ quay về ô này.`)); }
+  else if (t.instant === 'crazytimer') { G.crazyDays = 5; say(p, L(`${t.name}! Everyone needs two rounds to pass one day, for 5 days.`, `${t.name}! Trong 5 ngày, mọi người phải đi hai vòng mới hết một ngày.`)); }
   else if (t.instant === 'restore') {   // [per text] lowers the building beside you by one level / removes a cannon or missile there
     const l = besideLot(p);
-    if (!l || (l.level === 0 && !l.obj)) { say(p, 'Nothing to restore here.'); }
-    else if (l.obj) { say(p, `${t.name}: the ${l.obj.kind} is gone.`); l.obj = null; }
-    else { l.level--; say(p, `${t.name}: the building beside me drops to level ${l.level}.`); }
+    if (!l || (l.level === 0 && !l.obj)) { say(p, L('Nothing to restore here.', 'Ở đây không có gì để phục hồi.')); }
+    else if (l.obj) { say(p, L(`${t.name}: the ${l.obj.kind} is gone.`, `${t.name}: ${l.obj.kind === 'cannon' ? 'khẩu pháo' : 'quả tên lửa'} đã biến mất.`)); l.obj = null; }
+    else { l.level--; say(p, L(`${t.name}: the building beside me drops to level ${l.level}.`, `${t.name}: công trình bên cạnh tụt xuống cấp ${l.level}.`)); }
   } else if (t.instant === 'timecloth') {   // [per text] the lot beside you becomes empty land again
     const l = besideLot(p);
-    if (!l || l.owner === null) say(p, 'No building beside me.');
-    else { say(p, `${t.name}: ${name(G.players[l.owner])}'s land here is empty again!`); l.owner = null; l.level = 0; l.invested = 0; l.obj = null; }
+    if (!l || l.owner === null) say(p, L('No building beside me.', 'Bên cạnh không có công trình nào.'));
+    else { say(p, L(`${t.name}: ${name(G.players[l.owner])}'s land here is empty again!`, `${t.name}: đất của ${name(G.players[l.owner])} ở đây lại thành đất trống!`)); l.owner = null; l.level = 0; l.invested = 0; l.obj = null; }
   } else if (t.instant === 'relocate') {   // [per text] swap two buildings (owner + level)
-    const a = await pickLot(p, l => l.owner === me, `${t.name}: click one of your buildings.`);
-    if (!a) { say(p, 'You own no land.'); }
-    else { const b = await pickLot(p, l => l !== a && l.owner !== null, 'Now click the building to swap it with.');
-      if (b) { [a.owner, b.owner] = [b.owner, a.owner]; [a.level, b.level] = [b.level, a.level]; [a.invested, b.invested] = [b.invested, a.invested]; [a.obj, b.obj] = [b.obj, a.obj]; say(p, `${t.name}: buildings swapped!`); } }
+    const a = await pickLot(p, l => l.owner === me, L(`${t.name}: click one of your buildings.`, `${t.name}: bấm vào một công trình của bạn.`));
+    if (!a) { say(p, L('You own no land.', 'Bạn chưa có lô đất nào.')); }
+    else { const b = await pickLot(p, l => l !== a && l.owner !== null, L('Now click the building to swap it with.', 'Giờ bấm vào công trình muốn đổi chỗ.'));
+      if (b) { [a.owner, b.owner] = [b.owner, a.owner]; [a.level, b.level] = [b.level, a.level]; [a.invested, b.invested] = [b.invested, a.invested]; [a.obj, b.obj] = [b.obj, a.obj]; say(p, L(`${t.name}: buildings swapped!`, `${t.name}: đã đổi chỗ hai công trình!`)); } }
   } else if (t.place) {
-    if (t.place === 'tunnel') { G.objects.push({ kind: 'tunnel', x: p.x, y: p.y, days: t.days, by: me, dir: p.dir & 3 }); await playFx(0x15 + (p.dir & 3), p.x, p.y, { maxMs: 2000 }); say(p, `${t.name} placed here: whoever passes through shrinks (or grows back).`); }
-    else { const l = besideLot(p); l.obj = { kind: t.place, by: me }; say(p, `${t.name} placed on my land!`); }   // checked by canUseTool()
+    if (t.place === 'tunnel') { G.objects.push({ kind: 'tunnel', x: p.x, y: p.y, days: t.days, by: me, dir: p.dir & 3 }); await playFx(0x15 + (p.dir & 3), p.x, p.y, { maxMs: 2000 }); say(p, L(`${t.name} placed here: whoever passes through shrinks (or grows back).`, `Đã đặt ${t.name} ở đây: ai đi qua sẽ bị thu nhỏ (hoặc lớn trở lại).`)); }
+    else { const l = besideLot(p); l.obj = { kind: t.place, by: me }; say(p, L(`${t.name} placed on my land!`, `Đã đặt ${t.name} trên đất của tớ!`)); }   // checked by canUseTool()
   } else if (t.target) {
     let cands = t.target === 'swappos' || t.target === 'friend' ? alive().filter(q => q !== p) : attackTargets(p);
-    if (!cands.length) { say(p, 'No valid target!'); await sleep(500); return; }
-    const ti = p.ai ? Math.max(0, cands.indexOf(p.aiTarget)) : await ask(p, `${t.name}: choose a target.`, cands.map(q => ({ label: name(q) })));
+    if (!cands.length) { say(p, L('No valid target!', 'Không có mục tiêu hợp lệ!')); await sleep(500); return; }
+    const ti = p.ai ? Math.max(0, cands.indexOf(p.aiTarget)) : await ask(p, L(`${t.name}: choose a target.`, `${t.name}: chọn mục tiêu.`), cands.map(q => ({ label: name(q) })));
     let q = cands[ti];
     const voo = q.effects.find(e => e.status === 'voodoo');   // Voodoo Camera: the attack lands on whoever was photographed
-    if (voo && t.target !== 'friend' && t.target !== 'swappos') { const v = G.players[voo.who]; if (v && !v.out && v !== p) { say(q, `Voodoo Camera! The attack goes to ${name(v)} instead!`); await sleep(700); q = v; } q.effects = q.effects.filter(e => e !== voo); }
+    if (voo && t.target !== 'friend' && t.target !== 'swappos') { const v = G.players[voo.who]; if (v && !v.out && v !== p) { say(q, L(`Voodoo Camera! The attack goes to ${name(v)} instead!`, `Máy ảnh yểm bùa! Đòn tấn công chuyển sang ${name(v)}!`)); await sleep(700); q = v; } q.effects = q.effects.filter(e => e !== voo); }
     // the gadget's animation plays over the TARGET (the exe shows these as centre-screen cut-scenes: Cold Phone 0x23, Air Gun 0x59 hit / 0x58 miss,
     // Sleepiness Gun 0x51 sleep / 0x50 wake, Situation Swap 0x21 on both); the camera moves to the target first
     const hitRoll = t.hit !== undefined ? (CHAR_INFO[p.char].airGunAlwaysHits || Math.random() < t.hit) : true; p._hit = hitRoll;
     focusOn(q.x, q.y); say(p, `${t.name} → ${name(q)}!`);
     const fxAtTarget = id === 36 ? (hitRoll ? 0x59 : 0x58) : id === 26 ? 0x51 : id === 4 ? 0x23 : id === 33 ? 0x21 : (fxIds && fxIds[0]) || 0;
     if (fxAtTarget) await playFx(fxAtTarget, q.x, q.y, { maxMs: fxMax });
-    if (t.target === 'shrink') { q.shrunk = true; addEffect(q, { name: 'shrunk', status: 'shrink', days: t.days, abil: ~(A.TOOLS | A.SHOP | A.MINIGAME) }); say(q, line(q, 119) || 'Shrunk!'); }
+    if (t.target === 'shrink') { q.shrunk = true; addEffect(q, { name: 'shrunk', status: 'shrink', days: t.days, abil: ~(A.TOOLS | A.SHOP | A.MINIGAME) }); say(q, line(q, 119) || L('Shrunk!', 'Bị thu nhỏ rồi!')); }
     else if (t.target === 'sleep' || t.target === 'sleepswap') {
-      if (!hitRoll) { say(p, `${t.name}... missed!`); await sleep(600); return; }
-      if (t.target === 'sleepswap') { const z = G.players.find(r => !r.out && r.sleeping && r !== q); if (z) { z.sleeping = 0; z.effects = z.effects.filter(e => e.status !== 'sleep'); setAnim(z, idleState(z)); say(z, `${t.name} sucks the sleep out of ${name(z)}...`); await sleep(600); } }
+      if (!hitRoll) { say(p, L(`${t.name}... missed!`, `${t.name}... trượt rồi!`)); await sleep(600); return; }
+      if (t.target === 'sleepswap') { const z = G.players.find(r => !r.out && r.sleeping && r !== q); if (z) { z.sleeping = 0; z.effects = z.effects.filter(e => e.status !== 'sleep'); setAnim(z, idleState(z)); say(z, L(`${t.name} sucks the sleep out of ${name(z)}...`, `${t.name} hút cơn buồn ngủ ra khỏi ${name(z)}...`)); await sleep(600); } }
       q.sleeping = 1; addEffect(q, { name: 'sleeping', status: 'sleep', days: t.days }); setAnim(q, ST.sleep); say(q, line(q, 118) || 'zzz'); }
-    else if (t.target === 'voodoo') { addEffect(p, { name: 'voodoo', status: 'voodoo', who: G.players.indexOf(q), days: 99 }); say(p, `${t.name}: photographed ${name(q)}. The next attack on me hits them.`); }
-    else if (t.target === 'raccoon') { addEffect(q, { name: 'raccoon suit', status: 'raccoon', who: me, days: t.days }); say(q, `${name(q)} sees ${name(p)} everywhere and pays rent to them!`); }
-    else if (t.target === 'diamond') { addEffect(p, { name: 'diamond → ' + name(q), status: 'diamond', who: G.players.indexOf(q), days: t.days }); say(p, `${t.name} given to ${name(q)}: my bad events go to them.`); }
-    else if (t.target === 'amnesia') { addEffect(q, { name: 'amnesia', abil: ~A.COLLECT, days: t.days }); say(q, `${name(q)} forgets to collect rent...`); }
-    else if (t.target === 'friend') { addEffect(p, { name: 'friend: ' + name(q), status: 'friend', who: G.players.indexOf(q), days: t.days }); say(p, `${name(q)} is my friend now and cannot attack me.`); }
-    else if (t.target === 'grudge') { addEffect(q, { name: 'grudge ghost', status: 'grudge', or: A.NOGOOD | A.PAY2, days: t.days }); say(q, `A grudge ghost follows ${name(q)}: only bad luck ahead...`); }
-    else if (t.target === 'swappos') { [p.x, q.x] = [q.x, p.x]; [p.y, q.y] = [q.y, p.y]; [p.dir, q.dir] = [q.dir, p.dir]; p.run = q.run = 1; setAnim(p, idleState(p)); setAnim(q, idleState(q)); focusOn(p.x, p.y); sfx('teleport'); say(p, `${t.name}: swapped places with ${name(q)}!`); }
+    else if (t.target === 'voodoo') { addEffect(p, { name: 'voodoo', status: 'voodoo', who: G.players.indexOf(q), days: 99 }); say(p, L(`${t.name}: photographed ${name(q)}. The next attack on me hits them.`, `${t.name}: đã chụp ${name(q)}. Đòn tấn công kế tiếp vào tớ sẽ trúng người đó.`)); }
+    else if (t.target === 'raccoon') { addEffect(q, { name: 'raccoon suit', status: 'raccoon', who: me, days: t.days }); say(q, L(`${name(q)} sees ${name(p)} everywhere and pays rent to them!`, `${name(q)} nhìn đâu cũng thấy ${name(p)} nên trả tiền thuê cho người đó!`)); }
+    else if (t.target === 'diamond') { addEffect(p, { name: 'diamond → ' + name(q), status: 'diamond', who: G.players.indexOf(q), days: t.days }); say(p, L(`${t.name} given to ${name(q)}: my bad events go to them.`, `Đã tặng ${t.name} cho ${name(q)}: điều xui của tớ chuyển sang người đó.`)); }
+    else if (t.target === 'amnesia') { addEffect(q, { name: 'amnesia', abil: ~A.COLLECT, days: t.days }); say(q, L(`${name(q)} forgets to collect rent...`, `${name(q)} quên thu tiền thuê...`)); }
+    else if (t.target === 'friend') { addEffect(p, { name: 'friend: ' + name(q), status: 'friend', who: G.players.indexOf(q), days: t.days }); say(p, L(`${name(q)} is my friend now and cannot attack me.`, `${name(q)} giờ là bạn của tớ và không thể tấn công tớ.`)); }
+    else if (t.target === 'grudge') { addEffect(q, { name: 'grudge ghost', status: 'grudge', or: A.NOGOOD | A.PAY2, days: t.days }); say(q, L(`A grudge ghost follows ${name(q)}: only bad luck ahead...`, `Một hồn ma oán hận bám theo ${name(q)}: phía trước chỉ toàn xui xẻo...`)); }
+    else if (t.target === 'swappos') { [p.x, q.x] = [q.x, p.x]; [p.y, q.y] = [q.y, p.y]; [p.dir, q.dir] = [q.dir, p.dir]; p.run = q.run = 1; setAnim(p, idleState(p)); setAnim(q, idleState(q)); focusOn(p.x, p.y); sfx('teleport'); say(p, L(`${t.name}: swapped places with ${name(q)}!`, `${t.name}: đã đổi chỗ với ${name(q)}!`)); }
     else if (t.target === 'swapall') {
       for (const k of ['money', 'deposit', 'accrued', 'tools']) [p[k], q[k]] = [q[k], p[k]];
       const qi = G.players.indexOf(q); for (const l of G.board.lots) { if (l.owner === me) l.owner = qi; else if (l.owner === qi) l.owner = me; }
-      say(p, `${t.name}: swapped everything with ${name(q)}!`);
+      say(p, L(`${t.name}: swapped everything with ${name(q)}!`, `${t.name}: đã hoán đổi mọi thứ với ${name(q)}!`));
     }
-  } else { addEffect(p, { name: t.name, days: t.days, abil: t.abil ?? 0xffffffff, or: t.or || 0, status: t.status, clones: t.clones }); say(p, line(p, t.line) || `${t.name} activated${t.days < 99 ? ` for ${t.days} days` : ''}!`); }
+  } else { addEffect(p, { name: t.name, days: t.days, abil: t.abil ?? 0xffffffff, or: t.or || 0, status: t.status, clones: t.clones }); say(p, line(p, t.line) || L(`${t.name} activated${t.days < 99 ? ` for ${t.days} days` : ''}!`, `Đã kích hoạt ${t.name}${t.days < 99 ? ` trong ${t.days} ngày` : ''}!`)); }
   await sleep(700); updateHUD();
 }
 // ----- AI (decompiled from the per-character tables FUN_00446c4a… and the state handlers)
@@ -1360,7 +1384,7 @@ async function aiTools(p) {
         else if (r[0] === 'lotAheadLevel' && aheadLot && aheadLot.owner !== null && aheadLot.owner !== me && aheadLot.level > 0) { const k = r[1][aheadLot.level]; if (k !== undefined) score = w[k] - 10; }
       }
       if (!ok || score <= 0 || canUseTool(p, id)) continue;
-      p.tools[id]--; p.aiw[id] = (p.aiw[id] || 0) - 16; say(p, `Uses ${TOOLS[id].name}!`); await sleep(500);
+      p.tools[id]--; p.aiw[id] = (p.aiw[id] || 0) - 16; say(p, L(`Uses ${TOOLS[id].name}!`, `Dùng ${TOOLS[id].name}!`)); await sleep(500);
       p.aiTarget = target; await applyTool(p, id); p.aiTarget = null; used = true; break;
     }
     if (used) break;
@@ -1466,7 +1490,7 @@ async function hardTools(p) {   // pick the single most useful gadget this turn,
   if (!hasStatus(p, 'rope') && ahead.filter(a => a.lot && a.lot.owner === me).length >= 3) add(43, 1.4);
   if (!cand.length) return false;
   cand.sort((a, b) => b.score - a.score); const pick = cand[0]; if (pick.score < 1.2) return false;
-  p.tools[pick.id]--; say(p, `Uses ${TOOLS[pick.id].name}!`); await sleep(500);
+  p.tools[pick.id]--; say(p, L(`Uses ${TOOLS[pick.id].name}!`, `Dùng ${TOOLS[pick.id].name}!`)); await sleep(500);
   p.aiTarget = pick.tgt; await applyTool(p, pick.id); p.aiTarget = null; return true;
 }
 // ----- mini-games (exe state 0x14, FUN_00445ca5): one of the 8 games, never the same one twice until all 8 were played;
@@ -1475,15 +1499,15 @@ async function miniGame(p) {
   if (G.mgMask === undefined || G.mgMask === 0xff) G.mgMask = 0;
   let id; do { id = rnd(8); } while (G.mgMask & (1 << id)); G.mgMask |= 1 << id;
   const who = G.players.map(q => (!q.out && !q.sleeping && has(q, A.MINIGAME)) ? { slot: CHAR_INFO[q.char].slot, ai: q.ai, hard: isHard(q), name: name(q) } : null);
-  say(p, line(p, 16) || "Let's all play together!"); await sleep(600);
-  setActions([]); say(null, `Mini-game: ${MG.NAMES[id]}`);
+  say(p, line(p, 16) || L("Let's all play together!", 'Mọi người cùng chơi nào!')); await sleep(600);
+  setActions([]); say(null, L(`Mini-game: ${MG.NAMES[id]}`, `Trò chơi nhỏ: ${MG.NAMES[id]}`));
   const res = await MG.run(id, who, { auto: !!G.autoMiniGame });
   let best = -1, bi = -1;
-  G.players.forEach((q, i) => { if (!who[i]) return; q.money += res.prize[i]; G.log.push(`${name(q)} wins ${res.prize[i]} dorayaki in ${res.name}`); if (res.prize[i] > best) { best = res.prize[i]; bi = i; } });
-  if (bi >= 0) { const w = G.players[bi]; say(w, (line(w, 17) || 'Victory!') + ` (+${best} dorayaki in ${res.name})`); if (w === p) sfx('good'); }
+  G.players.forEach((q, i) => { if (!who[i]) return; q.money += res.prize[i]; G.log.push(L(`${name(q)} wins ${res.prize[i]} dorayaki in ${res.name}`, `${name(q)} thắng ${res.prize[i]} bánh rán trong ${res.name}`)); if (res.prize[i] > best) { best = res.prize[i]; bi = i; } });
+  if (bi >= 0) { const w = G.players[bi]; say(w, (line(w, 17) || L('Victory!', 'Chiến thắng!')) + L(` (+${best} dorayaki in ${res.name})`, ` (+${best} bánh rán trong ${res.name})`)); if (w === p) sfx('good'); }
   boardMusic(); updateHUD(); await sleep(900);
 }
-async function showLog() { await modal(`<h2>Log</h2><div class="log">${G.log.slice().reverse().map(l => `<div>${l}</div>`).join('')}</div>`, [{ label: 'Close' }]); }
+async function showLog() { await modal(`<h2>${L('Log', 'Nhật ký')}</h2><div class="log">${G.log.slice().reverse().map(l => `<div>${l}</div>`).join('')}</div>`, [{ label: L('Close', 'Đóng') }]); }
 
 // ----- calendar (FUN_00474525): one round of turns per day, real month lengths; new month → inflation up + settlement
 async function dayEnd() {
@@ -1504,7 +1528,7 @@ async function dayEnd() {
   if (G.date.getMonth() !== prevMonth) {
     G.inflation += (rnd(20) + 40) / 100;
     boardMusic();
-    say(null, `A new month! Prices rise: inflation is now ×${G.inflation.toFixed(2)}.`); await sleep(900);
+    say(null, L(`A new month! Prices rise: inflation is now ×${G.inflation.toFixed(2)}.`, `Sang tháng mới! Giá cả tăng: lạm phát hiện là ×${G.inflation.toFixed(2)}.`)); await sleep(900);
     await settle(alive(), ended);
   }
   snapshot(); updateHUD();
@@ -1518,8 +1542,8 @@ async function settle(players, when = G.date) {   // when: a day of the month be
   }
   music(9);
   const ranked = G.players.map((p, i) => ({ p, i, worth: worth(p) })).sort((a, b) => b.worth - a.worth);
-  await modal(`<h2>Month end — ${when.toLocaleString('en', { month: 'long' })}</h2><table class="rank"><tr><th>Player</th><th>Land income</th><th>Walking bonus</th><th>Mine</th><th>Net worth</th></tr>` +
-    rows.map(r => `<tr><td style="color:${COLOR_HEX[COLORS[r.p.color]]}">${name(r.p)}</td><td>+${r.income}</td><td>+${r.walk}</td><td>${F(r.p.deposit + r.p.accrued)}</td><td>${worth(r.p)}</td></tr>`).join('') + `</table><p>Ranking: ${ranked.map((r, k) => `${k + 1}. ${name(r.p)}`).join(' · ')}</p>`, [{ label: 'Continue' }]);
+  await modal(`<h2>${L('Month end', 'Cuối tháng')} — ${fmtMonth(when)}</h2><table class="rank"><tr><th>${L('Player', 'Người chơi')}</th><th>${L('Land income', 'Thu nhập từ đất')}</th><th>${L('Walking bonus', 'Thưởng số bước')}</th><th>${L('Mine', 'Mỏ')}</th><th>${L('Net worth', 'Tổng tài sản')}</th></tr>` +
+    rows.map(r => `<tr><td style="color:${COLOR_HEX[COLORS[r.p.color]]}">${name(r.p)}</td><td>+${r.income}</td><td>+${r.walk}</td><td>${F(r.p.deposit + r.p.accrued)}</td><td>${worth(r.p)}</td></tr>`).join('') + `</table><p>${L('Ranking', 'Xếp hạng')}: ${ranked.map((r, k) => `${k + 1}. ${name(r.p)}`).join(' · ')}</p>`, [{ label: L('Continue', 'Tiếp tục') }]);
   for (const r of rows) { say(r.p, line(r.p, 55)); await sleep(400); }
   boardMusic(); updateHUD();
 }
@@ -1531,7 +1555,7 @@ function snapshot() {
   G.saves.push(snapshotData()); if (G.saves.length > RULES.autosaves) G.saves.shift();
   saveSlot(5);   // Auto slot (exe: Save005.dat rewritten at every new day)
 }
-function restoreSnapshot(s) { applySnapshot(JSON.parse(s)); G.timeMachine = true; log(`Time Machine: back to ${G.date.toDateString()}`); updateHUD(); }
+function restoreSnapshot(s) { applySnapshot(JSON.parse(s)); G.timeMachine = true; log(L(`Time Machine: back to ${G.date.toDateString()}`, `Cỗ máy thời gian: quay về ${fmtDate(G.date)}`)); updateHUD(); }
 // ---- import of an ORIGINAL save (Save000–005.dat / Database000X.dat, writer FUN_0048bccf, reader FUN_0048c440):
 // 0x50-byte header: 'L', "Doraemon save data", u32 version 0x102, date {month, day, year, weekday, dayIndex} (DAT_004cc7a0), u32 map id (DAT_004cda20),
 // 4 × u32 character id; then the body XOR-ed byte-by-byte with its index: u32 total, then 10 blocks of (u32 len, bytes) built by FUN_00406880:
@@ -1571,16 +1595,16 @@ async function convertOriginalSave(o) {
     shrunk: !!(p.flags & 0x400), sleeping: p.sleeping, out: false, shopVisited: false, luckyGun: 0, aiw: (DATA.ai.chars[p.char] || DATA.ai.chars.doraemon).tools.slice() }));
   const snap = JSON.stringify({ players, lots, objects: [], crazyDays: o.crazyDays, date: date.getTime(), dayIndex: o.date.dayIndex, inflation: o.inflation || 1, mineRate: o.mineRate || RULES.mineRate, jackpot: o.jackpot, finePot: o.finePot, rentPot: o.rentPot, shopDiscountDays: o.shopDiscountDays, mineClosedDays: o.mineClosedDays });
   return JSON.stringify({ ver: VERSION, saved: Date.now(), imported: 'original', mapId: o.mapId, months: Math.max(1, o.years || 1) * 12, cheatSteer: false, trackMode: true, turn: Math.max(0, Math.min(3, o.turn)), rounds: 0, endDate: end.getTime(), mgMask: 0,
-    log: ['Imported from an original Doraemon save (' + date.toDateString() + ').'], snap, chars: players.map(p => p.char), date: date.getTime(), dayIndex: o.date.dayIndex });
+    log: [L('Imported from an original Doraemon save (', 'Đã nhập từ file lưu Doraemon gốc (') + fmtDate(date) + ').'], snap, chars: players.map(p => p.char), date: date.getTime(), dayIndex: o.date.dayIndex });
 }
 // "Import file": a remake .json save or an original Save00N.dat; lands in Slot 5. Returns a message for the player.
 async function importSaveFile() {
   const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,.dat,.DAT'; const file = await new Promise(res => { inp.onchange = () => res(inp.files[0] || null); inp.oncancel = () => res(null); inp.click(); });
   if (!file) return '';
   try {
-    if (/\.dat$/i.test(file.name)) { const o = parseOriginalSave(await file.arrayBuffer()); const rec = await convertOriginalSave(o); localStorage.setItem(SAVE_KEY(4), rec); return `Original save imported into Slot 5 (${o.players.map(q => CHAR_INFO[q.char].name).join(', ')}, board ${o.mapId}, day ${o.date.dayIndex + 1}). Active gadget effects are not carried over.`; }
-    const txt = await file.text(); const d = JSON.parse(txt); if (d.snap && d.chars) { localStorage.setItem(SAVE_KEY(4), txt); return 'Imported into Slot 5.'; } return 'Not a Doraemon Monopoly save.';
-  } catch (e) { return 'Could not read that file: ' + e.message; }
+    if (/\.dat$/i.test(file.name)) { const o = parseOriginalSave(await file.arrayBuffer()); const rec = await convertOriginalSave(o); localStorage.setItem(SAVE_KEY(4), rec); return L(`Original save imported into Slot 5 (${o.players.map(q => CHAR_INFO[q.char].name).join(', ')}, board ${o.mapId}, day ${o.date.dayIndex + 1}). Active gadget effects are not carried over.`, `Đã nhập file lưu gốc vào Ô 5 (${o.players.map(q => CHAR_INFO[q.char].name).join(', ')}, bàn ${o.mapId}, ngày ${o.date.dayIndex + 1}). Hiệu ứng bảo bối đang có không được giữ lại.`); }
+    const txt = await file.text(); const d = JSON.parse(txt); if (d.snap && d.chars) { localStorage.setItem(SAVE_KEY(4), txt); return L('Imported into Slot 5.', 'Đã nhập vào Ô 5.'); } return L('Not a Doraemon Monopoly save.', 'Không phải file lưu của Doraemon Cờ Tỷ Phú.');
+  } catch (e) { return L('Could not read that file: ', 'Không đọc được file đó: ') + e.message; }
 }
 function applySnapshot(d) {
   d.players.forEach((q, i) => { Object.assign(G.players[i], q); G.players[i].anim = null; });
@@ -1598,8 +1622,8 @@ function saveData() {
 function saveSlot(i) { try { localStorage.setItem(SAVE_KEY(i), saveData()); return true; } catch (e) { return false; } }
 function readSlot(i) { try { const s = localStorage.getItem(SAVE_KEY(i)); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
 function slotLabel(i) {
-  const d = readSlot(i); if (!d) return `<b>${i === 5 ? 'Auto' : 'Slot ' + (i + 1)}</b> <span class="muted">EMPTY</span>`;   // exe: "EMPTY" / "Incorrect save ver."
-  return `<b>${i === 5 ? 'Auto' : 'Slot ' + (i + 1)}</b> <span class="muted">${new Date(d.date).toDateString()} · day ${d.dayIndex + 1} · ${MAPS[d.mapId]} · ${d.chars.map(c => CHAR_INFO[c].name).join(', ')}</span>`;
+  const d = readSlot(i); if (!d) return `<b>${i === 5 ? L('Auto', 'Tự động') : L('Slot ', 'Ô ') + (i + 1)}</b> <span class="muted">${L('EMPTY', 'TRỐNG')}</span>`;   // exe: "EMPTY" / "Incorrect save ver."
+  return `<b>${i === 5 ? L('Auto', 'Tự động') : L('Slot ', 'Ô ') + (i + 1)}</b> <span class="muted">${fmtDate(new Date(d.date))} · ${L('day', 'ngày')} ${d.dayIndex + 1} · ${MAPS[d.mapId]} · ${d.chars.map(c => CHAR_INFO[c].name).join(', ')}</span>`;
 }
 async function loadSlot(i) {
   const d = readSlot(i); if (!d) return false;
@@ -1609,11 +1633,11 @@ async function loadSlot(i) {
 // resume a saved game (called from boot when sessionStorage holds a pending load)
 async function resumeGame(d) {
   RULES.months = d.months; G.cheatSteer = !!d.cheatSteer; G.trackMode = d.trackMode !== false; G.mgMask = d.mgMask;
-  $('say').textContent = 'Loading the board and character animations...'; await Promise.all([loadMap(d.mapId), loadCharAnims(d.chars)]);
+  $('say').textContent = L('Loading the board and character animations...', 'Đang tải bàn cờ và hoạt ảnh nhân vật...'); await Promise.all([loadMap(d.mapId), loadCharAnims(d.chars)]);
   G.players = d.chars.map((c, i) => ({ char: c, color: i, ai: i > 0, x: 0, y: 0, dir: 0, run: 1, anim: null, money: 0, deposit: 0, accrued: 0, steps: 0, tools: {}, effects: [], shrunk: false, sleeping: 0, out: false, shopVisited: false, luckyGun: 0, aiw: DATA.ai.chars[c].tools.slice() }));
   applySnapshot(JSON.parse(d.snap)); G.humans = G.players.filter(q => !q.ai).length; G.endDate = new Date(d.endDate); G.log = d.log || []; G.turn = d.turn; G.rounds = d.rounds || 0; G.timeMachine = false;
   const p = G.players[0]; focusOn(p.x, p.y); cam.x = cam.tx; cam.y = cam.ty;
-  updateHUD(); say(p, `Game loaded — ${G.date.toDateString()}, day ${G.dayIndex + 1}.`); await sleep(900);
+  updateHUD(); say(p, L(`Game loaded — ${G.date.toDateString()}, day ${G.dayIndex + 1}.`, `Đã tải ván chơi — ${fmtDate(G.date)}, ngày ${G.dayIndex + 1}.`)); await sleep(900);
   snapshot(); boardMusic();
   mainLoop(G.turn);
 }
@@ -1621,12 +1645,12 @@ async function resumeGame(d) {
 async function systemMenu(p) {
   while (true) {
     const slots = [0, 1, 2, 3, 4, 5];
-    const html = `<h2>System</h2><div class="slots">${slots.map(i => `<div class="slot"><div class="d">${slotLabel(i)}</div>${i < 5 ? `<button class="gold" data-save="${i}">Save</button>` : ''}<button class="alt" data-load="${i}" ${readSlot(i) ? '' : 'disabled'}>Load</button></div>`).join('')}</div>
-      <p class="muted">Saves live in this browser (localStorage). The Auto slot is written at the start of every new day, like Save005.dat in the original. Export/Import moves a save between browsers.</p>`;
+    const html = `<h2>${L('System', 'Hệ thống')}</h2><div class="slots">${slots.map(i => `<div class="slot"><div class="d">${slotLabel(i)}</div>${i < 5 ? `<button class="gold" data-save="${i}">${L('Save', 'Lưu')}</button>` : ''}<button class="alt" data-load="${i}" ${readSlot(i) ? '' : 'disabled'}>${L('Load', 'Tải')}</button></div>`).join('')}</div>
+      <p class="muted">${L('Saves live in this browser (localStorage). The Auto slot is written at the start of every new day, like Save005.dat in the original. Export/Import moves a save between browsers.', 'File lưu nằm trong trình duyệt này (localStorage). Ô Tự động được ghi vào đầu mỗi ngày mới, giống Save005.dat của bản gốc. Xuất/Nhập file để chuyển ván lưu sang trình duyệt khác.')}</p>`;
     const r = await new Promise(res => {
-      modal(html, [{ label: 'Export file' }, { label: 'Import file', cls: 'alt' }, { label: 'Sound: ' + (MUSIC.muted ? 'off' : 'on'), cls: 'alt' }, { label: 'Quit to title', cls: 'red' }, { label: 'Back', cls: 'alt' }]).then(i => res({ btn: i }));
-      $('modal').querySelectorAll('button[data-save]').forEach(b => b.onclick = async () => { const i = +b.dataset.save; if (readSlot(i) && !(await confirmBox(line(p, 84) || 'The file already exists. Overwrite it?'))) return res({ again: true }); const ok = saveSlot(i); say(p, ok ? (line(p, 80) || 'Saved!') : (line(p, 81) || 'An error occurred while saving!')); sfx(ok ? 'good' : 'bad'); $('overlay').classList.remove('show'); await sleep(900); res({ saved: true }); });
-      $('modal').querySelectorAll('button[data-load]').forEach(b => b.onclick = async () => { const i = +b.dataset.load; if (!(await confirmBox(line(p, 85) || 'Are you sure?'))) return res({ again: true }); $('overlay').classList.remove('show'); loadSlot(i); res({ loading: true }); });
+      modal(html, [{ label: L('Export file', 'Xuất file') }, { label: L('Import file', 'Nhập file'), cls: 'alt' }, { label: L('Sound: ', 'Âm thanh: ') + (MUSIC.muted ? L('off', 'tắt') : L('on', 'bật')), cls: 'alt' }, { label: L('Quit to title', 'Về màn hình chính'), cls: 'red' }, { label: L('Back', 'Quay lại'), cls: 'alt' }]).then(i => res({ btn: i }));
+      $('modal').querySelectorAll('button[data-save]').forEach(b => b.onclick = async () => { const i = +b.dataset.save; if (readSlot(i) && !(await confirmBox(line(p, 84) || L('The file already exists. Overwrite it?', 'File đã tồn tại. Ghi đè chứ?')))) return res({ again: true }); const ok = saveSlot(i); say(p, ok ? (line(p, 80) || L('Saved!', 'Đã lưu!')) : (line(p, 81) || L('An error occurred while saving!', 'Có lỗi khi lưu!'))); sfx(ok ? 'good' : 'bad'); $('overlay').classList.remove('show'); await sleep(900); res({ saved: true }); });
+      $('modal').querySelectorAll('button[data-load]').forEach(b => b.onclick = async () => { const i = +b.dataset.load; if (!(await confirmBox(line(p, 85) || L('Are you sure?', 'Bạn chắc chứ?')))) return res({ again: true }); $('overlay').classList.remove('show'); loadSlot(i); res({ loading: true }); });
     });
     if (r.loading) { await new Promise(() => {}); }   // page reloads
     if (r.again) continue;
@@ -1634,16 +1658,16 @@ async function systemMenu(p) {
     if (r.btn === 0) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([saveData()], { type: 'application/json' })); a.download = `doraemon-save-${G.date.toISOString().slice(0, 10)}.json`; a.click(); continue; }
     if (r.btn === 1) { const msg = await importSaveFile(); if (msg) say(p, msg); continue; }
     if (r.btn === 2) { $('mute').click(); continue; }
-    if (r.btn === 3) { if (await confirmBox(line(p, 85) || 'Are you sure?')) { try { sessionStorage.removeItem('dora.load'); } catch (e) {} location.reload(); await new Promise(() => {}); } continue; }
+    if (r.btn === 3) { if (await confirmBox(line(p, 85) || L('Are you sure?', 'Bạn chắc chứ?'))) { try { sessionStorage.removeItem('dora.load'); } catch (e) {} location.reload(); await new Promise(() => {}); } continue; }
     return;
   }
 }
-async function confirmBox(text) { const r = await modal(`<p>${text}</p>`, [{ label: 'Yes', cls: 'gold' }, { label: 'No', cls: 'alt' }]); return r === 0; }
+async function confirmBox(text) { const r = await modal(`<p>${text}</p>`, [{ label: L('Yes', 'Có'), cls: 'gold' }, { label: L('No', 'Không'), cls: 'alt' }]); return r === 0; }
 async function gameOver() {
   recordFinished();
   const ranked = G.players.map((p, i) => ({ p, i, worth: worth(p) })).sort((a, b) => b.worth - a.worth);
   music(ranked[0].p === G.players[0] ? 4 : 6, ranked[0].p === G.players[0]);
-  await modal(`<h2>Game over — ${name(ranked[0].p)} wins!</h2><table class="rank">` + ranked.map((r, k) => `<tr><td>${k + 1}</td><td style="color:${COLOR_HEX[COLORS[r.p.color]]}">${name(r.p)}</td><td>${r.worth} dorayaki</td><td>Rank ${'SABCDE'[Math.min(5, k + (k ? 1 : 0))]}</td></tr>`).join('') + `</table>`, [{ label: 'Play again' }]);
+  await modal(L(`<h2>Game over — ${name(ranked[0].p)} wins!</h2><table class="rank">`, `<h2>Kết thúc ván — ${name(ranked[0].p)} thắng!</h2><table class="rank">`) + ranked.map((r, k) => `<tr><td>${k + 1}</td><td style="color:${COLOR_HEX[COLORS[r.p.color]]}">${name(r.p)}</td><td>${r.worth} ${L('dorayaki', 'bánh rán')}</td><td>${L('Rank', 'Hạng')} ${'SABCDE'[Math.min(5, k + (k ? 1 : 0))]}</td></tr>`).join('') + `</table>`, [{ label: L('Play again', 'Chơi lại') }]);
   location.reload();
 }
 
@@ -1677,7 +1701,7 @@ canvas.addEventListener('wheel', e => { e.preventDefault(); cam.zoom = Math.min(
 
 // ---------------------------------------------------------------- boot
 (async function boot() {
-  $('say').textContent = 'Loading assets...';
+  $('say').textContent = L('Loading assets...', 'Đang tải dữ liệu...');
   await loadAll();
   G = { board: null, mapId: 0, mapSel: 0, players: [], turn: 0, dayIndex: 0, tick: 0, log: [], finePot: 0, rentPot: 0, jackpot: RULES.jackpotStart, highlight: null, onCell: null,
         inflation: 1, mineRate: 1.2, shopDiscountDays: 0, mineClosedDays: 0, crazyDays: 0, rounds: 0, objects: [], saves: [], timeMachine: false, turnsPlayed: 0, cheatSteer: false, trackMode: true };
@@ -1685,15 +1709,17 @@ canvas.addEventListener('wheel', e => { e.preventDefault(); cam.zoom = Math.min(
   let pending = null; try { pending = sessionStorage.getItem('dora.load'); sessionStorage.removeItem('dora.load'); } catch (e) {}
   if (pending) { try { await resumeGame(JSON.parse(pending)); return; } catch (e) { console.error(e); } }
   if (typeof NET !== 'undefined' && NET.autoJoin) { const c = NET.autoJoin; NET.autoJoin = null; if (await NET.lobby(c)) return; }   // opened from an invitation link (?room=CODE)
+  const LANGBTN = { label: LANG === 'vi' ? '🌐 English' : '🌐 Tiếng Việt', cls: 'alt' };   // always offered in the OTHER language's own name
   while (true) {
     const anySave = [0, 1, 2, 3, 4, 5].some(i => readSlot(i));
-    const r = await modal(`<div class="title"><img src="${AP()}ui/title.png" alt="Doraemon Monopoly title screen"><h2>Doraemon Monopoly <small>English remake · prototype v${VERSION}</small></h2><p>Rebuilt from the 1998 Gameone disc data; rules decompiled from the original exe. Roll, walk (the road picks your direction, as in the original), buy land next to the road, upgrade statues, hide dorayaki in the Mine, dodge the Punishment Circles and the Trap holes, meet the Sage, shop for gadgets.</p></div>`,
-      anySave ? [{ label: 'New game', cls: 'gold' }, { label: 'Load game', cls: 'alt' }, { label: 'Import save file', cls: 'alt' }, { label: 'Play online' }] : [{ label: 'Start', cls: 'gold' }, { label: 'Import save file', cls: 'alt' }, { label: 'Play online' }]);
+    const r = await modal(`<div class="title"><img src="${AP()}ui/title.png" alt=""><h2>${L('Doraemon Monopoly', 'Doraemon Cờ Tỷ Phú')} <small>${L('English remake · prototype', 'bản làm lại · thử nghiệm')} v${VERSION}</small></h2><p>${L('Rebuilt from the 1998 Gameone disc data; rules decompiled from the original exe. Roll, walk (the road picks your direction, as in the original), buy land next to the road, upgrade statues, hide dorayaki in the Mine, dodge the Punishment Circles and the Trap holes, meet the Sage, shop for gadgets.', 'Dựng lại từ dữ liệu đĩa Gameone 1998; luật chơi lấy từ file exe gốc. Đổ xúc xắc, đi (đường tự chọn hướng như bản gốc), mua đất cạnh đường, nâng cấp tượng, giấu bánh rán trong Mỏ, né Vòng trừng phạt và Hố bẫy, gặp Tiên nhân, mua bảo bối.')}</p></div>`,
+      anySave ? [{ label: L('New game', 'Ván mới'), cls: 'gold' }, { label: L('Load game', 'Tải ván'), cls: 'alt' }, { label: L('Import save file', 'Nhập file lưu'), cls: 'alt' }, { label: L('Play online', 'Chơi online') }, LANGBTN] : [{ label: L('Start', 'Bắt đầu'), cls: 'gold' }, { label: L('Import save file', 'Nhập file lưu'), cls: 'alt' }, { label: L('Play online', 'Chơi online') }, LANGBTN]);
+    if (r === (anySave ? 4 : 3)) { setLang(LANG === 'vi' ? 'en' : 'vi'); await new Promise(() => {}); }   // language: saved, page reloads
     if (r === (anySave ? 3 : 2)) { if (typeof NET !== 'undefined' && await NET.lobby()) return; continue; }   // online play (js/net.js): the lobby starts the game itself
     if ((anySave && r === 2) || (!anySave && r === 1)) { const msg = await importSaveFile(); if (msg) { await modal(`<p>${msg}</p>`, [{ label: 'OK', cls: 'gold' }]); } continue; }
     if (r === 1) {   // title-screen load window (exe FUN_00419xxx: six slots save000–005)
       const slot = await new Promise(res => {
-        modal(`<h2>Load game</h2><div class="slots">${[0, 1, 2, 3, 4, 5].map(i => `<div class="slot"><div class="d">${slotLabel(i)}</div><button data-load="${i}" ${readSlot(i) ? '' : 'disabled'}>Load</button></div>`).join('')}</div>`, [{ label: 'Back', cls: 'alt' }]).then(() => res(null));
+        modal(`<h2>${L('Load game', 'Tải ván')}</h2><div class="slots">${[0, 1, 2, 3, 4, 5].map(i => `<div class="slot"><div class="d">${slotLabel(i)}</div><button data-load="${i}" ${readSlot(i) ? '' : 'disabled'}>${L('Load', 'Tải')}</button></div>`).join('')}</div>`, [{ label: L('Back', 'Quay lại'), cls: 'alt' }]).then(() => res(null));
         $('modal').querySelectorAll('button[data-load]').forEach(b => b.onclick = () => { $('overlay').classList.remove('show'); res(+b.dataset.load); });
       });
       if (slot === null) continue;
