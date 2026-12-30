@@ -342,7 +342,7 @@ const NET = (() => {
       N.mode = 'client'; N.live = true; N.myIndex = m.you; N.names = (m.names || []).map(n => n ? cleanName(n) : '');
       el('overlay').classList.remove('show'); setActions([]);
       RULES.months = +m.months || 3; G.trackMode = !!m.trackMode; G.cheatSteer = false;
-      el('say').textContent = L('Loading the board and character animations...', 'Đang tải bàn cờ và hoạt ảnh nhân vật...');
+      loadingSay(L('Loading the board and character animations...', 'Đang tải bàn cờ và hoạt ảnh nhân vật...'));
       const chars = m.chars.filter(c => CHAR_INFO[c]); if (chars.length !== 4) throw new Error('bad start message');
       await Promise.all([loadMap(+m.mapSel || 0), loadCharAnims(chars)]);
       G.players = chars.map((c, i) => ({ char: c, color: i, ai: false, x: 0, y: 0, dir: 0, run: 1, anim: null, money: 0, deposit: 0, accrued: 0, steps: 0, tools: {}, effects: [], shrunk: false, sleeping: 0, out: false }));

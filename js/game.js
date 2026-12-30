@@ -6,7 +6,7 @@
    Rules marked [ASSUMPTION] are not reverse-engineered yet (v0.9.6: none left; "remake addition" marks things the alpha does not have).
    js/minigames.js holds the 8 mini-games; data/*.json and assets/ are exported by ../tools. */
 'use strict';
-const VERSION = '0.12.0';   // shown on the title screen; bump together with index.html's ?v= tags
+const VERSION = '0.12.1';   // shown on the title screen; bump together with index.html's ?v= tags
 
 // ---------------------------------------------------------------- rules (exe addresses in comments)
 const RULES = {
@@ -201,16 +201,37 @@ const PORTRAIT = {};
 // the 8 boards (map0000–0007.dat); names are ours, the alpha build has none
 const MAPS_EN = ['Dinosaur Age', 'Snow Land', 'Jungle Camp', 'Wild West', 'Nobita\'s Town', 'Future City', 'Four Seasons', 'Sky Castle Land'];
 const MAPS = LANG === 'vi' ? ['Thời khủng long', 'Xứ tuyết', 'Trại rừng xanh', 'Miền Tây hoang dã', 'Thị trấn của Nobita', 'Thành phố tương lai', 'Bốn mùa', 'Vùng lâu đài trên mây'] : MAPS_EN;
+// ---- staged loading (v0.12.1). A game used to wait for ~4700 images (every animation of the four characters, every building); now it
+// waits only for what the first screen draws — ground tiles, map elements, walk + idle sprites — and the rest arrives in the background.
+// Every draw call already skips an image that is not there yet, and a character whose current frame is incomplete is drawn standing.
+const LOAD = { n: 0, d: 0, text: '' };
+function loadingSay(text) { LOAD.text = text; LOAD.n = LOAD.d = 0; $('say').textContent = text; }
+function need(p) {   // a job the game waits for: counted, shown as a percentage
+  LOAD.n++; const tick = () => { LOAD.d++; if (LOAD.text) $('say').textContent = `${LOAD.text} ${Math.round(100 * LOAD.d / LOAD.n)}%`; if (LOAD.d >= LOAD.n) LOAD.text = ''; };
+  return p.then(v => { tick(); return v; }, e => { tick(); throw e; });
+}
+const BG = { q: [], run: 0, max: 10 };   // background queue: a few at a time, so sprites asked for right now (gadget effects) are not held up
+function bgLoad(thunks) { for (const t of thunks) BG.q.push(t); bgPump(); }
+function bgPump() { while (BG.run < BG.max && BG.q.length) { BG.run++; Promise.resolve().then(BG.q.shift()).catch(() => {}).then(() => { BG.run--; bgPump(); }); } }
+// sprites of anime.dat / Tools.dat / events.dat by id; a file that does not exist is remembered as false (drawn as nothing)
+const SPR_BUSY = {};
+function loadSpr(i) {
+  const k = 'spr' + i; if (IMG[k] !== undefined) return Promise.resolve();
+  const get = left => loadImage(`assets/anim/spr_${String(i).padStart(5, '0')}.png`).catch(e => { if (!left) throw e; return new Promise(r => setTimeout(r, 500 * (3 - left))).then(() => get(left - 1)); });   // a dropped connection is retried twice
+  return SPR_BUSY[k] || (SPR_BUSY[k] = get(2).then(im => { IMG[k] = im; }, () => { IMG[k] = false; }).then(() => { delete SPR_BUSY[k]; }));
+}
+const loadSprs = ids => Promise.all([...ids].map(loadSpr));
 async function loadMap(n) {
   const map = await fetch(`data/map${n}.json`, { cache: 'no-cache' }).then(r => r.json()); DATA.map = map; G.mapId = n;
   const jobs = [];
-  for (let i = 0; i < map.tiles; i++) jobs.push(loadImage(`assets/map${n}/tile_${String(i).padStart(2, '0')}.png`).then(im => IMG['tile' + i] = im));
-  for (const e of Object.keys(map.elem_meta)) jobs.push(loadImage(`assets/map${n}/elem_${String(e).padStart(3, '0')}.png`).then(im => IMG['elem' + e] = im));
-  for (let i = 0; i < 298; i++) jobs.push(loadImage(`assets/map${n}/bld_${String(i).padStart(3, '0')}.png`).then(im => IMG['bld' + i] = im).catch(() => {}));
+  for (let i = 0; i < map.tiles; i++) jobs.push(need(loadImage(`assets/map${n}/tile_${String(i).padStart(2, '0')}.png`).then(im => IMG['tile' + i] = im)));
+  for (const e of Object.keys(map.elem_meta)) jobs.push(need(loadImage(`assets/map${n}/elem_${String(e).padStart(3, '0')}.png`).then(im => IMG['elem' + e] = im)));
+  const later = [];   // buildings (nobody owns land yet) and animated map objects: background
+  for (let i = 0; i < 298; i++) { delete IMG['bld' + i]; later.push(() => loadImage(`assets/map${n}/bld_${String(i).padStart(3, '0')}.png`).then(im => { if (G.mapId === n) IMG['bld' + i] = im; }).catch(() => {})); }
   // animated map objects (mapElem[4] animations with mapElem[3] sprites): cells whose flags&7 == 6 — mines (ore carts), the map-0 T-rex head, decorations
   const ma = await fetch(`data/mapanim${n}.json`, { cache: 'no-cache' }).then(r => r.json()).catch(() => null); DATA.mapAnim = ma;
-  if (ma) for (const sid of Object.keys(ma.sprites)) jobs.push(loadImage(`assets/map${n}/anim/spr_${String(sid).padStart(5, '0')}.png`).then(im => IMG['m' + n + 's' + sid] = im).catch(() => {}));
-  await Promise.all(jobs);
+  if (ma) for (const sid of Object.keys(ma.sprites)) later.unshift(() => loadImage(`assets/map${n}/anim/spr_${String(sid).padStart(5, '0')}.png`).then(im => IMG['m' + n + 's' + sid] = im).catch(() => {}));
+  await Promise.all(jobs); bgLoad(later);
   for (const k of Object.keys(TILE_FIX)) delete TILE_FIX[k]; GC.key = ''; GC.chunks.clear();
   G.board = new Board(map);
 }
@@ -229,10 +250,17 @@ function animEntry(p, state, v) {
   return DATA.anim.entries[id];
 }
 async function loadCharAnims(names) {
-  const ids = new Set();
-  for (const n of names) for (const v of DATA.anim.chars[n]) for (const st of v) for (const e of st) if (e !== null && DATA.anim.entries[e]) for (const fr of DATA.anim.entries[e].frames) for (const it of fr) ids.add(it.s);
-  for (const e of [...ROBOT_ANIM.walk, ...ROBOT_ANIM.idle]) if (DATA.anim.entries[e]) for (const fr of DATA.anim.entries[e].frames) for (const it of fr) ids.add(it.s);
-  await Promise.all([...ids].filter(i => !IMG['spr' + i]).map(i => loadImage(`assets/anim/spr_${String(i).padStart(5, '0')}.png`).then(im => IMG['spr' + i] = im).catch(() => {})));
+  const add = (set, e) => { if (e !== null && e !== undefined && DATA.anim.entries[e]) for (const fr of DATA.anim.entries[e].frames) for (const it of fr) set.add(it.s); };
+  const of = (v, states) => { const s = new Set(); for (const n of names) for (const st of states) for (const e of (DATA.anim.chars[n][v] && DATA.anim.chars[n][v][st]) || []) add(s, e); return s; };
+  // waited for: normal-size walk + idle (≈70 sprites a character instead of ≈1000)
+  await Promise.all([...of(0, [ST.walk, ST.idle])].map(i => need(loadSpr(i))));
+  // background, most likely first: emotes, sleep, the hole, teleports, flying; then the tiny size; the Mini Robot; the long idle fidgets last
+  const rest = new Set(); const all = [ST.walk, ST.fly, ST.hover, ST.idle, ST.sleep, ST.happy, ST.sad, ST.appear, ST.fidget, ST.vanish, ST.fall];
+  for (const st of [ST.happy, ST.sad, ST.sleep, ST.fall, ST.appear, ST.vanish, ST.fly, ST.hover]) for (const i of of(0, [st])) rest.add(i);
+  for (const i of of(1, all)) rest.add(i);
+  for (const e of [...ROBOT_ANIM.walk, ...ROBOT_ANIM.idle]) add(rest, e);
+  for (const i of of(0, [ST.fidget])) rest.add(i);
+  bgLoad([...rest].map(i => () => loadSpr(i)));
 }
 // set a looping / one-shot animation; one-shot animations return a promise that resolves when they end
 function setAnim(p, state, once) {
@@ -269,7 +297,7 @@ function fxEntry(id) { return typeof id === 'string' && id.startsWith('ev:') ? D
 async function fxLoad(id) {
   const e = fxEntry(id); if (!e) return null;
   const ids = new Set(); for (const fr of e.frames) for (const it of fr) ids.add(it.s);
-  await Promise.all([...ids].filter(i => !IMG['spr' + i]).map(i => loadImage(`assets/anim/spr_${String(i).padStart(5, '0')}.png`).then(im => IMG['spr' + i] = im).catch(() => {})));
+  await loadSprs(ids);
   return e;
 }
 // play entry `id` on cell (x,y); resolves when it ends (or after maxMs). hold: keep the last frame (returns the fx object instead)
@@ -466,7 +494,8 @@ function draw() {
   G.players.forEach((p, i) => {
     if (p.out) return;
     if (!p.anim) setAnim(p, idleState(p));
-    const [e, f] = animFrame(p); const fr = e.frames[f] || [];
+    let [e, f] = animFrame(p); let fr = e.frames[f] || [];
+    if (fr.some(it => IMG['spr' + it.s] === undefined)) { const ie = DATA.anim.entries[DATA.anim.chars[p.char][0][ST.idle][p.dir]]; if (ie && ie.frames[0]) { e = ie; f = 0; fr = ie.frames[0]; } }   // this animation is still loading: stand
     const [bx, by] = p.anim.from || [p.x, p.y]; const [sx, sy] = toScreen(bx, by);
     let mv = [0, 0];
     if (p.anim.walking && p.anim.to) {   // slide continuously from the square left to the square entered (time-based, not per animation frame — no 16-step judder)
@@ -686,7 +715,7 @@ async function setup(preset) {   // preset: the picks made in the online lobby (
       const lv = () => { $('plevel' + i).style.visibility = $('ptype' + i).value === 'c' ? 'visible' : 'hidden'; }; $('ptype' + i).onchange = lv; lv(); });
   });
   G.humans = picks.ai.filter(a => !a).length;
-  $('say').textContent = L('Loading the board and character animations...', 'Đang tải bàn cờ và hoạt ảnh nhân vật...'); await Promise.all([loadMap(G.mapSel), loadCharAnims(picks.chars)]);
+  loadingSay(L('Loading the board and character animations...', 'Đang tải bàn cờ và hoạt ảnh nhân vật...')); await Promise.all([loadMap(G.mapSel), loadCharAnims(picks.chars)]);
   G.players = picks.chars.map((c, i) => {
     const st = G.board.starts[i];
     return { char: c, color: i, ai: picks.ai[i], aiLevel: picks.ai[i] ? picks.level[i] : undefined, x: st.x, y: st.y, dir: st.dir, run: 1, anim: null, money: CHAR_INFO[c].startMoney || RULES.startMoney, deposit: 0, accrued: 0, steps: 0,
@@ -1024,7 +1053,7 @@ async function skyExit(p) {
 async function playScreenFx(id, atMarker) {
   const e = DATA.efx && DATA.efx.entries[id]; if (!e) { if (atMarker) await atMarker(); return; }
   const ids = new Set(); for (const fr of e.frames) for (const it of fr) ids.add(it.s);
-  await Promise.all([...ids].filter(i => !IMG['spr' + i]).map(i => loadImage(`assets/anim/spr_${String(i).padStart(5, '0')}.png`).then(im => IMG['spr' + i] = im).catch(() => {})));
+  await loadSprs(ids);
   const fx = { e, t0: performance.now() }; FX.screen.push(fx);
   for (const [f, n] of e.sfx) setTimeout(() => sfxId(n), f * FX.msPerFrame);
   const mark = e.events.find(ev => ev[1] === 0x6f); const mf = mark ? mark[0] : Math.floor(e.nf / 2);
@@ -1633,7 +1662,7 @@ async function loadSlot(i) {
 // resume a saved game (called from boot when sessionStorage holds a pending load)
 async function resumeGame(d) {
   RULES.months = d.months; G.cheatSteer = !!d.cheatSteer; G.trackMode = d.trackMode !== false; G.mgMask = d.mgMask;
-  $('say').textContent = L('Loading the board and character animations...', 'Đang tải bàn cờ và hoạt ảnh nhân vật...'); await Promise.all([loadMap(d.mapId), loadCharAnims(d.chars)]);
+  loadingSay(L('Loading the board and character animations...', 'Đang tải bàn cờ và hoạt ảnh nhân vật...')); await Promise.all([loadMap(d.mapId), loadCharAnims(d.chars)]);
   G.players = d.chars.map((c, i) => ({ char: c, color: i, ai: i > 0, x: 0, y: 0, dir: 0, run: 1, anim: null, money: 0, deposit: 0, accrued: 0, steps: 0, tools: {}, effects: [], shrunk: false, sleeping: 0, out: false, shopVisited: false, luckyGun: 0, aiw: DATA.ai.chars[c].tools.slice() }));
   applySnapshot(JSON.parse(d.snap)); G.humans = G.players.filter(q => !q.ai).length; G.endDate = new Date(d.endDate); G.log = d.log || []; G.turn = d.turn; G.rounds = d.rounds || 0; G.timeMachine = false;
   const p = G.players[0]; focusOn(p.x, p.y); cam.x = cam.tx; cam.y = cam.ty;
