@@ -333,46 +333,67 @@ const MG = (() => {
   class Ladder {
     constructor(P) {
       this.P = P; this.timer = 600; this.prize = [0, 0, 0, 0]; this.bonus = [0, 0, 0, 0];
-      this.pl = P.map((p, i) => p && { i, x: 10 + i * 160, side: 0, row: 0, n: 0, st: 1, an: new Anim('6', 20 + i), rows: [], target: 0, think: 0, off: 0 });
+      this.pl = P.map((p, i) => p && { i, side: 0, n: 0, st: 1, an: new Anim('6', 16 + i), rows: [], target: 0, think: 0 });
       for (const p of this.pl) if (p) { for (let r = 0; r < 7; r++) p.rows.push(this.newRow()); this.newTarget(p); }
     }
     newRow() { const a = rnd(16); let b = rnd(16); while (b === a) b = rnd(16); return [a, b]; }
-    // the arrows mark one box two rows up; the row right above the player gets that gadget in one of its boxes (exe: ring of 7 rows,
-    // target = (rand(2) + row+6) % 14, compared when the climb ends — same idea with the matching box guaranteed to exist)
-    newTarget(p) { p.target = rnd(2); const icon = p.rows[2][p.target]; const side = rnd(2); p.rows[1][side] = icon; let o = rnd(16); while (o === icon) o = rnd(16); p.rows[1][1 - side] = o; }
+    // Keep the previous target row intact as it becomes the next pair of choices.
+    newTarget(p) {
+      p.target = rnd(2);
+      const icon = p.rows[1][rnd(2)];
+      if (p.rows[2][1 - p.target] === icon) p.rows[2][1 - p.target] = p.rows[2][p.target];
+      p.rows[2][p.target] = icon;
+    }
+    answer(p) { return p.rows[1].indexOf(p.rows[2][p.target]); }
     tick(inp) {
       this.timer--;
       for (const p of this.pl) {
         if (!p) continue; p.an.tick(); const i = p.i;
-        if (p.off < 0) p.off = Math.min(0, p.off + 8);   // the column scrolls down one box after a correct climb
+        // After a miss the puzzle stays the same. Retain a correction during the penalty.
+        if (p.st !== 1 && !p.correct && !this.P[i].ai && (inp[i].ad || inp[i].bd)) p.retry = inp[i];
         if (p.st === 1) {
-          const k = this.P[i].ai ? this.aiInput(p) : inp[i];
+          const k = this.P[i].ai ? this.aiInput(p) : p.retry || inp[i];
+          p.retry = null;
           if (k.ad || k.bd) {
-            const choose = k.ad ? 0 : 1; const correct = p.rows[1][choose] === p.rows[2][p.target];
-            p.st = 2; p.choose = choose; p.correct = correct;
+            const choose = k.ad ? 0 : 1;
+            p.st = 2; p.correct = choose === this.answer(p);
+            if (p.correct) p.n++;   // count the press even if time runs out during the climb
             const same = choose === p.side;
-            p.an.set(same ? (p.side === 0 ? 4 : 0) + i : (p.side === 0 ? 8 : 12) + i, false);
+            p.an.set((same ? (p.side ? 4 : 0) : (p.side ? 8 : 12)) + i, false);
             p.side = choose;
           }
         } else if (p.st === 2 && p.an.done) {
-          if (p.correct) { p.n++; p.rows.shift(); p.rows.push(this.newRow()); this.newTarget(p); p.off = -62; p.st = 1; p.an.set((p.side === 0 ? 20 : 16) + i, true); snd(31); }
-          else { p.st = 4; p.an.set((p.side === 0 ? 28 : 24) + i, false); }
-        } else if (p.st === 4 && p.an.done) { p.st = 1; p.an.set((p.side === 0 ? 20 : 16) + i, true); }
+          if (p.correct) { p.rows.shift(); p.rows.push(this.newRow()); this.newTarget(p); p.st = 1; p.an.set((p.side ? 20 : 16) + i); snd(31); }
+          else { p.st = 4; p.an.set((p.side ? 28 : 24) + i, false); }
+        } else if (p.st === 4 && p.an.done) { p.st = 1; p.an.set((p.side ? 20 : 16) + i); }
         this.prize[i] = p.n;
       }
       if (this.timer <= 0) { this.done = true; for (const p of this.pl) if (p) this.prize[p.i] = Math.floor(p.n * 20 * G.inflation); }
     }
-    aiInput(p) { if (++p.think < (SK(this.P[p.i]) + 2) * 6 + rnd(20)) return {}; p.think = 0; const wrong = rnd(SK(this.P[p.i]) + 4) === 0; const right = p.rows[1].indexOf(p.rows[2][p.target]); const c = wrong ? 1 - right : right; return c === 0 ? { ad: true } : { bd: true }; }
+    aiInput(p) { if (++p.think < (SK(this.P[p.i]) + 2) * 6 + rnd(20)) return {}; p.think = 0; const wrong = rnd(SK(this.P[p.i]) + 4) === 0; const right = this.answer(p); const c = wrong ? 1 - right : right; return c === 0 ? { ad: true } : { bd: true }; }
     draw(ctx) {
       pcx(ctx, '6', 0, 0, 0);
       for (const p of this.pl) if (p) {
         const i = p.i, col = i * 160;
-        // row 0 is the row the player stands in (y 250), rows climb up 70 px each; icons 40×40 in the 63×61 boxes
-        for (let r = 0; r < 6; r++) { const y = 262 - r * 62 + p.off; for (let s = 0; s < 2; s++) { const bx = col + 18 + s * 72;
-          if (r === 2 && s === p.target) pcx(ctx, '6', 3 + i * 3, bx - 32, y);          // arrows: the gadget to find
-          if (r === 1) pcx(ctx, '6', 1 + i * 3, bx, y);                                   // the row to choose from
-          pcx(ctx, '6', 13 + p.rows[r][s], bx + 11, y + 10); } }
-        p.an.draw(ctx, col + 20 + p.side * 72, 222 + p.off);
+        const scroll = p.st === 2 && p.correct ? Math.round(61 * p.an.f / (p.an.nf - 1)) : 0;
+        for (let r = 1; r < 6; r++) {
+          const y = 244 - r * 61 + scroll;
+          for (let s = 0; s < 2; s++) {
+            const bx = col + 17 + s * 63;
+            const target = r === 2 && s === p.target;
+            if (r === 2 && !target) continue;   // keep both arrows clear
+            if (target) {
+              // Fit both arrows inside this lane, including targets at the screen edges.
+              const marker = IM['6/' + (3 + i * 3)];
+              if (marker) ctx.drawImage(marker, bx - 16, y, 95, 61);
+            }
+            if (r === 1) pcx(ctx, '6', 1 + i * 3, bx, y);
+            // Sprites 13–44 are 16 colour/grey pairs, not 32 different gadgets.
+            pcx(ctx, '6', 13 + 2 * p.rows[r][s] + (r > 2 ? 1 : 0), bx + 11, y + 10);
+          }
+        }
+        // The animation already carries the horizontal shift between the two boxes.
+        if (p.st !== 4 || p.an.f % 6 < 3) p.an.draw(ctx, col + 15, 205);
       }
     }
   }
@@ -424,7 +445,7 @@ const MG = (() => {
 
   // ---------------- lobby / runner
   // hot-seat: up to 4 humans on one keyboard. Key sets per human (in player order): 1 ◀▶ arrows (+Z/X), 2 A/D, 3 J/L, 4 numpad 4/6 (+ , / .)
-  const KEYSETS = [{ ArrowLeft: 'a', ArrowRight: 'b', KeyZ: 'a', KeyX: 'b', Space: 'a' }, { KeyA: 'a', KeyD: 'b' }, { KeyJ: 'a', KeyL: 'b' }, { Numpad4: 'a', Numpad6: 'b', Comma: 'a', Period: 'b' }];
+  const KEYSETS = [{ ArrowLeft: 'a', ArrowRight: 'b', KeyZ: 'a', KeyX: 'b', Space: 'a' }, { KeyA: 'a', KeyD: 'b', KeyS: 'b' }, { KeyJ: 'a', KeyL: 'b' }, { Numpad4: 'a', Numpad6: 'b', Comma: 'a', Period: 'b' }];
   const KEYNAMES = [L('◀ Left/Z  ▶ Right/X', '◀ Trái/Z  ▶ Phải/X'), '◀ A  ▶ D', '◀ J  ▶ L', '◀ Numpad 4 / ,  ▶ Numpad 6 / .'];
   let keys = [{}, {}, {}, {}], edges = [{}, {}, {}, {}], nHumans = 1;
   function onKey(e) { for (let h = 0; h < KEYSETS.length; h++) { const k = KEYSETS[h][e.code]; if (!k) continue; const hh = nHumans === 1 ? 0 : h; e.preventDefault(); if (e.type === 'keydown') { if (!keys[hh][k]) edges[hh][k] = true; keys[hh][k] = true; } else keys[hh][k] = false; return; } }
@@ -436,9 +457,9 @@ const MG = (() => {
     // timer (seconds) in the clock at the left, players with their score to the right (layout of the Janken BG mock-up)
     const secs = Math.max(0, Math.ceil(game.timer / TPS)); const w = String(secs).length * 68; digits(ctx, secs, 95 - w / 2, 392, true);
     P.forEach((p, i) => { if (!p) return; const x0 = 150 + i * 120; const im = IM['L/' + (PORTRAIT + p.slot)]; if (im) ctx.drawImage(im, x0 + 28, 336, 62, 62);
-      const sPrize = String(Math.floor(game.prize[i])); let cx = digits(ctx, game.prize[i], x0 + 68 - sPrize.length * 9, 382);
+      const sPrize = String(Math.floor(game.prize[i])); let cx = digits(ctx, game.prize[i], x0 + 68 - sPrize.length * 9, game instanceof Ladder ? 406 : 382);
       if (game.bonus[i]) text(ctx, '+' + Math.floor(game.bonus[i]), cx + 4, 408, 15, '#ffe', 'left'); });
-    if (game.timer <= 300 && game.timer > 0 && Math.floor(t / 8) % 2 === 0) pcx(ctx, 'L', 179, 250, 120);
+    if (!(game instanceof Ladder) && game.timer <= 300 && game.timer > 0 && Math.floor(t / 8) % 2 === 0) pcx(ctx, 'L', 179, 250, 120);
   }
   // run one mini-game for the current players. Returns {prize:[], bonus:[], winner}
   let running = false;
@@ -467,7 +488,20 @@ const MG = (() => {
     }
     fitMiniCanvas(); window.addEventListener('resize', fitMiniCanvas);
     window.addEventListener('keydown', onKey); window.addEventListener('keyup', onKey);
-    cv.addEventListener('pointerdown', e => onPointer(e, true)); cv.addEventListener('pointerup', e => onPointer(e, false)); cv.addEventListener('pointercancel', e => onPointer(e, false));
+    cv.addEventListener('pointerdown', e => {
+      if (gameId === 6) {
+        const rect = cv.getBoundingClientRect();
+        const x = (e.clientX - rect.left - cv.clientLeft) * 640 / cv.clientWidth;
+        const y = (e.clientY - rect.top - cv.clientTop) * 480 / cv.clientHeight;
+        const h = hidx[Math.floor(x / 160)];
+        if (h !== undefined && y >= 183 && y < 244) {
+          edges[h][x % 160 < 80 ? 'a' : 'b'] = true;
+          return;
+        }
+      }
+      onPointer(e, true);
+    });
+    cv.addEventListener('pointerup', e => onPointer(e, false)); cv.addEventListener('pointercancel', e => onPointer(e, false));
     keys = [{}, {}, {}, {}]; edges = [{}, {}, {}, {}];
     const ready = new Anim('L', 0, false), finish = new Anim('L', 1, false), result = new Anim('L', 2, false);
     let phase = 'ready', t = 0, lastT = performance.now(), acc = 0, resolveDone; const donePromise = new Promise(r => resolveDone = r);

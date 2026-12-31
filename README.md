@@ -1,9 +1,11 @@
-# Doraemon Monopoly — English Remake (prototype v0.12.4)
+# Doraemon Monopoly — English Remake (prototype v0.12.5)
 
 A browser rewrite, in English, of **《叮噹大富翁》 (Doraemon Monopoly)**, the 1998 Windows CD game by
 Gameone Systems Ltd. (Hong Kong), alpha build "v2.4a / Alpha 3.0" made for Soft-World (智冠).
 All graphics, map layout and text come from the original disc, extracted with the tools in `../tools`;
 the rules come from decompiling `Doraemon.exe` (REA + Ghidra), see `docs/doraemon-monopoly-analysis.md`.
+
+v0.12.5 — The Sage lands in front of the player, and scenery no longer hides his chests. The player responds to the actual chest outcome after the Sage announces it. Dialogue portraits now match the speaker, and Suneo and Gian use their own board animations. Gadget Ladder now distinguishes all 16 gadgets, registers a tap on either box in each human player's lane, and counts a correct choice immediately, including at the buzzer.
 
 v0.12.4 — The board now matches the physical pixel size of the scaled window, including fullscreen on Retina displays. Ground tiles stay at their original HD or SD resolution in the cache across zoom and window size changes. Use `?dpr=2` to limit the board resolution on slower devices.
 

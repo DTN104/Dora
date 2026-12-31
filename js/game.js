@@ -6,7 +6,7 @@
    Rules marked [ASSUMPTION] are not reverse-engineered yet (v0.9.6: none left; "remake addition" marks things the alpha does not have).
    js/minigames.js holds the 8 mini-games; data/*.json and assets/ are exported by ../tools. */
 'use strict';
-const VERSION = '0.12.4';   // shown on the title screen; bump together with index.html's ?v= tags
+const VERSION = '0.12.5';   // shown on the title screen; bump together with index.html's ?v= tags
 
 // ---------------------------------------------------------------- rules (exe addresses in comments)
 const RULES = {
@@ -191,11 +191,13 @@ function loadImage(src) {
 async function loadAll() {
   const [chars, str, anim, ai, tfx, efx] = await Promise.all(['data/chars.json', `data/strings_${LANG}.json`, 'data/anim.json', 'data/ai.json', 'data/toolanim.json', 'data/eventanim.json'].map(u => fetch(u, { cache: 'no-cache' }).then(r => r.json())));
   DATA.tfx = tfx; DATA.efx = efx;
+  // anim.json labels Suneo's frames as Gian and vice versa, for both normal and tiny sprites.
+  [anim.chars.suneo, anim.chars.gian] = [anim.chars.gian, anim.chars.suneo];
   DATA.chars = chars; DATA.str = str; DATA.anim = anim; DATA.ai = ai;
   const jobs = [];
   for (const cn of Object.keys(CHAR_INFO)) for (const col of COLORS) {
     jobs.push(loadImage(`assets/portraits/${cn}_${col}.png`).then(im => IMG[`p_${cn}_${col}`] = im));
-    jobs.push(loadImage(`assets/portraits/${cn}_${col}_alt.png`).then(im => IMG[`pa_${cn}_${col}`] = im));
+    jobs.push(loadImage(`assets/portraits/${ALT_PORTRAIT[cn]}_${col}_alt.png`).then(im => IMG[`pa_${cn}_${col}`] = im));
   }
   jobs.push(loadImage('assets/ui/title.png').then(im => IMG.title = im));
   jobs.push(loadImage('assets/ui/mine.png').then(im => IMG.mine = im).catch(() => {}));
@@ -206,6 +208,11 @@ async function loadAll() {
   { const u = `${AP()}portraits/sage.png`; const im = new Image(); im.src = u; PORTRAIT[u] = im; }
 }
 const PORTRAIT = {};
+// The alternate portrait sheet uses a different character order. These are the existing filename stems.
+const ALT_PORTRAIT = {
+  doraemon: 'doraemon', nobita: 'shizuka', dorami: 'nobita', shizuka: 'gian',
+  suneo: 'yellowdora', gian: 'dorami', yellowdora: 'suneo'
+};
 // the 8 boards (map0000–0007.dat); names are ours, the alpha build has none
 const MAPS_EN = ['Dinosaur Age', 'Snow Land', 'Jungle Camp', 'Wild West', 'Nobita\'s Town', 'Future City', 'Four Seasons', 'Sky Castle Land'];
 const MAPS = LANG === 'vi' ? ['Thời khủng long', 'Xứ tuyết', 'Trại rừng xanh', 'Miền Tây hoang dã', 'Thị trấn của Nobita', 'Thành phố tương lai', 'Bốn mùa', 'Vùng lâu đài trên mây'] : MAPS_EN;
@@ -311,7 +318,7 @@ async function fxLoad(id) {
 // play entry `id` on cell (x,y); resolves when it ends (or after maxMs). hold: keep the last frame (returns the fx object instead)
 async function playFx(id, x, y, opts = {}) {
   const e = await fxLoad(id); if (!e || !e.nf) return null;
-  const fx = { e, x, y, t0: performance.now(), hold: !!opts.hold, dir: opts.dir || 0, dx: opts.dx || 0, dy: opts.dy || 0, loop: !!opts.loop, rev: !!opts.rev, f0: opts.f0 || 0, scale: opts.scale || 1 }; FX.list.push(fx);
+  const fx = { e, x, y, t0: performance.now(), hold: !!opts.hold, dir: opts.dir || 0, dx: opts.dx || 0, dy: opts.dy || 0, loop: !!opts.loop, rev: !!opts.rev, f0: opts.f0 || 0, scale: opts.scale || 1, sage: !!opts.sage }; FX.list.push(fx);
   if (!fx.rev) for (const [f, n] of e.sfx) setTimeout(() => sfxId(n), Math.max(0, f - fx.f0) * FX.msPerFrame);
   if (fx.hold) return fx;
   const ms = Math.min(opts.maxMs || 6000, e.nf * FX.msPerFrame); await sleep(ms);
@@ -546,11 +553,25 @@ function draw() {
     else { ctx.fillStyle = 'rgba(160,30,30,.75)'; ctx.fillRect(sx - 28 * z, sy - 8 * z, 56 * z, 13 * z); ctx.fillStyle = '#fff'; ctx.fillText(l.obj.kind.toUpperCase(), sx, sy + 2 * z); }
   }
   for (const fx of FX.list) {
-    const [sx, sy] = toScreen(fx.x, fx.y); const f = fxFrame(fx); const fr = fx.e.frames[f] || []; const mv = (fx.e.move && fx.e.move[f]) || [0, 0];   // the record's dx/dy = the object's own position that frame (FUN_00401827)
-    const fs = fx.scale || 1;   // scale > 1 enlarges each sprite around its own bottom centre (the Sage: the alpha's 59×88 figure is tiny next to the players)
-    items.push({ k: fx.x + fx.y + 0.03, s: fx.x, draw: () => { for (const it of fr) { const im = IMG['spr' + it.s]; if (!im) continue; blendMode(it.l);
-      const bx = fx.dx + mv[0] + it.x + im.sw / 2, by = fx.dy + mv[1] + it.y + im.sh;
-      ctx.drawImage(im, sx + (bx - im.sw * fs / 2) * z, sy + (by - im.sh * fs) * z, im.sw * fs * z, im.sh * fs * z); blendMode(0); } } });
+    const [sx, sy] = toScreen(fx.x, fx.y); const f = fxFrame(fx); const fr = fx.e.frames[f] || [];
+    // The Sage's sprite coordinates already include the cloud's flight path.
+    const mv = (!fx.sage && fx.e.move && fx.e.move[f]) || [0, 0];
+    const fs = fx.scale || 1;
+    items.push({ k: fx.sage ? Infinity : fx.x + fx.y + 0.03, s: fx.x, draw: () => {
+      for (const it of fr) {
+        const im = IMG['spr' + it.s]; if (!im) continue;
+        blendMode(it.l);
+        const bx = fx.dx + mv[0] + it.x + im.sw / 2, by = fx.dy + mv[1] + it.y + im.sh;
+        const x = sx + (bx - im.sw * fs / 2) * z, y = sy + (by - im.sh * fs) * z;
+        if (fx.sage) {
+          ctx.save();
+          ctx.imageSmoothingEnabled = fs * z * DPR < im.width / im.sw;
+          ctx.drawImage(im, Math.round(x * DPR) / DPR, Math.round(y * DPR) / DPR, im.sw * fs * z, im.sh * fs * z);
+          ctx.restore();
+        } else ctx.drawImage(im, x, y, im.sw * fs * z, im.sh * fs * z);
+        blendMode(0);
+      }
+    } });
   }
   const T2 = performance.now(); items.sort((a, b) => a.k - b.k || a.s - b.s).forEach(it => it.draw()); const T3 = performance.now();
   PERF.lastItems = items.length; if (PERF.on) { PERF.n++; PERF.ground += T1 - T0; PERF.collect += T2 - T1; PERF.draw += T3 - T2; PERF.items += items.length; }
@@ -659,7 +680,7 @@ function name(p) { return CHAR_INFO[p.char].name; }
 function say(p, text, alt) {
   $('who').textContent = p ? `${name(p)} (P${G.players.indexOf(p) + 1})` : L('Sage', 'Tiên nhân');
   $('say').textContent = text.replace(/\\N/g, ' ');
-  const u = p ? `${AP()}portraits/${p.char}_${COLORS[p.color]}${alt ? '_alt' : ''}.png` : `${AP()}portraits/sage.png`;   // the Sage's face: cut from his events.dat sprite (the alpha has no portrait for him)
+  const u = p ? `${AP()}portraits/${alt ? ALT_PORTRAIT[p.char] : p.char}_${COLORS[p.color]}${alt ? '_alt' : ''}.png` : `${AP()}portraits/sage.png`;
   const cur = $('pimg'); const im = PORTRAIT[u];
   if (im && im !== cur) { im.id = 'pimg'; im.className = cur.className; im.alt = ''; cur.replaceWith(im); } else if (!im) cur.src = u;
   log(($('who').textContent) + ': ' + text.replace(/\\N/g, ' '));
@@ -1107,43 +1128,51 @@ async function mine(p) {
 
 // ----- Sage (type 14 square → state 8, FUN_004166fd): uniform random event among 35, re-rolled while not applicable;
 // Lucky Charm forces a good one; NOGOOD/NOBAD status (bad luck / luck blessing) block the opposite kind.
-const SAGE = [ // id, good?, text builder, applicable?, apply   (ids = exe event classes, FUN_0040a440)
-  { id: 0, good: 1, ok: p => true, run: async p => { const ids = Object.keys(TOOLS).map(Number).filter(i => i !== 33); const t = ids[rnd(ids.length)]; p.tools[t] = (p.tools[t] || 0) + 1; say(null, `${E(0)}${TOOLS[t].name}${E(1)}`); await sleep(900); say(p, line(p, 89), true); } },
-  { id: 1, good: 1, ok: p => true, run: async p => { addEffect(p, { name: 'moves ×2', or: A.TWICE }); say(null, E(2)); } },
-  { id: 2, good: 1, ok: p => true, run: async p => { addEffect(p, { name: 'rent ×2', or: A.COLLECT2 }); say(null, E(3)); } },
-  { id: 3, good: 1, ok: p => G.board.lots.some(l => l.owner === null), run: async p => { const free = G.board.lots.filter(l => l.owner === null); const l = free[rnd(free.length)]; l.owner = G.players.indexOf(p); l.level = 0; l.invested = basePrice(l); say(null, E(4) + ` (${l.x},${l.y})`); } },
-  { id: 4, good: 1, ok: p => lotsOf(p).some(l => l.level < RULES.maxLevel), run: async p => { const c = lotsOf(p).filter(l => l.level < RULES.maxLevel); c[rnd(c.length)].level++; say(null, E(5)); } },
-  { id: 5, good: 1, all: true, ok: p => true, run: async (p, all) => { for (const q of all ? alive() : [p]) addEffect(q, { name: 'luck', or: A.COLLECT2 | A.NOBAD }); say(null, all ? E(6) : E(7)); } },
-  { id: 6, good: 1, ok: p => true, run: async p => { addEffect(p, { name: 'skips rent', abil: ~A.PAYRENT }); say(null, E(8)); } },
-  { id: 7, good: 1, ok: p => true, run: async p => { addEffect(p, { name: 'protected', abil: ~A.ATTACKABLE }); say(null, E(9)); } },
-  { id: 8, good: 1, all: true, ok: p => true, run: async (p, all) => { const amt = F(RULES.sageGift * G.inflation); for (const q of all ? alive() : [p]) q.money += amt; say(null, all ? `${E(10)}${amt}${E(11)}` : `${E(12)}${amt}${E(13)}`); sfx('good'); } },
+// reply indexes the speaker's own lines. Without a matching line, keep the event announcement.
+const SAGE = [
+  { id: 0, good: 1, reply: 89, ok: p => true, run: async p => { const ids = Object.keys(TOOLS).map(Number).filter(i => i !== 33); const t = ids[rnd(ids.length)]; p.tools[t] = (p.tools[t] || 0) + 1; say(null, `${E(0)}${TOOLS[t].name}${E(1)}`); } },
+  { id: 1, good: 1, reply: 90, ok: p => true, run: async p => { addEffect(p, { name: 'moves ×2', or: A.TWICE }); say(null, E(2)); } },
+  { id: 2, good: 1, reply: 92, ok: p => true, run: async p => { addEffect(p, { name: 'rent ×2', or: A.COLLECT2 }); say(null, E(3)); } },
+  { id: 3, good: 1, reply: 94, ok: p => G.board.lots.some(l => l.owner === null), run: async p => { const free = G.board.lots.filter(l => l.owner === null); const l = free[rnd(free.length)]; l.owner = G.players.indexOf(p); l.level = 0; l.invested = basePrice(l); say(null, E(4) + ` (${l.x},${l.y})`); } },
+  { id: 4, good: 1, reply: 95, ok: p => lotsOf(p).some(l => l.level < RULES.maxLevel), run: async p => { const c = lotsOf(p).filter(l => l.level < RULES.maxLevel); c[rnd(c.length)].level++; say(null, E(5)); } },
+  { id: 5, good: 1, reply: 96, all: true, ok: p => true, run: async (p, all) => { for (const q of all ? alive() : [p]) addEffect(q, { name: 'luck', or: A.COLLECT2 | A.NOBAD }); say(null, all ? E(6) : E(7)); } },
+  { id: 6, good: 1, reply: 97, ok: p => true, run: async p => { addEffect(p, { name: 'skips rent', abil: ~A.PAYRENT }); say(null, E(8)); } },
+  { id: 7, good: 1, reply: 99, ok: p => true, run: async p => { addEffect(p, { name: 'protected', abil: ~A.ATTACKABLE }); say(null, E(9)); } },
+  { id: 8, good: 1, reply: 100, all: true, ok: p => true, run: async (p, all) => { const amt = F(RULES.sageGift * G.inflation); for (const q of all ? alive() : [p]) q.money += amt; say(null, all ? `${E(10)}${amt}${E(11)}` : `${E(12)}${amt}${E(13)}`); sfx('good'); } },
   { id: 9, good: 1, ok: p => true, run: async p => { G.mineRate += (rnd(10) + 1) / 100; say(null, E(14) + L(` (now ${Math.round(G.mineRate * 100)}%)`, ` (hiện là ${Math.round(G.mineRate * 100)}%)`)); } },
   { id: 10, good: 1, ok: p => alive().some(q => q.sleeping), run: async p => { for (const q of alive()) { q.sleeping = 0; q.effects = q.effects.filter(e => e.status !== 'sleep'); } say(null, E(15)); } },
   { id: 11, good: 1, ok: p => alive().filter(q => has(q, A.MINIGAME) && !q.sleeping).length >= 2, run: async p => { say(null, E(16)); await sleep(800); await miniGame(p); } },
-  { id: 12, good: 1, ok: p => true, run: async p => { const n = lotsOf(p).filter(l => l.level > 0).length; const amt = F(RULES.sagePerBuilding * G.inflation); p.money += n * amt; say(null, `${E(17)}${amt}${E(18)} (${n} ${L('buildings', 'công trình')} → +${n * amt})`); say(p, line(p, 104), true); } },
-  { id: 13, good: 1, ok: p => true, run: async p => { G.shopDiscountDays = RULES.shopDiscountDays; say(null, E(19)); say(p, line(p, 105), true); } },
-  { id: 14, good: 0, val: 500, all: true, ok: p => true, run: async (p, all) => { for (const q of all ? alive() : [p]) addEffect(q, { name: 'no tools', abil: ~A.TOOLS }); say(null, all ? E(20) : E(21)); } },
-  { id: 15, good: 0, val: 700, ok: p => true, run: async p => { addEffect(p, { name: 'skips turns', abil: ~A.MOVE }); say(null, E(22)); } },   // FUN_0040e7f5: plain effect, mask ~2 (no MOVE), [6] = 10 days like the others — the "four rounds" in the text is flavour
-  { id: 16, good: 0, val: 1000, ok: p => true, run: async p => { addEffect(p, { name: 'no rent income', abil: ~A.COLLECT }); say(null, E(23)); } },
-  { id: 17, good: 0, val: 800, ok: p => true, run: async p => { addEffect(p, { name: 'no buying', abil: ~A.BUY }); say(null, E(24)); } },
-  { id: 18, good: 0, val: 800, ok: p => true, run: async p => { addEffect(p, { name: 'no upgrading', abil: ~A.UPGRADE }); say(null, E(25)); } },
-  { id: 19, good: 0, val: 500, ok: p => true, run: async p => { addEffect(p, { name: 'no shopping', abil: ~A.SHOP }); say(null, E(26)); } },
-  { id: 20, good: 0, val: 500, ok: p => true, run: async p => { addEffect(p, { name: 'no Sage', abil: ~(A.MINIGAME | A.SAGE) }); say(null, E(27)); } },
-  { id: 21, good: 0, val: 2000, ok: p => true, run: async p => { p.sleeping = 1; addEffect(p, { name: 'sleeping', status: 'sleep' }); setAnim(p, ST.sleep); say(null, E(28)); } },
-  { id: 22, good: 0, val: 800, all: true, ok: p => true, run: async (p, all) => { for (const q of all ? alive() : [p]) { q.shrunk = true; addEffect(q, { name: 'shrunk', status: 'shrink', abil: ~(A.TOOLS | A.SHOP | A.MINIGAME) }); } say(null, all ? E(29) : E(30)); } },
-  { id: 23, good: 0, val: 1000, all: true, ok: p => true, run: async (p, all) => { for (const q of all ? alive() : [p]) addEffect(q, { name: 'bad luck', or: A.PAY2 | A.NOGOOD }); say(null, all ? E(31) : E(32)); } },
-  { id: 24, good: 0, val: 1000, all: true, ok: p => true, run: async (p, all) => { for (const q of all ? alive() : [p]) addEffect(q, { name: 'pays rent ×2', or: A.PAY2 }); say(null, all ? E(33) : E(34)); } },
-  { id: 25, good: 0, val: 800, all: true, ok: p => true, run: async (p, all) => { const amt = F(RULES.sageFine * G.inflation); for (const q of all ? alive() : [p]) q.money -= amt; say(null, all ? `${E(35)}${amt}${E(36)}` : `${E(37)}${amt}${E(38)}`); say(p, line(p, 123), true); sfx('bad'); } },
-  { id: 26, good: 0, val: 500, all: true, ok: p => toolCount(p) > 0, run: async (p, all) => { for (const q of all ? alive() : [p]) { const ids = Object.keys(q.tools).filter(t => q.tools[t] > 0); if (ids.length) { const t = ids[rnd(ids.length)]; q.tools[t]--; } } say(null, all ? E(39) : E(40)); } },
+  { id: 12, good: 1, reply: 104, ok: p => true, run: async p => { const n = lotsOf(p).filter(l => l.level > 0).length; const amt = F(RULES.sagePerBuilding * G.inflation); p.money += n * amt; say(null, `${E(17)}${amt}${E(18)} (${n} ${L('buildings', 'công trình')} → +${n * amt})`); } },
+  { id: 13, good: 1, reply: 105, ok: p => true, run: async p => { G.shopDiscountDays = RULES.shopDiscountDays; say(null, E(19)); } },
+  { id: 14, good: 0, reply: 106, val: 500, all: true, ok: p => true, run: async (p, all) => { for (const q of all ? alive() : [p]) addEffect(q, { name: 'no tools', abil: ~A.TOOLS }); say(null, all ? E(20) : E(21)); } },
+  { id: 15, good: 0, reply: 107, val: 700, ok: p => true, run: async p => { addEffect(p, { name: 'skips turns', abil: ~A.MOVE }); say(null, L('Hmph! You cannot move for a while!', 'Hừ! Ngươi tạm thời không được di chuyển!')); } },
+  { id: 16, good: 0, reply: 108, val: 1000, ok: p => true, run: async p => { addEffect(p, { name: 'no rent income', abil: ~A.COLLECT }); say(null, E(23)); } },
+  { id: 17, good: 0, reply: 110, val: 800, ok: p => true, run: async p => { addEffect(p, { name: 'no buying', abil: ~A.BUY }); say(null, E(24)); } },
+  { id: 18, good: 0, reply: 112, val: 800, ok: p => true, run: async p => { addEffect(p, { name: 'no upgrading', abil: ~A.UPGRADE }); say(null, E(25)); } },
+  { id: 19, good: 0, reply: 114, val: 500, ok: p => true, run: async p => { addEffect(p, { name: 'no shopping', abil: ~A.SHOP }); say(null, E(26)); } },
+  { id: 20, good: 0, reply: 116, val: 500, ok: p => true, run: async p => { addEffect(p, { name: 'no Sage', abil: ~(A.MINIGAME | A.SAGE) }); say(null, E(27)); } },
+  { id: 21, good: 0, reply: 118, val: 2000, ok: p => true, run: async p => { p.sleeping = 1; addEffect(p, { name: 'sleeping', status: 'sleep' }); setAnim(p, ST.sleep); say(null, E(28)); } },
+  { id: 22, good: 0, reply: 119, val: 800, all: true, ok: p => true, run: async (p, all) => { for (const q of all ? alive() : [p]) { q.shrunk = true; addEffect(q, { name: 'shrunk', status: 'shrink', abil: ~(A.TOOLS | A.SHOP | A.MINIGAME) }); } say(null, all ? E(29) : E(30)); } },
+  { id: 23, good: 0, reply: 120, val: 1000, all: true, ok: p => true, run: async (p, all) => { for (const q of all ? alive() : [p]) addEffect(q, { name: 'bad luck', or: A.PAY2 | A.NOGOOD }); say(null, all ? E(31) : E(32)); } },
+  { id: 24, good: 0, reply: 122, val: 1000, all: true, ok: p => true, run: async (p, all) => { for (const q of all ? alive() : [p]) addEffect(q, { name: 'pays rent ×2', or: A.PAY2 }); say(null, all ? E(33) : E(34)); } },
+  { id: 25, good: 0, reply: 123, val: 800, all: true, ok: p => true, run: async (p, all) => { const amt = F(RULES.sageFine * G.inflation); for (const q of all ? alive() : [p]) q.money -= amt; say(null, all ? `${E(35)}${amt}${E(36)}` : `${E(37)}${amt}${E(38)}`); sfx('bad'); } },
+  { id: 26, good: 0, reply: 124, val: 500, all: true, ok: p => toolCount(p) > 0, run: async (p, all) => { for (const q of all ? alive() : [p]) { const ids = Object.keys(q.tools).filter(t => q.tools[t] > 0); if (ids.length) { const t = ids[rnd(ids.length)]; q.tools[t]--; } } say(null, all ? E(39) : E(40)); } },
   { id: 27, good: 0, val: 2000, ok: p => G.board.lots.some(l => l.obj), run: async p => { const ow = [...new Set(G.board.lots.filter(l => l.obj).map(l => l.owner))]; const v = ow[rnd(ow.length)]; G.board.lots.forEach(l => { if (l.owner === v) l.obj = null; }); say(null, E(41) + L(` ${name(G.players[v])}'s cannons and missiles are destroyed!`, ` Pháo và tên lửa của ${name(G.players[v])} bị phá hủy!`)); } },
   { id: 28, good: 0, val: 200, ok: p => true, run: async p => { G.mineRate = Math.max(0, G.mineRate - (rnd(20) + 1) / 100); say(null, E(42) + L(` (now ${Math.round(G.mineRate * 100)}%)`, ` (hiện là ${Math.round(G.mineRate * 100)}%)`)); } },
-  { id: 29, good: 0, val: 1000, ok: p => lotsOf(p).some(l => l.obj), run: async p => { const n = lotsOf(p).filter(l => l.obj).length; const amt = F(100 * G.inflation); p.money -= n * amt; say(null, `${E(43)}${amt}${E(44)} (${n} → −${n * amt})`); } },
-  { id: 30, good: 0, val: 500, all: true, ok: p => true, run: async (p, all) => { for (const q of all ? alive() : [p]) await sendToUnlucky(q); say(null, all ? E(45) : E(46)); focusOn(p.x, p.y); } },
+  { id: 29, good: 0, reply: 127, val: 1000, ok: p => lotsOf(p).some(l => l.obj), run: async p => { const n = lotsOf(p).filter(l => l.obj).length; const amt = F(100 * G.inflation); p.money -= n * amt; say(null, `${E(43)}${amt}${E(44)} (${n} → −${n * amt})`); } },
+  { id: 30, good: 0, reply: 128, val: 500, all: true, ok: p => true, run: async (p, all) => { for (const q of all ? alive() : [p]) await sendToUnlucky(q); say(null, all ? E(45) : E(46)); focusOn(p.x, p.y); } },
   { id: 31, good: 0, val: 100, ok: p => true, run: async p => { G.mineClosedDays = RULES.mineClosedDays; say(null, E(47)); } },
-  { id: 32, good: 0, val: 1000, ok: p => lotsOf(p).some(l => l.level > 0 || l.obj), run: async p => { const tax = F(lotsOf(p).reduce((s, l) => s + RULES.sageBuildingTax[l.level] + (l.obj ? (l.obj.kind === 'cannon' ? 200 : 250) : 0), 0) * G.inflation); p.money -= tax; say(null, E(48) + ` (−${tax})`); say(p, line(p, 127), true); } },
+  { id: 32, good: 0, reply: 130, val: 1000, ok: p => lotsOf(p).some(l => l.level > 0 || l.obj), run: async p => { const tax = F(lotsOf(p).reduce((s, l) => s + RULES.sageBuildingTax[l.level] + (l.obj ? (l.obj.kind === 'cannon' ? 200 : 250) : 0), 0) * G.inflation); p.money -= tax; say(null, E(48) + ` (−${tax})`); } },
   { id: 33, good: 0, val: 0, ok: p => G.saves.length > 1, run: async p => { say(null, E(49)); await sleep(1200); restoreSnapshot(G.saves[rnd(G.saves.length - 1)]); } },
   { id: 34, good: 0, val: 1000, ok: p => true, run: async p => { const al = alive(); const each = F(al.reduce((s, q) => s + q.money, 0) / al.length); al.forEach(q => q.money = each); say(null, E(50) + ` (${each} each)`); } },
 ];
+
+function sageReply(ev, player) {
+  if (ev.reply == null) return '';
+  // A building bonus can be zero when the player only owns empty land.
+  if (ev.id === 12 && !lotsOf(player).some(l => l.level > 0)) return '';
+  return line(player, ev.reply);
+}
 function alive() { return G.players.filter(q => !q.out); }
 // The Sage's visit, after the exe's scene object (FUN_00415d50 constructor, FUN_004166fd state machine, events.dat animations 0–10):
 // the Sage rides in on his cloud beside the player (entry 0, player turns to face him), idles (1), greets (text 8); on a click he gestures (2)
@@ -1153,17 +1182,19 @@ function alive() { return G.players.filter(q => !q.out); }
 // visits is good), then a random event of that class whose precondition holds.
 async function waitPlayer(p, text) { if (text) say(null, text); if (p.ai) await sleep(1100); else await new Promise(res => setActions([{ label: L('Continue', 'Tiếp tục'), cls: 'gold', fn: () => { setActions([]); res(); } }])); }
 async function sageEvent(p) {
-  // the exe centres the camera on the player (FUN_0047a286) and places the scene's objects in screen space: the Sage anims at (−40,−20) with their
-  // own per-frame positions, the chests at (240 − 40i, 160 + 20i), the arrow above the chest — here everything is relative to the player's cell point,
-  // which stands at (320, 240) of the exe's 640×480 screen
-  const ms = FX.msPerFrame; const at = (id, o = {}) => playFx('ev:' + id, p.x, p.y, { hold: true, dx: -40 - 320 + 44 + (id <= 5 ? 26 : 0), dy: -20 - 240 + 6, scale: id <= 5 ? 1.7 : 1, ...o });   // the Sage himself drawn 1.7× and a little further right (player feedback: too small)   // +44/+6: nudged beside the player so the cloud does not cover him (remake)
-  const chestPos = i => ({ dx: 240 - 40 * i - 320, dy: 160 + 20 * i - 240 });
+  // The player faces down-left. Keep the cloud in the foreground, clear of the player's face.
+  const ms = FX.msPerFrame;
+  const cloud = { dx: -2 * TW - 200, dy: 3 * TH - 180, scale: 1.2 };
+  const at = (id, o = {}) => playFx('ev:' + id, p.x, p.y, { hold: true, sage: true, ...(id <= 5 ? cloud : {}), ...o });
+  const chestPos = i => ({ dx: 166 - 54 * i, dy: -48 + 24 * i });
   const charm = hasStatus(p, 'charm'), grudge = hasStatus(p, 'grudge');
   const wantGood = has(p, A.NOGOOD) || grudge ? false : has(p, A.NOBAD) || charm ? true : rnd(1000) >= 667;
   let ev = null; const pool = SAGE.filter(e => !!e.good === wantGood && e.ok(p));
   if (pool.length) ev = pool[rnd(pool.length)];
   focusOn(p.x, p.y); sfx('sage');
-  const arrive = await at(0); await fxWait(arrive); fxStop(arrive); p.dir = 2; setAnim(p, idleState(p));   // marker 0x65 (end): the player turns to face him
+  const heading = p.dir, startX = p.x, startY = p.y;
+  p.dir = 1; setAnim(p, idleState(p));
+  const arrive = await at(0); await fxWait(arrive); fxStop(arrive);
   let idle = await at(1, { loop: true });
   await waitPlayer(p, S('system', 8));
   fxStop(idle); const talk = await at(2); await sleep((fxMarker(talk, 0x6f) || 45) * ms);
@@ -1191,7 +1222,8 @@ async function sageEvent(p) {
       }
       await ev.run(victim, all);
       await waitPlayer(p);
-      if (ev.good) say(p, line(p, 89 + rnd(4)) || line(p, 1), true); else say(victim, line(victim, 120 + rnd(2)) || line(victim, 5), true);
+      const reply = sageReply(ev, victim);
+      if (reply) say(victim, reply, true);
       await emote(victim, ev.good ? ST.happy : ST.sad); for (const q of alive()) { if (q.sleeping && q.anim.state !== ST.sleep) setAnim(q, ST.sleep); else if (!q.sleeping && q.anim && q.anim.state === ST.sleep) setAnim(q, idleState(q)); await checkBankrupt(q); }
     }
     fxStop(open);
@@ -1199,6 +1231,7 @@ async function sageEvent(p) {
   fxStop(chests[sel]); const close = await at(8, chestPos(sel)); await fxWait(close); fxStop(close);
   const gone = await at(9, chestPos(sel)); await fxWait(gone); fxStop(gone);
   fxStop(idle); const leave = await at(5); await fxWait(leave); fxStop(leave);
+  if (p.x === startX && p.y === startY && p.dir === 1) p.dir = heading;
   updateHUD();
 }
 
