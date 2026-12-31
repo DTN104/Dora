@@ -220,17 +220,18 @@ const MG = (() => {
           else if (!k.b) p.alt = 0;
           if (k.ad) { this.setState(p, 'jump'); p.v = Math.max(0, p.v - 2); }
         } else {   // alternate the two buttons (FUN_00423605)
-          if (k.ad) p.alt = 1; if (k.bd && p.alt === 1) { p.steps++; p.v += p.v < 16 ? 8 : 2; p.alt = 0; this.setState(p, 'run'); }
+          if (k.ad) p.alt = 1; if (k.bd && p.alt === 1 && !p.fin) { p.steps++; p.v += p.v < 16 ? 8 : 2; p.alt = 0; this.setState(p, 'run'); }
         }
         if (p.fin) p.v += 1;
         if (p.v < 1) { if (p.st === 'run') this.setState(p, 'stand'); }
         else { p.pos -= p.v; p.v--; if (p.st === 'run') { if (++p.animT >= Math.max(1, (16 + 2 - p.v) * 2) / 2) { p.animT = 0; p.an.tick(); } }
           const w = rnd(5); p.wob += [-4, -2, 0, 2, 4][w]; p.wob = Math.max(-0x1e, Math.min(0x1e, p.wob)); }
         if (p.st === 'stand') p.an.tick();
-        if (!p.fin && p.pos - this.cam < 0x70) { p.fin = 1; p.fint = this.timer; p.bonus += this.timer; this.finish.push(p.i); }
+        if (!p.fin && p.pos < 0x70) {   // the GOAL strip's lower edge; measured on the track, not from the camera (a fast runner used to "finish" anywhere)
+          p.fin = 1; p.fint = this.timer; p.bonus += this.timer; this.finish.push(p.i); }
         if (this.cake && this.items.st === 0x10 && p.st !== 'jump' && p.st !== 'fall') {   // item collision (FUN_0042609c)
-          const ix = p.i * 0x78 + 0x78, iy = this.items.y[p.i], sy = p.pos - this.cam;
-          if (!this.items.hit[p.i] && p.x + p.wob > ix - 0x18 && p.x + p.wob < ix + 0x30 && sy > iy - 0x24 && sy < iy && sy < 0x150) {
+          const iy = this.items.y[p.i], sy = p.pos - this.cam;   // one item per lane: it hits its runner unless they jump (the exe's x test let the random wobble dodge it)
+          if (!this.items.hit[p.i] && sy > iy - 0x24 && sy < iy && sy < 0x150) {
             this.items.hit[p.i] = 1; if (this.items.good[p.i]) { p.bonus += 20; snd(21); } else { this.setState(p, 'fall'); p.v = 0; }
           }
         }
@@ -416,7 +417,7 @@ const MG = (() => {
         } else if (p.st === 1) { p.h += Math.min(p.v, 0x30); p.v--; p.fly.tick(); if (p.v < 1) { p.st = 4; p.v = 1; } }
         else if (p.st === 4) { p.h -= Math.min(p.v, 0x30); p.v++; if (p.h < 0) { p.h = 0; p.st = 8; p.power = p.power < 15 ? 5 : p.power - 10; } }
         p.near = p.st !== 8 ? p.dor.find(d => !d.got && d.h < p.h + 0x20 && d.h > p.h - 0x78) : null;   // exe FUN_0042c9f0 window
-        if (p.near && (k.bd || k.b)) { p.near.got = true; p.got++; p.near = null; snd(21); p.pop = { t: 20, s: '+1 🥞' }; }
+        if (p.near && k.bd) { p.near.got = true; p.got++; p.near = null; snd(21); p.pop = { t: 20, s: '+1 🥞' }; }
         const km = Math.floor(p.h / 0x21); if (km > p.best && km > 9) p.best = km;
         this.prize[p.i] = p.best >> 2; this.bonus[p.i] = p.got;
       }
@@ -427,9 +428,9 @@ const MG = (() => {
       pcx(ctx, '7', 48, 0, 0);
       for (const p of this.pl) if (p) {
         const x = p.x, cam = Math.max(0, p.h - 100);   // each player's 126 px column scrolls with its own height
-        const bgIdx = cam < 400 ? 49 : cam < 2500 ? 50 : cam < 5000 ? 51 : 52;
-        ctx.save(); ctx.beginPath(); ctx.rect(x, 0, 126, 336); ctx.clip();
-        const off = cam % 334; pcx(ctx, '7', bgIdx, x, -off); pcx(ctx, '7', bgIdx, x, 334 - off); if (cam < 334) pcx(ctx, '7', 49, x, 334 - cam);
+                ctx.save(); ctx.beginPath(); ctx.rect(x, 0, 126, 336); ctx.clip();
+        // 334 px bands from the ground up: 49 ground, 50 sky, 51 the one sky-to-space band, 52 space
+        for (let b = Math.floor(cam / 334), e = b + 1; b <= e; b++) pcx(ctx, '7', b === 0 ? 49 : b < 8 ? 50 : b === 8 ? 51 : 52, x, cam - b * 334 + 2);
         for (let k = 1; k <= 14; k++) { const hy = k * 20 * 0x21; const sy = 142 - (hy - cam); if (sy > -40 && sy < 340) pcx(ctx, '7', 93 + k, x + 60, sy); }
         for (const d of p.dor) if (!d.got) { const sy = 142 - (d.h - cam); if (sy > -30 && sy < 340) { pcx(ctx, '7', 53, x + 6, sy); if (d === p.near) { ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 3; ctx.strokeRect(x + 4, sy - 2, 58, 41); text(ctx, '▶!', x + 90, sy + 26, 18, '#ffd23f', 'center'); } } }
         const ty = 136 + cam; if (ty < 340) { if (p.st === 8) p.tramp.draw(ctx, x, ty); else anim(ctx, '7', 16 + p.i, 0, x, ty); }
@@ -459,7 +460,7 @@ const MG = (() => {
     P.forEach((p, i) => { if (!p) return; const x0 = 150 + i * 120; const im = IM['L/' + (PORTRAIT + p.slot)]; if (im) ctx.drawImage(im, x0 + 28, 336, 62, 62);
       const sPrize = String(Math.floor(game.prize[i])); let cx = digits(ctx, game.prize[i], x0 + 68 - sPrize.length * 9, game instanceof Ladder ? 406 : 382);
       if (game.bonus[i]) text(ctx, '+' + Math.floor(game.bonus[i]), cx + 4, 408, 15, '#ffe', 'left'); });
-    if (!(game instanceof Ladder) && game.timer <= 300 && game.timer > 0 && Math.floor(t / 8) % 2 === 0) pcx(ctx, 'L', 179, 250, 120);
+    if (!(game instanceof Ladder) && game.timer <= Math.min(300, (game.total || 900) / 3) && game.timer > 0 && Math.floor(t / 8) % 2 === 0) pcx(ctx, 'L', 179, 250, 120);
   }
   // run one mini-game for the current players. Returns {prize:[], bonus:[], winner}
   let running = false;
@@ -473,6 +474,7 @@ const MG = (() => {
     await preload(gameId);
     const P = players.map(p => p ? { slot: p.slot, ai: p.ai, hard: !!p.hard, name: p.name } : null);
     const g = gameId === 0 ? new Catch(P) : gameId === 1 ? new Flags(P) : gameId === 2 ? new Race(P, false) : gameId === 3 ? new Sprint(P) : gameId === 4 ? new Race(P, true) : gameId === 5 ? new Janken(P) : gameId === 6 ? new Ladder(P) : new Tramp(P);
+    g.total = g.timer;
     const wrap = document.createElement('div'); wrap.id = 'mgwrap';
     const humans = P.map((p, i) => p && !p.ai ? i : -1).filter(i => i >= 0); nHumans = humans.length; const hidx = {}; humans.forEach((i, h) => hidx[i] = h);
     const keyHint = nHumans <= 1 ? L('Keys: ◀ = Left / Z / A &nbsp; ▶ = Right / X / S &nbsp; (or tap the left / right half of the screen)', 'Phím: ◀ = Trái / Z / A &nbsp; ▶ = Phải / X / S &nbsp; (hoặc chạm nửa trái / nửa phải màn hình)') : humans.map((i, h) => `<b>${P[i].name}</b>: ${KEYNAMES[h]}`).join(' &nbsp;·&nbsp; ');
@@ -487,7 +489,8 @@ const MG = (() => {
       cv.style.imageRendering = ctx.imageSmoothingEnabled ? 'auto' : 'pixelated';
     }
     fitMiniCanvas(); window.addEventListener('resize', fitMiniCanvas);
-    window.addEventListener('keydown', onKey); window.addEventListener('keyup', onKey);
+    const onBlur = () => { keys = [{}, {}, {}, {}]; };   // a key released in another window never sends keyup
+    window.addEventListener('keydown', onKey); window.addEventListener('keyup', onKey); window.addEventListener('blur', onBlur);
     cv.addEventListener('pointerdown', e => {
       if (gameId === 6) {
         const rect = cv.getBoundingClientRect();
@@ -499,6 +502,7 @@ const MG = (() => {
           return;
         }
       }
+      try { cv.setPointerCapture(e.pointerId); } catch (err) {}   // the release still arrives when the pointer has left the canvas
       onPointer(e, true);
     });
     cv.addEventListener('pointerup', e => onPointer(e, false)); cv.addEventListener('pointercancel', e => onPointer(e, false));
@@ -515,7 +519,7 @@ const MG = (() => {
         // online play (opts.final): everyone played on their own computer — wait for the real scores of the others before the result screen
         if (opts.final) { phase = 'wait'; Promise.resolve(opts.final(g.prize.map(v => Math.floor(v)), g.bonus.map(v => v || 0))).then(r => { if (r && r.prize && r.bonus) { g.prize = r.prize.slice(); g.bonus = r.bonus.slice(); } }, () => {}).then(showResult); }
         else showResult(); } }
-      else if (phase === 'result') { result.tick(); resultT++; if (resultT > 90 && (anyEdge() || opts.auto)) { edges = [{}, {}, {}, {}]; resolveDone(); } }
+      else if (phase === 'result') { result.tick(); resultT++; if (resultT <= 90) edges = [{}, {}, {}, {}]; else if (anyEdge() || opts.auto) { edges = [{}, {}, {}, {}]; resolveDone(); } }
     }
     function render() {
       g.draw(ctx); drawPanel(ctx, P, g, t);
@@ -535,7 +539,7 @@ const MG = (() => {
     if (typeof music === 'function') music(5);
     await donePromise;
     window.removeEventListener('resize', fitMiniCanvas);
-    window.removeEventListener('keydown', onKey); window.removeEventListener('keyup', onKey); wrap.remove();
+    window.removeEventListener('keydown', onKey); window.removeEventListener('keyup', onKey); window.removeEventListener('blur', onBlur); wrap.remove();
     const prize = g.prize.map(v => Math.floor(v)); const bonus = g.bonus.map(v => v || 0);
     return { prize, bonus, winner: ranking.length ? ranking[0].i : -1, game: gameId, name: NAMES[gameId] };
   }

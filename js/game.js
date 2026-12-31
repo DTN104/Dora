@@ -6,7 +6,7 @@
    Rules marked [ASSUMPTION] are not reverse-engineered yet (v0.9.6: none left; "remake addition" marks things the alpha does not have).
    js/minigames.js holds the 8 mini-games; data/*.json and assets/ are exported by ../tools. */
 'use strict';
-const VERSION = '0.12.5';   // shown on the title screen; bump together with index.html's ?v= tags
+const VERSION = '0.12.6';   // shown on the title screen; bump together with index.html's ?v= tags
 
 // ---------------------------------------------------------------- rules (exe addresses in comments)
 const RULES = {

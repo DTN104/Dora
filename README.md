@@ -1,9 +1,11 @@
-# Doraemon Monopoly — English Remake (prototype v0.12.5)
+# Doraemon Monopoly — English Remake (prototype v0.12.6)
 
 A browser rewrite, in English, of **《叮噹大富翁》 (Doraemon Monopoly)**, the 1998 Windows CD game by
 Gameone Systems Ltd. (Hong Kong), alpha build "v2.4a / Alpha 3.0" made for Soft-World (智冠).
 All graphics, map layout and text come from the original disc, extracted with the tools in `../tools`;
 the rules come from decompiling `Doraemon.exe` (REA + Ghidra), see `docs/doraemon-monopoly-analysis.md`.
+
+v0.12.6 — mini-game fixes from a keyboard playtest of all eight games. **220 m Dash**: the finish line is a fixed place on the track (a very fast runner used to "finish" with most of the track left), and steps no longer count after the finish. **Birthday Cake Dash**: the cake or present in your lane always reaches you unless you jump — the random wobble no longer lets it slip past. **Trampoline to Space**: the background slides down as you rise and the ground no longer shows up a second time; a dorayaki needs a fresh ▶ press, holding the key no longer grabs them all. "Hurry Up" appears only in the last third of a game (10 s at most), so it no longer covers most of Sprint to the Camera. The result screen waits for a new key press — presses made before the prompt no longer close it. Releasing the mouse outside the mini-game canvas, or switching windows with a key held, no longer leaves a button stuck.
 
 v0.12.5 — The Sage lands in front of the player, and scenery no longer hides his chests. The player responds to the actual chest outcome after the Sage announces it. Dialogue portraits now match the speaker, and Suneo and Gian use their own board animations. Gadget Ladder now distinguishes all 16 gadgets, registers a tap on either box in each human player's lane, and counts a correct choice immediately, including at the buzzer.
 
